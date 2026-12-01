@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="format-detection" content="telephone=no" />
 
+    <!-- seo:start -->
     <title>SEALSI — Le propre. Une vague de fraîcheur.</title>
     <meta
       name="description"
@@ -14,14 +15,45 @@
     <link rel="alternate" hreflang="fr" href="https://www.sealsi.com/" />
     <link rel="alternate" hreflang="ar" href="https://www.sealsi.com/ar" />
     <link rel="alternate" hreflang="x-default" href="https://www.sealsi.com/" />
-
     <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SEALSI" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale:alternate" content="ar_MA" />
+    <meta property="og:url" content="https://www.sealsi.com/" />
+    <meta property="og:title" content="SEALSI — Le propre. Une vague de fraîcheur." />
+    <meta
+      property="og:description"
+      content="Oceanic Scent, lessive liquide SEALSI 5 L. 1 carton = 3 bouteilles = 15 litres. Tarif et modalités confirmés selon votre demande."
+    />
+    <meta property="og:image" content="https://www.sealsi.com/assets/sealsi-og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Bouteille SEALSI Oceanic Scent 5 litres sur fond marine"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SEALSI — Le propre. Une vague de fraîcheur." />
+    <meta
+      name="twitter:description"
+      content="Oceanic Scent, lessive liquide SEALSI 5 L. Tarif et modalités confirmés selon votre demande."
+    />
+    <meta name="twitter:image" content="https://www.sealsi.com/assets/sealsi-og.jpg" />
+    <meta
+      name="twitter:image:alt"
+      content="Bouteille SEALSI Oceanic Scent 5 litres sur fond marine"
+    />
+    <script type="application/ld+json" id="site-schema">{"@context":"https://schema.org","@type":"Organization","name":"SEALSI","url":"https://www.sealsi.com/"}</script>
+    <!-- seo:end -->
+
     <meta name="theme-color" content="#04152F" />
 
     <!--
       Set the language and direction before the first paint, and preload the
-      hero that matches the URL, so Arabic visitors never see a flash of the
-      French layout or download the wrong hero image.
+      hero only on the home routes, so Arabic visitors never see a flash of the
+      French layout and other pages do not download an unused hero image.
     -->
     <script>
       (function () {
@@ -30,6 +62,9 @@
         var root = document.documentElement
         root.lang = isArabic ? 'ar' : 'fr'
         root.dir = isArabic ? 'rtl' : 'ltr'
+
+        var homePaths = ['/', '/ar', '/lessive/oceanic-5l', '/ar/lessive/oceanic-5l']
+        if (homePaths.indexOf(pathname) === -1) return
 
         var hero = isArabic ? 'oceanic-hero-ar' : 'oceanic-hero'
         var preload = document.createElement('link')
@@ -53,43 +88,8 @@
       })()
     </script>
 
-    <!-- Open Graph / aperçu social. Domaine à confirmer avant mise en ligne. -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="SEALSI" />
-    <meta property="og:locale" content="fr_FR" />
-    <meta property="og:locale:alternate" content="ar_MA" />
-    <meta property="og:url" content="https://www.sealsi.com/" />
-    <meta property="og:title" content="SEALSI — Le propre. Une vague de fraîcheur." />
-    <meta
-      property="og:description"
-      content="Oceanic Scent, lessive liquide SEALSI 5 L. 1 carton = 3 bouteilles = 15 litres. Tarif et modalités confirmés selon votre demande."
-    />
-    <meta property="og:image" content="https://www.sealsi.com/assets/sealsi-og.jpg" />
-    <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="Bouteille SEALSI Oceanic Scent 5 litres sur fond marine"
-    />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="SEALSI — Le propre. Une vague de fraîcheur." />
-    <meta
-      name="twitter:description"
-      content="Oceanic Scent, lessive liquide SEALSI 5 L. Tarif et modalités confirmés selon votre demande."
-    />
-    <meta name="twitter:image" content="https://www.sealsi.com/assets/sealsi-og.jpg" />
-    <meta
-      name="twitter:image:alt"
-      content="Bouteille SEALSI Oceanic Scent 5 litres sur fond marine"
-    />
-
     <link rel="icon" type="image/svg+xml" href="/assets/sealsi-star.svg" />
     <link rel="manifest" href="/manifest.webmanifest" />
-
-    <!-- Rempli par React avec les données localisées (Organization/WebSite/Product). -->
-    <script type="application/ld+json" id="site-schema"></script>
   </head>
   <body>
     <div id="root"></div>

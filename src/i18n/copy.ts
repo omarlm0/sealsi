@@ -1,6 +1,12 @@
-import type { Lang, PageId } from '../data/site'
+import { COMMERCE, CONTACT, LEGAL, SITE } from '../config/company.ts'
+import { PRODUCT } from '../data/site.ts'
+import type { Lang, PageId } from '../data/site.ts'
 
-export type { Lang } from '../data/site'
+export type { Lang } from '../data/site.ts'
+
+/** Host shown in the legal copy, derived from the canonical production URL. */
+const SITE_HOST = SITE.url.replace(/^https?:\/\//, '').replace(/\/+$/, '')
+const RETENTION_MONTHS = COMMERCE.dataRetentionMonths
 
 export type BenefitIcon = 'parfum' | 'nettoyant' | 'adoucissant' | 'anti-taches'
 export type ServiceIcon = 'spark' | 'box' | 'message' | 'grid'
@@ -39,12 +45,22 @@ const fr = {
     revendeurs: {
       title: 'Offre Revendeurs & Grossistes — SEALSI',
       description:
-        'Commercialisez la lessive liquide 5 L Oceanic Scent dans votre magasin. Cartons de 3 bouteilles, marges attractives et livraison rapide.',
+        'Commercialisez la lessive liquide 5 L Oceanic Scent dans votre magasin. Cartons de 3 bouteilles, conditions commerciales sur devis et livraison confirmée selon votre ville.',
     },
     professionnels: {
       title: 'Hôtels & Professionnels — SEALSI',
       description:
         'Solution linge pour hôtels, riads, résidences et blanchisseries : format 5 L concentré 4-en-1, 100 lavages, fraîcheur marine et devis sur-mesure.',
+    },
+    'professionnels-infos': {
+      title: 'Demande d’information professionnels — SEALSI',
+      description:
+        'Transmettez vos coordonnées : SEALSI revient vers vous avec une proposition adaptée aux volumes de votre établissement.',
+    },
+    'revendeurs-infos': {
+      title: 'Demande d’information revendeurs — SEALSI',
+      description:
+        'Transmettez vos coordonnées de commerce : SEALSI vous contacte au sujet des tarifs, volumes et conditions de livraison.',
     },
     'mentions-legales': {
       title: 'Mentions légales — SEALSI',
@@ -77,7 +93,7 @@ const fr = {
     languageAria: 'Langue du site',
     whatsappAria: 'Contacter SEALSI sur WhatsApp',
     cartAria: (n: number) =>
-      `Voir ma commande : ${n} carton${n === 1 ? '' : 's'}`,
+      `Ma commande — voir ${n} carton${n === 1 ? '' : 's'}`,
     cart: 'Ma commande',
     openMenu: 'Ouvrir le menu',
     closeMenu: 'Fermer le menu',
@@ -95,6 +111,7 @@ const fr = {
     resellers: 'Offre Revendeurs',
     professionals: 'Hôtels & Professionnels',
     meta: ['5 L par bouteille', '100 lavages*', 'Formule 4 en 1'],
+    footnote: `Dosage indicatif : ${PRODUCT.doseMl} ml par lavage, selon la charge du linge et la dureté de l’eau.`,
     caption: 'OCEANIC SCENT / LA SIGNATURE SEALSI',
   },
   benefits: {
@@ -115,6 +132,12 @@ const fr = {
     signatureAlt:
       'La signature SEALSI : étoile bleue, vague et tissu blanc',
     signatureLink: 'Explorer notre lessive',
+    productEyebrow: 'LE PRODUIT',
+    productLead:
+      'Le format 5 litres, pensé pour durer : jusqu’à 100 lavages par bouteille, une formule 4 en 1 et un parfum marin qui accompagne chaque cycle. Un carton réunit 3 bouteilles, soit 15 litres.',
+    productAlt:
+      'Bouteille SEALSI Oceanic Scent 5 litres, bleue avec bouchon doré',
+    productLink: 'Préparer ma commande',
     proEyebrow: 'POUR LES PROFESSIONNELS',
     proTitle1: 'Vos quantités.',
     proTitle2: 'Notre attention.',
@@ -204,6 +227,7 @@ const fr = {
       email: 'Envoyer par e-mail',
       copy: 'Copier le récapitulatif',
       copied: 'Récapitulatif copié',
+      recapLabel: 'Récapitulatif à sélectionner et copier',
       copyError:
         'La copie automatique est indisponible. Sélectionnez le texte du message ou utilisez WhatsApp / e-mail.',
       handoffSmall:
@@ -248,12 +272,14 @@ const fr = {
   },
   infoRequest: {
     eyebrow: 'DEMANDE D’INFORMATION',
+    breadcrumbCurrent: 'Demande d’information',
     title: 'Parlons de votre établissement.',
     lead:
       'Laissez vos coordonnées : nous revenons vers vous avec une proposition adaptée à vos volumes et à votre ville.',
     nameLabel: 'Nom complet',
     namePlaceholder: 'Votre nom et prénom',
     companyLabel: 'Nom de la société',
+    companyLabelReseller: 'Nom du commerce',
     companyPlaceholder: 'Votre établissement',
     emailLabel: 'E-mail',
     emailPlaceholder: 'Votre adresse e-mail',
@@ -295,35 +321,35 @@ const fr = {
     heroTitle1: 'Développez vos ventes',
     heroTitle2: 'avec Oceanic Scent 5 L.',
     heroLead:
-      'Épiceries, drogueries, supérettes et grossistes : proposez à vos clients une lessive liquide 5 L haut de gamme, conditionnée par cartons de 3 bouteilles, avec une marge commerciale attractive.',
+      'Épiceries, drogueries, supérettes et grossistes : proposez à vos clients une lessive liquide 5 L haut de gamme, conditionnée par cartons de 3 bouteilles. Les conditions commerciales sont confirmées selon vos volumes.',
     heroButton: 'Commander pour mon commerce',
-    whatsappButton: 'Tarifs revendeurs WhatsApp',
+    whatsappButton: 'Tarifs revendeurs sur WhatsApp',
     perCarton: 'par carton (3 × 5 L = 15 L)',
     servicesEyebrow: 'LES ATOUTS REVENDEURS',
-    servicesTitle1: 'Rentabilité, rotation,',
-    servicesTitle2: 'un produit qui fidélise.',
+    servicesTitle1: 'Un format lisible en rayon,',
+    servicesTitle2: 'des conditions sur devis.',
     servicesLead:
-      'Une formule 4 en 1 plébiscitée par les ménages et un format économique qui génère des réachats réguliers dans votre point de vente.',
+      'Une formule 4 en 1 et un conditionnement de 3 × 5 L pensés pour la présentation en rayon. Les conditions commerciales sont précisées dans le devis.',
     services: [
       {
         icon: 'spark',
-        title: 'Forte rotation en rayon',
-        text: 'Le format 5 L 4-en-1 répond parfaitement à la recherche de volume et d’économie des familles, garantissant des ventes rapides.',
+        title: 'Un format lisible en rayon',
+        text: 'Le format 5 L se présente facilement en rayon, avec un conditionnement clair et une contenance adaptée aux achats de volume.',
       },
       {
         icon: 'grid',
-        title: 'Marges & tarifs dégressifs',
-        text: 'Bénéficiez de conditions d’achat grossiste étudiées pour préserver votre marge commerciale sur chaque carton vendu.',
+        title: 'Conditions d’achat sur devis',
+        text: 'Les tarifs et remises sont établis dans le devis, selon les volumes retenus et les modalités convenues ensemble.',
       },
       {
         icon: 'box',
-        title: 'Cartons protecteurs 3 × 5 L',
-        text: 'Conditionnement robuste de 15 L, facile à empiler en réserve, évitant les risques de casse et facilitant la manutention.',
+        title: 'Cartons 3 × 5 L',
+        text: 'Conditionnement de 15 L, facile à empiler en réserve et à manipuler au quotidien.',
       },
       {
         icon: 'message',
         title: 'Approvisionnement direct',
-        text: 'Un contact direct avec notre équipe commerciale pour des réassorts fluides, des stocks sécurisés et des livraisons rapides.',
+        text: 'Un contact direct avec notre équipe commerciale pour organiser vos réassorts et confirmer les modalités de livraison.',
       },
     ],
     packagesEyebrow: 'ESTIMEZ VOTRE COMMANDE',
@@ -354,7 +380,7 @@ const fr = {
       {
         question: 'Quels sont les délais et zones de livraison ?',
         answer:
-          'Nous assurons des livraisons rapides sur les principales agglomérations. Le délai exact et les modalités d’acheminement sont confirmés selon votre localisation.',
+          'Les livraisons sont organisées sur les principales agglomérations. Le délai exact et les modalités d’acheminement sont confirmés selon votre localisation.',
       },
       {
         question: 'Fournissez-vous une facture avec mention légale ?',
@@ -372,7 +398,7 @@ const fr = {
     heroLead:
       'Hôtels, riads, résidences, blanchisseries et collectivités : garantissez à vos résidents un linge d’une douceur irréprochable et un parfum marin signature, tout en maîtrisant votre coût par cycle de lavage.',
     heroButton: 'Demander un devis établissement',
-    whatsappButton: 'Devis rapide sur WhatsApp',
+    whatsappButton: 'Devis sur WhatsApp',
     perCarton: 'par carton (3 × 5 L = 300 lavages)',
     servicesEyebrow: 'SOLUTIONS ÉTABLISSEMENTS',
     servicesTitle1: 'Soin du linge, rentabilité,',
@@ -532,22 +558,22 @@ const fr = {
           {
             title: 'Éditeur du site',
             paragraphs: [
-              'Le site sealsi.com est édité par [À COMPLÉTER — raison sociale], [À COMPLÉTER — forme juridique], au capital de [À COMPLÉTER — capital social].',
-              'Siège social : [À COMPLÉTER — adresse du siège social].',
-              'Immatriculation : [À COMPLÉTER — SIRET / registre du commerce]. Numéro de TVA intracommunautaire : [À COMPLÉTER — numéro de TVA intracommunautaire].',
-              'Contact : contact@sealsi.com — +212 657 567 876.',
+              `Le site ${SITE_HOST} est édité par ${LEGAL.companyName}, ${LEGAL.legalForm}, au capital de ${LEGAL.capital}.`,
+              `Siège social : ${LEGAL.address}.`,
+              `Immatriculation : ${LEGAL.registration}. Numéro de TVA intracommunautaire : ${LEGAL.vat}.`,
+              `Contact : ${CONTACT.email} — ${CONTACT.phoneDisplay}.`,
             ],
           },
           {
             title: 'Responsable de la publication',
             paragraphs: [
-              'Le responsable de la publication est [À COMPLÉTER — responsable de la publication].',
+              `Le responsable de la publication est ${LEGAL.publicationDirector}.`,
             ],
           },
           {
             title: 'Hébergement',
             paragraphs: [
-              'Le site est hébergé par [À COMPLÉTER — nom de l’hébergeur], dont l’adresse est [À COMPLÉTER — adresse de l’hébergeur]. Téléphone : [À COMPLÉTER — téléphone de l’hébergeur].',
+              `Le site est hébergé par ${LEGAL.hostName}, dont l’adresse est ${LEGAL.hostAddress}. Téléphone : ${LEGAL.hostPhone}.`,
             ],
           },
           {
@@ -587,8 +613,8 @@ const fr = {
           {
             title: 'Responsable du traitement',
             paragraphs: [
-              'Le responsable du traitement est [À COMPLÉTER — raison sociale], [À COMPLÉTER — forme juridique], dont le siège social est situé [À COMPLÉTER — adresse du siège social].',
-              'Pour toute question relative à vos données : contact@sealsi.com.',
+              `Le responsable du traitement est ${LEGAL.companyName}, ${LEGAL.legalForm}, dont le siège social est situé ${LEGAL.address}.`,
+              `Pour toute question relative à vos données : ${CONTACT.email}.`,
             ],
           },
           {
@@ -615,7 +641,7 @@ const fr = {
           {
             title: 'Durée de conservation',
             paragraphs: [
-              'Les données liées à une demande sont conservées pendant 12 mois à compter du dernier contact, sauf obligation légale de conservation plus longue ou demande d’effacement anticipée.',
+              `Les données liées à une demande sont conservées pendant ${RETENTION_MONTHS} mois à compter du dernier contact, sauf obligation légale de conservation plus longue ou demande d’effacement anticipée.`,
               'Les documents comptables et commerciaux sont conservés pour la durée légale applicable.',
             ],
           },
@@ -623,7 +649,7 @@ const fr = {
             title: 'Vos droits',
             paragraphs: [
               'Vous disposez d’un droit d’accès, de rectification, d’effacement, de limitation, d’opposition et, lorsque la loi le prévoit, de portabilité de vos données. Vous pouvez également retirer votre consentement à tout moment.',
-              'Pour exercer ces droits, écrivez à contact@sealsi.com en précisant votre demande. Une réponse vous sera apportée dans les délais prévus par la réglementation.',
+              `Pour exercer ces droits, écrivez à ${CONTACT.email} en précisant votre demande. Une réponse vous sera apportée dans les délais prévus par la réglementation.`,
               'Si vous estimez, après nous avoir contactés, que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à l’autorité de contrôle compétente. En France, il s’agit de la Commission nationale de l’informatique et des libertés (CNIL), 3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07, ou cnil.fr.',
             ],
           },
@@ -706,8 +732,8 @@ const fr = {
           {
             title: 'Réclamations et litiges',
             paragraphs: [
-              'Toute réclamation peut être adressée à contact@sealsi.com ou au +212 657 567 876, en précisant la référence de la demande ou du devis.',
-              'Le client consommateur peut recourir gratuitement à un médiateur de la consommation : [À COMPLÉTER — médiateur de la consommation].',
+              `Toute réclamation peut être adressée à ${CONTACT.email} ou au ${CONTACT.phoneDisplay}, en précisant la référence de la demande ou du devis.`,
+              `Le client consommateur peut recourir gratuitement à un médiateur de la consommation : ${LEGAL.mediator}.`,
               'À défaut de résolution amiable, le litige sera soumis aux juridictions compétentes selon les règles légales applicables.',
             ],
           },
@@ -745,12 +771,22 @@ const ar: Copy = {
     revendeurs: {
       title: 'عرض الموزعين ونقاط البيع — SEALSI',
       description:
-        'بيع غسول أوشيانيك 5 لتر في محلاتكم: تعبئة كرتونية من 3 زجاجات، هوامش ربح مجزية وتوصيل سريع وموثوق.',
+        'بيع غسول أوشيانيك 5 لتر في محلاتكم: تعبئة كرتونية من 3 زجاجات، وشروط تجارية حسب العرض، وتوصيل يُؤكَّد حسب مدينتكم.',
     },
     professionnels: {
       title: 'الفنادق والمحترفين — SEALSI',
       description:
         'حلول الغسيل للفنادق، الرياضات، دور الضيافة والمغاسل: غسول 5 لتر 4 في 1، 100 غسلة وانتعاش بحري مع عروض أسعار مخصصة.',
+    },
+    'professionnels-infos': {
+      title: 'طلب معلومات للمهنيين — SEALSI',
+      description:
+        'أرسل بيانات مؤسستك وسيعود إليك فريق SEALSI بعرض يناسب حجم أعمالك واحتياجاتك.',
+    },
+    'revendeurs-infos': {
+      title: 'طلب معلومات للموزعين — SEALSI',
+      description:
+        'أرسل بيانات متجرك ليتواصل معك فريق SEALSI بخصوص الأسعار والكميات وشروط التوصيل.',
     },
     'mentions-legales': {
       title: 'المعلومات القانونية — SEALSI',
@@ -779,8 +815,8 @@ const ar: Copy = {
     homeAria: 'SEALSI — الرئيسية',
     mainNavAria: 'التنقل الرئيسي',
     languageAria: 'لغة الموقع',
-    whatsappAria: 'تواصل مع SEALSI عبر واتساب',
-    cartAria: (n: number) => `عرض طلبي: ${n} كرتونة`,
+    whatsappAria: 'تواصل مع SEALSI عبر WhatsApp',
+    cartAria: (n: number) => `طلبي — عرض ${n} كرتونة`,
     cart: 'طلبي',
     openMenu: 'فتح القائمة',
     closeMenu: 'إغلاق القائمة',
@@ -798,6 +834,7 @@ const ar: Copy = {
     resellers: 'عرض الموزعين',
     professionals: 'الفنادق والمحترفين',
     meta: ['5 لترات للزجاجة', '100 غسلة*', 'تركيبة 4 في 1'],
+    footnote: `جرعة إرشادية: ${PRODUCT.doseMl} مل لكل غسلة، حسب كمية الغسيل وعُسر الماء.`,
     caption: 'OCEANIC SCENT / توقيع SEALSI',
   },
   benefits: {
@@ -817,6 +854,11 @@ const ar: Copy = {
       'نجمة مضيئة، وماء متحرك، وقماش أبيض: علامات النقاء والانتعاش والراحة من SEALSI.',
     signatureAlt: 'توقيع SEALSI: نجمة زرقاء وموجة وقماش أبيض',
     signatureLink: 'اكتشف غسولنا',
+    productEyebrow: 'المنتج',
+    productLead:
+      'عبوة سعة 5 لترات مصممة لتدوم: حتى 100 غسلة للزجاجة، وتركيبة 4 في 1 وعطر بحري يرافق كل دورة غسيل. تضم الكرتونة 3 زجاجات، أي 15 لترًا.',
+    productAlt: 'زجاجة SEALSI Oceanic Scent سعة 5 لترات، زرقاء بغطاء ذهبي',
+    productLink: 'حضّر طلبي',
     proEyebrow: 'للمحترفين',
     proTitle1: 'كمياتك.',
     proTitle2: 'وعنايتنا.',
@@ -903,6 +945,7 @@ const ar: Copy = {
       email: 'أرسل بالبريد الإلكتروني',
       copy: 'انسخ الملخص',
       copied: 'تم نسخ الملخص',
+      recapLabel: 'الملخص لتحديده ونسخه',
       copyError:
         'النسخ التلقائي غير متاح. حدّد نص الرسالة أو استخدم واتساب / البريد الإلكتروني.',
       handoffSmall: 'تحتوي الرسالة على بياناتك وتفاصيل طلبك. راجعها قبل الإرسال.',
@@ -945,11 +988,13 @@ const ar: Copy = {
   },
   infoRequest: {
     eyebrow: 'طلب معلومات',
+    breadcrumbCurrent: 'طلب معلومات',
     title: 'لنتحدث عن مؤسستك.',
     lead: 'اترك بياناتك وسنعود إليك بعرض يناسب كمياتك ومدينتك.',
     nameLabel: 'الاسم الكامل',
     namePlaceholder: 'اسمك ونسبك',
     companyLabel: 'اسم الشركة',
+    companyLabelReseller: 'اسم المتجر',
     companyPlaceholder: 'مؤسستك',
     emailLabel: 'البريد الإلكتروني',
     emailPlaceholder: 'بريدك الإلكتروني',
@@ -989,35 +1034,35 @@ const ar: Copy = {
     heroTitle1: 'طوّروا مبيعاتكم',
     heroTitle2: 'مع غسول أوشيانيك 5 لتر.',
     heroLead:
-      'محلات البقالة، مستودعات المنظفات، الأسواق الممتازة والموزعون: وفروا لزبائنكم غسولاً سائلاً ممتازاً سعة 5 لتر، معبأ في كراتين من 3 زجاجات، بهامش ربح تجاري مجزٍ.',
+      'محلات البقالة، مستودعات المنظفات، الأسواق الممتازة والموزعون: وفروا لزبائنكم غسولاً سائلاً ممتازاً سعة 5 لتر، معبأ في كراتين من 3 زجاجات. وتُؤكَّد الشروط التجارية حسب كمياتكم.',
     heroButton: 'طلب كراتين لمحلي التجاري',
     whatsappButton: 'أسعار الموزعين عبر واتساب',
     perCarton: 'لكل كرتونة (3 × 5 لتر = 15 لتر)',
     servicesEyebrow: 'مزايا الموزعين',
-    servicesTitle1: 'مردودية ممتازة، مبيعات سريعة،',
-    servicesTitle2: 'ومنتج يكسب وفاء الزبائن.',
+    servicesTitle1: 'صيغة واضحة في الرف،',
+    servicesTitle2: 'وأسعار تُحدَّد في عرض السعر.',
     servicesLead:
-      'تركيبة 4 في 1 يفضلها المستهلكون وحجم اقتصادي يضمن مشتريات متكررة في نقطة بيعكم.',
+      'تركيبة 4 في 1 وتعبئة من 3 × 5 لتر مناسبة للعرض في نقطة بيعكم. وتُحدَّد الشروط التجارية في عرض السعر.',
     services: [
       {
         icon: 'spark',
-        title: 'إقبال سريع في الرفوف',
-        text: 'حجم 5 لتر مع تركيبة 4 في 1 يلبي متطلبات الأسر من حيث التوفير والفعالية، مما يضمن مبيعات سريعة.',
+        title: 'تغليف واضح في الرف',
+        text: 'حجم 5 لتر يسهل عرضه في الرف، مع تعبئة واضحة وسهلة القراءة.',
       },
       {
         icon: 'grid',
-        title: 'هوامش ربح وأسعار تنازلية',
-        text: 'استفيدوا من شروط تسعير مخصصة للجملة للحفاظ على هامش ربحكم في كل كرتونة تباع.',
+        title: 'شروط الشراء عبر عرض السعر',
+        text: 'تُحدَّد الأسعار والتخفيضات في عرض السعر حسب الكميات والترتيبات المتفق عليها.',
       },
       {
         icon: 'box',
-        title: 'كراتين متينة 3 × 5 لتر',
-        text: 'تعبئة متينة سعة 15 لتر تسهل التخزين والترتيب في المستودع وتقلل من مخاطر التلف.',
+        title: 'كراتين 3 × 5 لتر',
+        text: 'تعبئة سعة 15 لتر يسهل تخزينها وترتيبها في المستودع.',
       },
       {
         icon: 'message',
-        title: 'تزويد مباشر ومستمر',
-        text: 'تواصل مباشر مع فريقنا التجاري لتأمين التموين المنتظم وتفادي أي نفاد في المخزون.',
+        title: 'تزويد مباشر',
+        text: 'تواصل مباشر مع فريقنا التجاري لتنظيم تموينكم المنتظم وتأكيد شروط التوصيل.',
       },
     ],
     packagesEyebrow: 'قدّر طلبيتك',
@@ -1044,7 +1089,7 @@ const ar: Copy = {
       },
       {
         question: 'ما هي مواعيد ومناطق التوصيل؟',
-        answer: 'نوفر التوصيل السريع إلى المدن الرئيسية، ويتم تأكيد الموعد المحدد بناءً على موقعكم.',
+        answer: 'يُرتَّب التوصيل إلى المدن الرئيسية، ويتم تأكيد الموعد المحدد بناءً على موقعكم.',
       },
       {
         question: 'هل تقدمون فواتير قانونية؟',
@@ -1061,7 +1106,7 @@ const ar: Copy = {
     heroLead:
       'فنادق، رياضات، دور ضيافة، مصبغات ومؤسسات: اضمنوا لزبائنكم غسيلاً فائق النعومة بعطر بحري مميز، مع التحكم الكامل في تكلفة كل دورة غسيل.',
     heroButton: 'طلب عرض أسعار للمؤسسات',
-    whatsappButton: 'عرض أسعار سريع عبر واتساب',
+    whatsappButton: 'عرض أسعار عبر واتساب',
     perCarton: 'لكل كرتونة (3 × 5 لتر = 300 غسلة)',
     servicesEyebrow: 'حلول المؤسسات',
     servicesTitle1: 'العناية بالأقمشة، المردودية،',
@@ -1214,20 +1259,20 @@ const ar: Copy = {
           {
             title: 'ناشر الموقع',
             paragraphs: [
-              'موقع sealsi.com ينشره [À COMPLÉTER — raison sociale]، [À COMPLÉTER — forme juridique]، برأس مال قدره [À COMPLÉTER — capital social].',
-              'المقر الاجتماعي: [À COMPLÉTER — adresse du siège social].',
-              'التسجيل: [À COMPLÉTER — SIRET / registre du commerce]. رقم ضريبة القيمة المضافة: [À COMPLÉTER — numéro de TVA intracommunautaire].',
-              'التواصل: contact@sealsi.com — +212 657 567 876.',
+              `موقع ${SITE_HOST} ينشره ${LEGAL.companyName}، ${LEGAL.legalForm}، برأس مال قدره ${LEGAL.capital}.`,
+              `المقر الاجتماعي: ${LEGAL.address}.`,
+              `التسجيل: ${LEGAL.registration}. رقم ضريبة القيمة المضافة: ${LEGAL.vat}.`,
+              `التواصل: ${CONTACT.email} — ${CONTACT.phoneDisplay}.`,
             ],
           },
           {
             title: 'مسؤول النشر',
-            paragraphs: ['مسؤول النشر هو [À COMPLÉTER — responsable de la publication].'],
+            paragraphs: [`مسؤول النشر هو ${LEGAL.publicationDirector}.`],
           },
           {
             title: 'الاستضافة',
             paragraphs: [
-              'يُستضاف الموقع لدى [À COMPLÉTER — nom de l’hébergeur]، وعنوانه [À COMPLÉTER — adresse de l’hébergeur]. الهاتف: [À COMPLÉTER — téléphone de l’hébergeur].',
+              `يُستضاف الموقع لدى ${LEGAL.hostName}، وعنوانه ${LEGAL.hostAddress}. الهاتف: ${LEGAL.hostPhone}.`,
             ],
           },
           {
@@ -1267,8 +1312,8 @@ const ar: Copy = {
           {
             title: 'مسؤول المعالجة',
             paragraphs: [
-              'مسؤول المعالجة هو [À COMPLÉTER — raison sociale]، [À COMPLÉTER — forme juridique]، ومقره الاجتماعي [À COMPLÉTER — adresse du siège social].',
-              'لأي سؤال يتعلق ببياناتك: contact@sealsi.com.',
+              `مسؤول المعالجة هو ${LEGAL.companyName}، ${LEGAL.legalForm}، ومقره الاجتماعي ${LEGAL.address}.`,
+              `لأي سؤال يتعلق ببياناتك: ${CONTACT.email}.`,
             ],
           },
           {
@@ -1295,7 +1340,7 @@ const ar: Copy = {
           {
             title: 'مدة الحفظ',
             paragraphs: [
-              'تُحفظ البيانات المرتبطة بالطلب لمدة 12 شهرًا من آخر تواصل، إلا إذا كان هناك التزام قانوني بحفظ أطول أو طلب محو مسبق.',
+              `تُحفظ البيانات المرتبطة بالطلب لمدة ${RETENTION_MONTHS} شهرًا من آخر تواصل، إلا إذا كان هناك التزام قانوني بحفظ أطول أو طلب محو مسبق.`,
               'تُحفظ الوثائق المحاسبية والتجارية للمدة القانونية المطبقة.',
             ],
           },
@@ -1303,7 +1348,7 @@ const ar: Copy = {
             title: 'حقوقك',
             paragraphs: [
               'لديك حق الوصول والتصحيح والمحو والتقييد والاعتراض، وعند ما ينص القانون عليه، حق نقل بياناتك. يمكنك أيضًا سحب موافقتك في أي وقت.',
-              'لممارسة هذه الحقوق، اكتب إلى contact@sealsi.com مع توضيح طلبك. ستُقدَّم لك إجابة في المدد التي ينص عليها القانون.',
+              `لممارسة هذه الحقوق، اكتب إلى ${CONTACT.email} مع توضيح طلبك. ستُقدَّم لك إجابة في المدد التي ينص عليها القانون.`,
               'إذا رأيت، بعد التواصل معنا، أن حقوقك غير محترمة، يمكنك تقديم شكوى إلى السلطة الرقابية المختصة. في فرنسا تتعلق الأمر باللجنة الوطنية للمعلوماتية والحريات (CNIL)، 3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07، أو cnil.fr.',
             ],
           },
@@ -1386,8 +1431,8 @@ const ar: Copy = {
           {
             title: 'الشكاوى والنزاعات',
             paragraphs: [
-              'يمكن إرسال أي شكوى إلى contact@sealsi.com أو إلى +212 657 567 876، مع ذكر مرجع الطلب أو العرض.',
-              'يمكن للعميل المستهلك اللجوء مجانًا إلى وسيط استهلاكي: [À COMPLÉTER — médiateur de la consommation].',
+              `يمكن إرسال أي شكوى إلى ${CONTACT.email} أو إلى ${CONTACT.phoneDisplay}، مع ذكر مرجع الطلب أو العرض.`,
+              `يمكن للعميل المستهلك اللجوء مجانًا إلى وسيط استهلاكي: ${LEGAL.mediator}.`,
               'وفي حال عدم التوصل إلى حل ودي، يُحال النزاع إلى المحاكم المختصة وفق القواعد القانونية المطبقة.',
             ],
           },

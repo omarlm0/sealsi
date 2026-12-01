@@ -65,6 +65,31 @@ for (const width of [640, 960, 1280]) {
 }
 
 /**
+ * 192 × 192 and 512 × 512 PNG app icons, generated from the brand star.
+ * A solid navy square keeps them usable as maskable icons.
+ */
+async function buildAppIcons() {
+  const starPath =
+    'M64 5C69 39 89 59 123 64C89 69 69 89 64 123C59 89 39 69 5 64C39 59 59 39 64 5Z'
+
+  for (const size of [192, 512]) {
+    const svg = `
+      <svg width="${size}" height="${size}" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+        <rect width="128" height="128" fill="#04152F" />
+        <g transform="translate(16 16) scale(0.75)">
+          <path d="${starPath}" fill="#70DFEF" />
+        </g>
+      </svg>
+    `
+    const out = `public/assets/icon-${size}.png`
+    await sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toFile(out)
+    outputs.push([out, fs.statSync(out).size])
+  }
+}
+
+await buildAppIcons()
+
+/**
  * 1200 × 630 Open Graph card. The hero scene already reserves its left half
  * for readable text, so the card keeps the real product scene instead of a
  * synthetic mockup. A left gradient guarantees text contrast.

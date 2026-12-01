@@ -26,8 +26,15 @@ function readLang(): Lang {
   return parseLocation(window.location).lang
 }
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>(readLang)
+export function LanguageProvider({
+  children,
+  initialLang,
+}: {
+  children: ReactNode
+  /** Forces a language for tests/prerendering; the URL wins in the browser. */
+  initialLang?: Lang
+}) {
+  const [lang, setLangState] = useState<Lang>(() => initialLang ?? readLang())
 
   const setLang = useCallback((next: Lang) => {
     setLangState(next)

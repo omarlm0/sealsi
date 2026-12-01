@@ -13,11 +13,14 @@ import {
 import type { InfoAudience, InfoRequestDetails } from '../config/business'
 import type { PageId } from '../data/site'
 import type { Copy } from '../i18n/copy'
+import { restoreFocus, selectAllText } from '../lib/focus'
 import { useLanguage } from '../i18n/LanguageContext'
 import { Icon } from './Icon'
 
 type InfoRequestFormProps = {
   audience: InfoAudience
+  /** Id of the page heading that names the form for assistive technology. */
+  labelledBy: string
   onNavigate: (page: PageId, section?: string) => void
 }
 
@@ -48,16 +51,14 @@ const INITIAL_VALUES: FormValues = {
 const PHONE_PATTERN = /^[+0-9 ()-]{8,20}$/
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-function validate(
+export function validate(
   values: FormValues,
   audience: InfoAudience,
   copy: Copy,
 ): FormErrors {
   const next: FormErrors = {}
 
-  if (audience === 'professional' && !values.company.trim()) {
-    next.company = copy.infoRequest.errors.company
-  }
+  if (!values.company.trim()) next.company = copy.infoRequest.errors.company
   if (audience === 'reseller' && !values.name.trim()) {
     next.name = copy.infoRequest.errors.name
   }
@@ -70,12 +71,14 @@ function validate(
   return next
 }
 
-/**
- * Short information-request form shown on the professional and reseller pages.
+export type InfoFormValues = FormValues
+export type InfoFormErrors = FormErrors
+
+/** Short information-request form shown on the professional and reseller pages.
  * It asks only for contact details — no quantity, since the volume buttons
  * already carry a carton count to `/demande`.
  */
-export function InfoRequestForm({ audience, onNavigate }: InfoRequestFormProps) {
+export function InfoRequestForm({ audience, labelledBy, onNavigate }: InfoRequestFormProps) {
   const { c, lang, hrefFor } = useLanguage()
   const [values, setValues] = useState<FormValues>(INITIAL_VALUES)
   const [errors, setErrors] = useState<FormErrors>({})
@@ -86,6 +89,8 @@ export function InfoRequestForm({ audience, onNavigate }: InfoRequestFormProps) 
   const [dialogMode, setDialogMode] = useState<DialogMode | null>(null)
   const [copyState, setCopyState] = useState<CopyState>('idle')
   const dialogRef = useRef<HTMLDialogElement>(null)
+  const submitRef = useRef<HTMLButtonElement>(null)
+  const recapRef = useRef<HTMLTextAreaElement>(null)
 
   useEffect(() => {
     const dialog = dialogRef.current
@@ -93,6 +98,21 @@ export function InfoRequestForm({ audience, onNavigate }: InfoRequestFormProps) 
     if (dialogMode && !dialog.open) dialog.showModal()
     if (!dialogMode && dialog.open) dialog.close()
   }, [dialogMode])
+
+  // The native `close` event does not bubble, so React's `onClose` never fires
+  // for a <dialog> closed by a method="dialog" form. Listen directly so focus
+  // always returns to the submit button.
+  useEffect(() => {
+    const dialog = dialogRef.current
+    if (!dialog) return
+    const handleClose = () => {
+      setDialogMode(null)
+      setCopyState('idle')
+      restoreFocus(submitRef.current)
+    }
+    dialog.addEventListener('close', handleClose)
+    return () => dialog.removeEventListener('close', handleClose)
+  }, [])
 
   useEffect(() => {
     if (copyState !== 'copied') return
@@ -119,7 +139,7 @@ export function InfoRequestForm({ audience, onNavigate }: InfoRequestFormProps) 
     const fieldOrder: Array<keyof FormValues> =
       audience === 'professional'
         ? ['company', 'email', 'phone', 'address', 'city', 'consent']
-        : ['name', 'email', 'phone', 'address', 'city', 'consent']
+        : ['company', 'name', 'email', 'phone', 'address', 'city', 'consent']
     const firstInvalid = fieldOrder.find((field) => nextErrors[field])
     if (firstInvalid) {
       document.getElementById(`info-${firstInvalid}`)?.focus()
@@ -179,16 +199,13 @@ export function InfoRequestForm({ audience, onNavigate }: InfoRequestFormProps) 
   const copyMessage = async () => {
     if (!lastRequest) return
     try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard API unavailable')
       await navigator.clipboard.writeText(recapMessage)
       setCopyState('copied')
     } catch {
       setCopyState('error')
+      selectAllText(recapRef.current)
     }
-  }
-
-  const closeDialog = () => {
-    setDialogMode(null)
-    setCopyState('idle')
   }
 
   const hasErrors = Object.keys(errors).length > 0
@@ -226,44 +243,31 @@ export function InfoRequestForm({ audience, onNavigate }: InfoRequestFormProps) 
           {c.request.dialog.copyError}
         </p>
       ) : null}
+      <label className="visually-hidden" htmlFor="info-recap-text">
+        {c.request.dialog.recapLabel}
+      </label>
+      <textarea
+        ref={recapRef}
+        id="info-recap-text"
+        className="dialog-recap"
+        readOnly
+        rows={5}
+        value={recapMessage}
+        onFocus={(event) => event.currentTarget.select()}
+      />
       <p className="small muted">{c.request.dialog.handoffSmall}</p>
     </>
   ) : null
 
   return (
-    <section className="section info-section" id="infos" aria-labelledby="infos-title">
-      <div className="wrap info-grid">
-        <div className="info-intro">
-          <span className="eyebrow">{c.infoRequest.eyebrow}</span>
-          <h2 id="infos-title">{c.infoRequest.title}</h2>
-          <p className="lead">{c.infoRequest.lead}</p>
-
-          <div className="form-direct">
-            <h3>{c.request.directTitle}</h3>
-            <p>{c.request.directLead}</p>
-            <div className="form-direct-links">
-              <a
-                href={whatsappLink(c.infoRequest.directMessage)}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Icon name="whatsapp" /> WhatsApp
-              </a>
-              <a href={CONTACT.phoneHref} dir="ltr">
-                <Icon name="phone" /> {CONTACT.phoneDisplay}
-              </a>
-              <a
-                href={mailtoLink(c.infoRequest.mailSubject, c.infoRequest.directMessage)}
-                dir="ltr"
-              >
-                <Icon name="mail" /> {CONTACT.email}
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div className="info-panel">
-          <form className="info-form" noValidate onSubmit={handleSubmit}>
+    <>
+      <div className="info-panel">
+        <form
+          className="info-form"
+          aria-labelledby={labelledBy}
+          noValidate
+          onSubmit={handleSubmit}
+        >
             {hasErrors ? (
               <p className="form-alert" role="alert">
                 {c.request.formAlert}
@@ -284,47 +288,54 @@ export function InfoRequestForm({ audience, onNavigate }: InfoRequestFormProps) 
             </div>
 
             <div className="form-grid">
-              {audience === 'professional' ? (
-                <div className="field full-row">
-                  <label htmlFor="info-company">{c.infoRequest.companyLabel}</label>
-                  <input
-                    id="info-company"
-                    name="company"
-                    autoComplete="organization"
-                    required
-                    placeholder={c.infoRequest.companyPlaceholder}
-                    value={values.company}
-                    onChange={(event) => update('company', event.target.value)}
-                    aria-invalid={Boolean(errors.company)}
-                    aria-describedby={describedBy('company')}
-                  />
-                  {errors.company ? (
-                    <p className="field-error" id="info-company-error">
-                      {errors.company}
-                    </p>
+              <div className="field full-row">
+                <label htmlFor="info-company">
+                  {audience === 'reseller'
+                    ? c.infoRequest.companyLabelReseller
+                    : c.infoRequest.companyLabel}
+                </label>
+                <input
+                  id="info-company"
+                  name="company"
+                  autoComplete="organization"
+                  required
+                  placeholder={c.infoRequest.companyPlaceholder}
+                  value={values.company}
+                  onChange={(event) => update('company', event.target.value)}
+                  aria-invalid={Boolean(errors.company)}
+                  aria-describedby={describedBy('company')}
+                />
+                {errors.company ? (
+                  <p className="field-error" id="info-company-error">
+                    {errors.company}
+                  </p>
+                ) : null}
+              </div>
+
+              <div className="field full-row">
+                <label htmlFor="info-name">
+                  {c.infoRequest.nameLabel}
+                  {audience === 'professional' ? (
+                    <span className="optional"> {c.request.fields.optional}</span>
                   ) : null}
-                </div>
-              ) : (
-                <div className="field full-row">
-                  <label htmlFor="info-name">{c.infoRequest.nameLabel}</label>
-                  <input
-                    id="info-name"
-                    name="name"
-                    autoComplete="name"
-                    required
-                    placeholder={c.infoRequest.namePlaceholder}
-                    value={values.name}
-                    onChange={(event) => update('name', event.target.value)}
-                    aria-invalid={Boolean(errors.name)}
-                    aria-describedby={describedBy('name')}
-                  />
-                  {errors.name ? (
-                    <p className="field-error" id="info-name-error">
-                      {errors.name}
-                    </p>
-                  ) : null}
-                </div>
-              )}
+                </label>
+                <input
+                  id="info-name"
+                  name="name"
+                  autoComplete="name"
+                  required={audience === 'reseller'}
+                  placeholder={c.infoRequest.namePlaceholder}
+                  value={values.name}
+                  onChange={(event) => update('name', event.target.value)}
+                  aria-invalid={audience === 'reseller' && Boolean(errors.name)}
+                  aria-describedby={describedBy('name')}
+                />
+                {errors.name ? (
+                  <p className="field-error" id="info-name-error">
+                    {errors.name}
+                  </p>
+                ) : null}
+              </div>
 
               <div className="field full-row">
                 <label htmlFor="info-email">{c.infoRequest.emailLabel}</label>
@@ -452,7 +463,12 @@ export function InfoRequestForm({ audience, onNavigate }: InfoRequestFormProps) 
               </p>
             ) : null}
 
-            <button className="btn btn-primary full" type="submit" disabled={submitting}>
+            <button
+              ref={submitRef}
+              className="btn btn-primary full"
+              type="submit"
+              disabled={submitting}
+            >
               {submitting ? (
                 c.request.submitting
               ) : (
@@ -464,13 +480,34 @@ export function InfoRequestForm({ audience, onNavigate }: InfoRequestFormProps) 
             <p className="small muted form-footnote">{c.infoRequest.footnote}</p>
           </form>
         </div>
+
+      <div className="form-direct info-direct">
+        <h2>{c.request.directTitle}</h2>
+        <p>{c.request.directLead}</p>
+        <div className="form-direct-links">
+          <a
+            href={whatsappLink(c.infoRequest.directMessage)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Icon name="whatsapp" /> WhatsApp
+          </a>
+          <a href={CONTACT.phoneHref} dir="ltr">
+            <Icon name="phone" /> {CONTACT.phoneDisplay}
+          </a>
+          <a
+            href={mailtoLink(c.infoRequest.mailSubject, c.infoRequest.directMessage)}
+            dir="ltr"
+          >
+            <Icon name="mail" /> {CONTACT.email}
+          </a>
+        </div>
       </div>
 
       <dialog
         ref={dialogRef}
         className="demo-dialog"
         aria-labelledby="info-dialog-title"
-        onClose={closeDialog}
       >
         <div className="demo-dialog-inner">
           {dialogMode === 'sent' && lastRequest ? (
@@ -513,6 +550,6 @@ export function InfoRequestForm({ audience, onNavigate }: InfoRequestFormProps) 
           ) : null}
         </div>
       </dialog>
-    </section>
+    </>
   )
 }

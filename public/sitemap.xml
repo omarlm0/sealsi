@@ -74,6 +74,42 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.sealsi.com/professionnels/infos</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.sealsi.com/professionnels/infos"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.sealsi.com/ar/professionnels/infos"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sealsi.com/professionnels/infos"/>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.sealsi.com/ar/professionnels/infos</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.sealsi.com/professionnels/infos"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.sealsi.com/ar/professionnels/infos"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sealsi.com/professionnels/infos"/>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.sealsi.com/revendeurs/infos</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.sealsi.com/revendeurs/infos"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.sealsi.com/ar/revendeurs/infos"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sealsi.com/revendeurs/infos"/>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.sealsi.com/ar/revendeurs/infos</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.sealsi.com/revendeurs/infos"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.sealsi.com/ar/revendeurs/infos"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sealsi.com/revendeurs/infos"/>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.sealsi.com/mentions-legales</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.sealsi.com/mentions-legales"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.sealsi.com/ar/mentions-legales"/>

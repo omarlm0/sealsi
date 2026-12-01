@@ -1,3 +1,8 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "redirects": [
+    { "source": "/selection", "destination": "/demande", "permanent": true },
+    { "source": "/ar/selection", "destination": "/ar/demande", "permanent": true },
+    { "source": "/lessive/oceanic-5l", "destination": "/", "permanent": true },
+    { "source": "/ar/lessive/oceanic-5l", "destination": "/ar", "permanent": true }
+  ]
 }

@@ -5,6 +5,7 @@ import { BenefitsBar } from '../components/BenefitsBar'
 import { ContactRibbon } from '../components/ContactRibbon'
 import { Icon } from '../components/Icon'
 import type { IconName } from '../components/Icon'
+import { Packshot } from '../components/Packshot'
 
 type HomePageProps = {
   onNavigate: (page: PageId, section?: string) => void
@@ -53,6 +54,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 <span key={item}>{item}</span>
               ))}
             </div>
+            <p className="hero-footnote">{c.hero.footnote}</p>
           </div>
         </div>
 
@@ -107,6 +109,20 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <a className="text-link" href={hrefFor('demande')} onClick={go('demande')}>
               {c.home.signatureLink} <Icon name="arrow" />
             </a>
+          </div>
+        </div>
+
+        <div className="wrap editorial-grid editorial-product">
+          <div className="editorial-copy">
+            <span className="eyebrow">{c.home.productEyebrow}</span>
+            <div className="mini-rule" aria-hidden="true" />
+            <p>{c.home.productLead}</p>
+            <a className="text-link" href={hrefFor('demande')} onClick={go('demande')}>
+              {c.home.productLink} <Icon name="arrow" />
+            </a>
+          </div>
+          <div className="product-stage">
+            <Packshot alt={c.home.productAlt} sizes="(max-width: 760px) 220px, 270px" />
           </div>
         </div>
       </section>

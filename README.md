@@ -57,7 +57,9 @@ Le routage utilise l’API History (URL lisibles, sans `#`).
 | `/demande`                            | Commande : quantité, coordonnées et récapitulatif sur une page |
 | `/selection`                          | Ancienne URL, redirigée côté client vers `/demande` |
 | `/revendeurs`                         | Offre revendeurs, volumes et formulaire d’information |
+| `/revendeurs/infos`                   | Formulaire d’information revendeur (cible directe) |
 | `/professionnels`                     | Services professionnels, volumes, FAQ et formulaire d’information |
+| `/professionnels/infos`               | Formulaire d’information professionnel (cible directe) |
 | `/mentions-legales`                   | Mentions légales                                |
 | `/confidentialite`                    | Politique de confidentialité                    |
 | `/conditions-de-vente`                | Conditions générales de vente                   |
@@ -71,8 +73,8 @@ Les textes des deux langues vivent dans **`src/i18n/copy.ts`** (source unique :
 `COPY.fr` et `COPY.ar` partagent la même structure, vérifiée par un test). Les
 faits produit, les routes et les helpers de langue sont dans
 **`src/data/site.ts`**. L’identité, les coordonnées et les champs légaux sont
-dans **`src/config/business.ts`** ; le contenu des trois pages légales est dans
-`COPY.*.legal.docs`.
+dans **`src/config/company.ts`** (ré-exporté par `business.ts`) ; le contenu des
+trois pages légales est dans `COPY.*.legal.docs`.
 
 - Bouteille : **5 L**
 - Carton : **3 bouteilles = 15 L**
@@ -156,8 +158,10 @@ restent en `dir="ltr"` pour préserver l’ordre des caractères.
 (comme le récapitulatif « Sur devis »). Le bouton principal du hero y mène
 directement.
 
-- **Professionnel** : nom de la société, e-mail, téléphone, adresse, ville.
-- **Revendeur** : nom complet, e-mail, téléphone, adresse, ville.
+- **Professionnel** : nom de la société (obligatoire), nom du contact, e-mail,
+  téléphone, adresse, ville.
+- **Revendeur** : nom du commerce (obligatoire, `Nom du commerce`), nom du
+  contact (obligatoire), e-mail, téléphone, adresse, ville.
 
 Les deux variantes partagent la validation, le champ piège, le consentement et
 la transmission de `RequestPage` : POST JSON si `VITE_REQUEST_ENDPOINT` est
@@ -167,7 +171,7 @@ payload contient `reference`, `createdAt`, `audience` (`professional` ou
 
 ## Coordonnées et informations légales
 
-`src/config/business.ts` centralise :
+`src/config/company.ts` centralise (et `src/config/business.ts` ré-exporte) :
 
 - le domaine (`https://www.sealsi.com` — **à confirmer**),
 - l’e-mail `contact@sealsi.com` et le téléphone/WhatsApp `+212 657 567 876`
@@ -179,6 +183,11 @@ Les pages légales affichent un encart rappelant que ces champs doivent être
 remplacés avant la mise en ligne. Aucune donnée d’entreprise n’est inventée.
 Leur contenu bilingue est dans `src/i18n/copy.ts` (`legal.docs`) : c’est la
 seule source, aucune copie n’est maintenue ailleurs.
+
+`npm run build` liste les champs légaux encore vides. Pour interdire un build
+de production tant qu’ils restent des marqueurs, lancez-le avec
+`SEALSI_STRICT_LEGAL=1` : le premier `[À COMPLÉTER]` fait alors échouer le
+build.
 
 ## Images
 
@@ -215,14 +224,18 @@ Le site est prêt à être indexé :
 - `index.html` : `robots` = `index, follow`, canonical absolu, `hreflang`
   (`fr`, `ar`, `x-default`), Open Graph et Twitter Cards avec une image
   absolue `1200 × 630` et un texte alternatif localisé
-- JSON-LD `Organization` / `WebSite` / `Product` injecté par `App.tsx`, avec
-  `inLanguage` et `url` qui suivent la langue
+- `scripts/seo-prerender.ts` génère, à la fin du build, un fichier HTML statique
+  par route (`dist/**/index.html`) et `dist/404.html`, avec le bon `lang` /
+  `dir`, le titre, la description, le canonical, les `hreflang` et le JSON-LD
+- le JSON-LD `Organization` / `WebSite` / `Product` vient de
+  `src/seo/meta.ts` (partagé entre le build et `App.tsx`), avec `inLanguage` et
+  `url` qui suivent la langue
 - `public/robots.txt` : `Allow: /` et déclaration du sitemap
 - `public/sitemap.xml` : chaque page en version FR et `/ar`, avec les liens
   `xhtml:link` réciproques
 - le routeur met à jour le titre, la description, le canonical, `og:url`,
   `og:locale`, `hreflang` et `robots` à chaque navigation ; la page 404 reste
-  en `noindex, follow`
+  en `noindex, follow` et le serveur renvoie un vrai statut 404
 
 Avant mise en ligne, confirmez le domaine, les coordonnées et les informations
 légales, puis vérifiez le sitemap dans la Search Console.
@@ -244,20 +257,25 @@ légales, puis vérifiez le sitemap dans la Search Console.
 
 ## Déploiement
 
-Le routage History impose une **réécriture SPA** vers `index.html` sur
-l’hébergement. Déployez le contenu de `dist/`.
+Déployez le contenu de `dist/`. Chaque route possède son propre
+`index.html` ; il n’y a **pas** de réécriture SPA globale, afin que les URL
+inconnues renvoient un vrai 404 et un statut HTTP 404.
 
 Des fichiers prêts à l’emploi sont fournis :
 
 - `public/_redirects` pour Netlify / Cloudflare Pages
 - `vercel.json` pour Vercel
 
+Ils ne contiennent que les redirections permanentes des anciennes URL
+(`/selection`, `/lessive/oceanic-5l` et leurs équivalents `/ar`).
+
 Exemple Nginx :
 
 ```nginx
 location / {
-  try_files $uri $uri/ /index.html;
+  try_files $uri $uri/ =404;
 }
+error_page 404 /404.html;
 ```
 
 N’oubliez pas de définir `VITE_REQUEST_ENDPOINT` dans l’environnement de build
@@ -267,8 +285,8 @@ si vous activez l’envoi automatique.
 
 - [ ] Confirmer le domaine et mettre à jour `SITE.url`, `index.html`,
       `robots.txt`, `sitemap.xml` et les URL `hreflang` si nécessaire
-- [ ] Remplacer tous les champs `[À COMPLÉTER]` dans `src/config/business.ts`
-      et dans les pages légales (`COPY.*.legal`)
+- [ ] Remplacer tous les champs `[À COMPLÉTER]` dans `src/config/company.ts`,
+      puis vérifier que `SEALSI_STRICT_LEGAL=1 npm run build` passe
 - [ ] Confirmer `contact@sealsi.com` et le numéro de téléphone/WhatsApp
 - [ ] Brancher `VITE_REQUEST_ENDPOINT` ou valider le parcours WhatsApp/e-mail
 - [ ] Valider la quantité maximale, les zones de livraison et les délais

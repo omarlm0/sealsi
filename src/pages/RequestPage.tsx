@@ -15,6 +15,7 @@ import { PRODUCT } from '../data/site'
 import type { PageId } from '../data/site'
 import type { Copy } from '../i18n/copy'
 import { bottlesFor, litresFor } from '../lib/cart'
+import { restoreFocus, selectAllText } from '../lib/focus'
 import { useCartonInput } from '../lib/useCartonInput'
 import { useLanguage } from '../i18n/LanguageContext'
 import { Icon } from '../components/Icon'
@@ -56,7 +57,10 @@ const INITIAL_VALUES: FormValues = {
 
 const FIELD_ORDER: Array<keyof FormValues> = ['name', 'phone', 'city', 'email', 'consent']
 
-function validate(values: FormValues, errors: Copy['request']['errors']): FormErrors {
+export type RequestFormValues = FormValues
+export type RequestFormErrors = FormErrors
+
+export function validate(values: FormValues, errors: Copy['request']['errors']): FormErrors {
   const next: FormErrors = {}
   if (!values.name.trim()) next.name = errors.name
   if (!/^[+0-9 ()-]{8,20}$/.test(values.phone.trim())) next.phone = errors.phone
@@ -84,6 +88,8 @@ export function RequestPage({ cartons, onCartonsChange, onNavigate }: RequestPag
   const [dialogMode, setDialogMode] = useState<DialogMode | null>(null)
   const [copyState, setCopyState] = useState<CopyState>('idle')
   const dialogRef = useRef<HTMLDialogElement>(null)
+  const submitRef = useRef<HTMLButtonElement>(null)
+  const recapRef = useRef<HTMLTextAreaElement>(null)
 
   const shownCartons = quantity.value ?? 0
   const quantityError = quantityTouched ? quantity.error : ''
@@ -100,6 +106,21 @@ export function RequestPage({ cartons, onCartonsChange, onNavigate }: RequestPag
     if (dialogMode && !dialog.open) dialog.showModal()
     if (!dialogMode && dialog.open) dialog.close()
   }, [dialogMode])
+
+  // The native `close` event does not bubble, so React's `onClose` never fires
+  // for a <dialog> closed by a method="dialog" form. Listen directly so focus
+  // always returns to the submit button.
+  useEffect(() => {
+    const dialog = dialogRef.current
+    if (!dialog) return
+    const handleClose = () => {
+      setDialogMode(null)
+      setCopyState('idle')
+      restoreFocus(submitRef.current)
+    }
+    dialog.addEventListener('close', handleClose)
+    return () => dialog.removeEventListener('close', handleClose)
+  }, [])
 
   useEffect(() => {
     if (copyState !== 'copied') return
@@ -195,16 +216,13 @@ export function RequestPage({ cartons, onCartonsChange, onNavigate }: RequestPag
   const copyMessage = async () => {
     if (!lastRequest) return
     try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard API unavailable')
       await navigator.clipboard.writeText(recapMessage)
       setCopyState('copied')
     } catch {
       setCopyState('error')
+      selectAllText(recapRef.current)
     }
-  }
-
-  const closeDialog = () => {
-    setDialogMode(null)
-    setCopyState('idle')
   }
 
   const hasErrors = Object.keys(errors).length > 0
@@ -242,6 +260,18 @@ export function RequestPage({ cartons, onCartonsChange, onNavigate }: RequestPag
           {c.request.dialog.copyError}
         </p>
       ) : null}
+      <label className="visually-hidden" htmlFor="request-recap-text">
+        {c.request.dialog.recapLabel}
+      </label>
+      <textarea
+        ref={recapRef}
+        id="request-recap-text"
+        className="dialog-recap"
+        readOnly
+        rows={5}
+        value={recapMessage}
+        onFocus={(event) => event.currentTarget.select()}
+      />
       <p className="small muted">{c.request.dialog.handoffSmall}</p>
     </>
   ) : null
@@ -545,7 +575,12 @@ export function RequestPage({ cartons, onCartonsChange, onNavigate }: RequestPag
                 </p>
               ) : null}
 
-              <button className="btn btn-primary full" type="submit" disabled={submitting}>
+              <button
+                ref={submitRef}
+                className="btn btn-primary full"
+                type="submit"
+                disabled={submitting}
+              >
                 {submitting ? (
                   c.request.submitting
                 ) : (
@@ -586,7 +621,6 @@ export function RequestPage({ cartons, onCartonsChange, onNavigate }: RequestPag
         ref={dialogRef}
         className="demo-dialog"
         aria-labelledby="request-dialog-title"
-        onClose={closeDialog}
       >
         <div className="demo-dialog-inner">
           {dialogMode === 'sent' && lastRequest ? (
