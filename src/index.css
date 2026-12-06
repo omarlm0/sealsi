@@ -684,7 +684,7 @@ p {
 
 .hero .wrap {
   width: 100%;
-  min-height: 755px;
+  min-height: 700px;
   display: flex;
   align-items: center;
   position: relative;
@@ -695,7 +695,7 @@ p {
   position: relative;
   z-index: 3;
   max-width: 590px;
-  padding: 65px 0 80px;
+  padding: 52px 0 58px;
 }
 
 .hero .eyebrow {
@@ -721,13 +721,13 @@ p {
   font-size: 16px;
   max-width: 425px;
   color: #c1d0e3;
-  margin: 28px 0 30px;
+  margin: 22px 0 26px;
 }
 
 .hero-meta {
   display: flex;
   gap: 25px;
-  margin-top: 35px;
+  margin-top: 27px;
   font-size: 11px;
   color: #b8c7dc;
   align-items: center;
@@ -739,7 +739,7 @@ p {
 }
 
 .hero-footnote {
-  margin: 12px 0 0;
+  margin: 10px 0 0;
   max-width: 430px;
   font-size: 10px;
   line-height: 1.6;
@@ -773,8 +773,8 @@ p {
 .benefit-bar .wrap {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  padding-top: 27px;
-  padding-bottom: 27px;
+  padding-top: 22px;
+  padding-bottom: 22px;
 }
 
 .benefit {
@@ -814,7 +814,7 @@ p {
    -------------------------------------------------------------------------- */
 
 .section {
-  padding: 95px 0;
+  padding: 74px 0;
 }
 
 .section-head {
@@ -822,7 +822,7 @@ p {
   align-items: end;
   justify-content: space-between;
   gap: 45px;
-  margin-bottom: 45px;
+  margin-bottom: 36px;
 }
 
 .section-head p {
@@ -869,7 +869,7 @@ p {
 }
 
 .editorial-product {
-  margin-top: 82px;
+  margin-top: 60px;
 }
 
 .product-stage {
@@ -915,7 +915,7 @@ p {
 .pro-grid {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
-  gap: 90px;
+  gap: 72px;
   align-items: center;
 }
 
@@ -963,7 +963,7 @@ p {
 
 .contact-ribbon {
   background: #eaf4f6;
-  padding: 48px 0;
+  padding: 40px 0;
 }
 
 .contact-ribbon .wrap {
@@ -1021,7 +1021,7 @@ p {
 .footer {
   background: var(--deep);
   color: white;
-  padding: 65px 0 24px;
+  padding: 56px 0 24px;
 }
 
 .footer-grid {
@@ -1588,7 +1588,7 @@ p {
 
 .service-hero {
   background: var(--ivory);
-  padding: 65px 0 75px;
+  padding: 54px 0 62px;
   overflow: hidden;
 }
 
@@ -2194,11 +2194,11 @@ p {
   }
 
   .hero .wrap {
-    min-height: 700px;
+    min-height: 640px;
   }
 
   .hero-copy {
-    padding: 55px 0 65px;
+    padding: 44px 0 50px;
   }
 
   .hero-media img {
@@ -2392,7 +2392,7 @@ p {
   }
 
   .section {
-    padding: 60px 0;
+    padding: 52px 0;
   }
 
   .section-head {
@@ -2435,7 +2435,7 @@ p {
   }
 
   .editorial-product {
-    margin-top: 48px;
+    margin-top: 38px;
   }
 
   .product-stage img {
@@ -2612,7 +2612,7 @@ p {
   }
 
   .service-hero {
-    padding: 42px 0;
+    padding: 38px 0;
   }
 
   .service-hero .wrap {
