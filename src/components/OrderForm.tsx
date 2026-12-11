@@ -430,10 +430,7 @@ export function OrderForm({
 
               {isReseller ? null : (
                 <div className="field">
-                  <label htmlFor="company">
-                    {c.request.fields.companyLabel}{' '}
-                    <span className="optional">{c.request.fields.optional}</span>
-                  </label>
+                  <label htmlFor="company">{c.request.fields.companyLabel}</label>
                   <input
                     id="company"
                     name="company"
@@ -489,10 +486,7 @@ export function OrderForm({
               </div>
 
               <div className="field full-row">
-                <label htmlFor="email">
-                  {c.request.fields.emailLabel}{' '}
-                  <span className="optional">{c.request.fields.optional}</span>
-                </label>
+                <label htmlFor="email">{c.request.fields.emailLabel}</label>
                 <input
                   id="email"
                   name="email"
