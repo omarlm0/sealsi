@@ -4,6 +4,8 @@ import { describe, expect, it } from 'vitest'
 import { Header } from '../components/Header'
 import { HomePage } from './HomePage'
 import { InfoRequestPage } from './InfoRequestPage'
+import { ProfessionalsPage } from './ProfessionalsPage'
+import { ResellersPage } from './ResellersPage'
 import { LanguageProvider } from '../i18n/LanguageContext'
 import { COPY } from '../i18n/copy'
 
@@ -58,5 +60,27 @@ describe('bilingual server render', () => {
     expect(html).toContain(COPY.ar.infoRequest.title)
     expect(html).toContain('aria-labelledby="info-page-title"')
     expect(html).not.toContain('undefined')
+  })
+
+  it('embeds the quantity + contact form on the reseller page', () => {
+    const html = render(
+      'fr',
+      <ResellersPage cartons={2} onCartonsChange={() => {}} onNavigate={() => {}} />,
+    )
+    expect(html).toContain(COPY.fr.resellers.heroTitle1)
+    expect(html).toContain('id="quantity"')
+    expect(html).toContain('id="contact-title"')
+    expect(html).not.toContain('volume-card')
+  })
+
+  it('embeds the quantity + contact form on the professional page', () => {
+    const html = render(
+      'fr',
+      <ProfessionalsPage cartons={2} onCartonsChange={() => {}} onNavigate={() => {}} />,
+    )
+    expect(html).toContain(COPY.fr.pros.heroTitle1)
+    expect(html).toContain('id="quantity"')
+    expect(html).toContain('id="contact-title"')
+    expect(html).not.toContain('volume-card')
   })
 })

@@ -56,9 +56,9 @@ Le routage utilise l’API History (URL lisibles, sans `#`).
 | `/`                                   | Accueil : hero, signature, produit, pro         |
 | `/demande`                            | Commande : quantité, coordonnées et récapitulatif sur une page |
 | `/selection`                          | Ancienne URL, redirigée côté client vers `/demande` |
-| `/revendeurs`                         | Offre revendeurs, volumes et formulaire d’information |
+| `/revendeurs`                         | Offre revendeurs + formulaire de commande (quantité & coordonnées) |
 | `/revendeurs/infos`                   | Formulaire d’information revendeur (cible directe) |
-| `/professionnels`                     | Services professionnels, volumes, FAQ et formulaire d’information |
+| `/professionnels`                     | Offre professionnels + formulaire de commande (quantité & coordonnées) |
 | `/professionnels/infos`               | Formulaire d’information professionnel (cible directe) |
 | `/mentions-legales`                   | Mentions légales                                |
 | `/confidentialite`                    | Politique de confidentialité                    |
@@ -94,16 +94,18 @@ la règle commerciale validée avant mise en ligne.
   bouton de confirmation reste bloqué tant qu’un nombre entier de cartons n’a
   pas été choisi. Le plafond de 999 et les raccourcis restent des valeurs de
   démonstration.
-- Depuis une page métier, le bouton du hero mène au formulaire d’information
-  (`/professionnels#infos`, `/revendeurs#infos`) ; les boutons de volume
-  ouvrent `/demande` avec le nombre de cartons choisi.
+- Depuis une page métier, le bouton principal du hero fait défiler jusqu’au
+  formulaire intégré (`/professionnels#commande`, `/revendeurs#commande`), qui
+  combine quantité et coordonnées sur place.
 
 ## Formulaire de commande
 
-`src/pages/RequestPage.tsx` réunit la quantité et le formulaire. Il valide les
-champs côté client (nom, téléphone, ville, e-mail facultatif, consentement),
-place le focus sur le premier champ invalide, conserve les valeurs saisies et
-annonce les erreurs via `role="alert"`.
+`src/components/OrderForm.tsx` réunit la quantité et le formulaire. Il est
+partagé par `/demande` (avec fil d’Ariane et étapes) et par les pages
+`/revendeurs` et `/professionnels`, où il remplace l’ancien sélecteur de
+volumes. Il valide les champs côté client (nom, téléphone, ville, e-mail
+facultatif, consentement), place le focus sur le premier champ invalide,
+conserve les valeurs saisies et annonce les erreurs via `role="alert"`.
 
 Le formulaire contient un **champ piège** invisible : un robot qui le remplit
 reçoit une confirmation factice sans aucune requête réseau.
@@ -153,10 +155,10 @@ restent en `dir="ltr"` pour préserver l’ordre des caractères.
 
 ## Formulaire d’information (professionnels / revendeurs)
 
-`src/components/InfoRequestForm.tsx` ajoute un formulaire court dans la section
-`#infos` des pages `/professionnels` et `/revendeurs`, sur une carte ivoire
-(comme le récapitulatif « Sur devis »). Le bouton principal du hero y mène
-directement.
+`src/components/InfoRequestForm.tsx` alimente les pages dédiées
+`/professionnels/infos` et `/revendeurs/infos` avec un formulaire court de
+demande d’information. Le bouton principal des pages métier, lui, ouvre
+désormais le formulaire de commande complet (`OrderForm`).
 
 - **Professionnel** : nom de la société (obligatoire), nom du contact, e-mail,
   téléphone, adresse, ville.
@@ -215,7 +217,27 @@ d’accueil pointe le reste du temps vers le bon `srcset`.
 **pas versionné** : conservez-le localement pour pouvoir relancer le script.
 
 Le master PNG n’est plus dupliqué dans `public/` : seules les variantes WebP et
-l’image Open Graph sont déployées.
+l’image Open Graph sont déployées. Le logo du header et du footer utilise
+`sealsi-logo-*.webp` (le PNG reste la référence du JSON-LD `Organization`).
+
+## Mise en page et performance
+
+- Coque fluide : `--container: 1600px` et gouttières de 64 px (40 px sous
+  1050 px, 22 px sous 760 px). Toutes les sections, le header, le hero, les
+  formulaires et le footer partagent ces deux tokens.
+- Le header centre réellement la navigation entre la marque et les utilitaires
+  à partir de 1180 px ; le raccourci WhatsApp du header s’efface avant que le
+  logo ou les liens ne se compriment.
+- Hero : scène pleine largeur à partir de 950 px (plafonnée à 1920 px pour ne
+  pas rogner la bouteille sur les écrans ultra-larges), empilée de 761 à 949 px,
+  et composition mobile sous 760 px. La légende « Oceanic Scent » reçoit un
+  fond translucide pour rester lisible sur l’écume.
+- Les routes secondaires (`/revendeurs`, `/professionnels`, formulaires
+  d’information, pages légales, 404) sont chargées en `React.lazy` ; l’accueil
+  et le parcours de commande restent dans le bundle initial.
+- Images : `width` / `height` sur le hero, le packshot, la signature et le
+  logo ; `loading="lazy"` sous la ligne de flottaison ; préchargement du hero
+  de la langue active dans `index.html`.
 
 ## Indexation et SEO
 

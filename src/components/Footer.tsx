@@ -56,7 +56,6 @@ export function Footer({ onNavigate }: FooterProps) {
               <li>{link('demande', undefined, c.footer.orderLink)}</li>
               <li>{link('revendeurs', undefined, c.footer.reseller)}</li>
               <li>{link('professionnels', undefined, c.footer.pros)}</li>
-              <li>{link('professionnels', 'faq', c.footer.faq)}</li>
             </ul>
           </nav>
 

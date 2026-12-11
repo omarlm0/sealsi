@@ -3,26 +3,26 @@ import type { PageId } from '../data/site'
 import { useLanguage } from '../i18n/LanguageContext'
 import { ContactRibbon } from '../components/ContactRibbon'
 import { Icon } from '../components/Icon'
-import type { IconName } from '../components/Icon'
+import { OrderForm } from '../components/OrderForm'
 import { Packshot } from '../components/Packshot'
 import { whatsappLink } from '../config/business'
 
 type ProfessionalsPageProps = {
+  cartons: number
+  onCartonsChange: (cartons: number) => void
   onNavigate: (page: PageId, section?: string) => void
-  onSelectVolume?: (cartons: number) => void
 }
 
-export function ProfessionalsPage({ onNavigate, onSelectVolume }: ProfessionalsPageProps) {
+export function ProfessionalsPage({
+  cartons,
+  onCartonsChange,
+  onNavigate,
+}: ProfessionalsPageProps) {
   const { c, hrefFor } = useLanguage()
 
   const go = (page: PageId, section?: string) => (event: MouseEvent) => {
     event.preventDefault()
     onNavigate(page, section)
-  }
-
-  const handleSelectPackage = (cartons: number) => {
-    onSelectVolume?.(cartons)
-    onNavigate('demande')
   }
 
   return (
@@ -40,8 +40,8 @@ export function ProfessionalsPage({ onNavigate, onSelectVolume }: ProfessionalsP
             <div className="btn-row">
               <a
                 className="btn btn-primary"
-                href={hrefFor('professionnels-infos')}
-                onClick={go('professionnels-infos')}
+                href={hrefFor('professionnels', 'commande')}
+                onClick={go('professionnels', 'commande')}
               >
                 {c.pros.heroButton} <Icon name="arrow" />
               </a>
@@ -71,88 +71,21 @@ export function ProfessionalsPage({ onNavigate, onSelectVolume }: ProfessionalsP
         </div>
       </section>
 
-      <section className="section" aria-labelledby="services-title">
-        <div className="wrap">
-          <div className="section-head">
-            <div>
-              <span className="eyebrow">{c.pros.servicesEyebrow}</span>
-              <h2 id="services-title">
-                {c.pros.servicesTitle1}
-                <br />
-                {c.pros.servicesTitle2}
-              </h2>
-            </div>
-            <p>{c.pros.servicesLead}</p>
-          </div>
-
-          <div className="service-cards cols-4">
-            {c.pros.services.map((service) => (
-              <article className="service-card" key={service.title}>
-                <Icon name={service.icon as IconName} />
-                <h3>{service.title}</h3>
-                <p>{service.text}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section editorial" id="volumes" aria-labelledby="packages-title">
+      <section className="section order-section" id="commande" aria-labelledby="commande-title">
         <div className="wrap">
           <div className="section-head">
             <div>
               <span className="eyebrow">{c.pros.packagesEyebrow}</span>
-              <h2 id="packages-title">{c.pros.packagesTitle}</h2>
+              <h2 id="commande-title">{c.request.title}</h2>
             </div>
-            <p>{c.pros.packagesLead}</p>
+            <p>{c.request.lead}</p>
           </div>
 
-          <div className="volume-packages">
-            {c.pros.packages.map((pkg) => (
-              <div className="volume-card" key={pkg.cartons}>
-                <div>
-                  <div className="volume-card-qty">
-                    {pkg.cartons}{' '}
-                    <span className="volume-unit">{c.common.cartonWord(pkg.cartons)}</span>
-                  </div>
-                  <div className="volume-card-sub">
-                    {pkg.bottles} {c.common.bottleWord(pkg.bottles)} · {pkg.litres}{' '}
-                    {c.common.litreWord()} · {pkg.bottles * 100}{' '}
-                    {c.common.washWord(pkg.bottles * 100)}
-                  </div>
-                  <div className="volume-card-label">{pkg.label}</div>
-                </div>
-                <button
-                  type="button"
-                  className="btn btn-outline full"
-                  onClick={() => handleSelectPackage(pkg.cartons)}
-                >
-                  {c.pros.selectVolume} <Icon name="arrow" />
-                </button>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section" id="faq">
-        <div className="wrap faq">
-          <div>
-            <span className="eyebrow">{c.pros.faqEyebrow}</span>
-            <h2>
-              {c.pros.faqTitle1}
-              <br />
-              {c.pros.faqTitle2}
-            </h2>
-          </div>
-          <div>
-            {c.pros.faq.map((item, index) => (
-              <details key={item.question} open={index === 0}>
-                <summary>{item.question}</summary>
-                <p>{item.answer}</p>
-              </details>
-            ))}
-          </div>
+          <OrderForm
+            cartons={cartons}
+            onCartonsChange={onCartonsChange}
+            onNavigate={onNavigate}
+          />
         </div>
       </section>
 

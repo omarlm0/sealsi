@@ -9,9 +9,9 @@ type InfoRequestPageProps = {
 }
 
 /**
- * Dedicated information-request page: the professional and reseller marketing
- * pages keep their volumes and FAQ, and their primary button opens this focused
- * form with only the fields that audience needs.
+ * Dedicated information-request page: the professional and reseller landing
+ * pages now embed the full quantity + contact form, while this focused page
+ * stays available for audience-specific quote requests and deep links.
  */
 export function InfoRequestPage({ audience, onNavigate }: InfoRequestPageProps) {
   const { c, hrefFor } = useLanguage()

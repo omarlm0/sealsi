@@ -93,7 +93,7 @@ const fr = {
     languageAria: 'Langue du site',
     whatsappAria: 'Contacter SEALSI sur WhatsApp',
     cartAria: (n: number) =>
-      `Ma commande — voir ${n} carton${n === 1 ? '' : 's'}`,
+      `Ma commande ${n} carton${n === 1 ? '' : 's'}`,
     cart: 'Ma commande',
     openMenu: 'Ouvrir le menu',
     closeMenu: 'Fermer le menu',
@@ -816,7 +816,7 @@ const ar: Copy = {
     mainNavAria: 'التنقل الرئيسي',
     languageAria: 'لغة الموقع',
     whatsappAria: 'تواصل مع SEALSI عبر WhatsApp',
-    cartAria: (n: number) => `طلبي — عرض ${n} كرتونة`,
+    cartAria: (n: number) => `طلبي ${n} كرتونة`,
     cart: 'طلبي',
     openMenu: 'فتح القائمة',
     closeMenu: 'إغلاق القائمة',

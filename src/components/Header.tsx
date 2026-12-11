@@ -125,7 +125,7 @@ export function Header({ page, cartons, dark = false, onNavigate }: HeaderProps)
             }}
           >
             <Icon name="bag" />
-            <span className="cart-text">{c.header.cart}</span>
+            <span className="cart-text">{c.header.cart}</span>{' '}
             <span className="cart-badge" aria-hidden="true">
               {cartons}
             </span>
