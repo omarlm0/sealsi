@@ -827,15 +827,12 @@ p {
 .benefit {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 14px;
   padding: 0 28px;
   border-inline-end: 1px solid var(--line);
   font-size: 14px;
   font-weight: 650;
-}
-
-.benefit:first-child {
-  padding-inline-start: 0;
 }
 
 .benefit:last-child {
