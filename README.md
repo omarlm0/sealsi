@@ -176,7 +176,7 @@ payload contient `reference`, `createdAt`, `audience` (`professional` ou
 `src/config/company.ts` centralise (et `src/config/business.ts` ré-exporte) :
 
 - le domaine (`https://www.sealsi.com` — **à confirmer**),
-- l’e-mail `contact@sealsi.com` et le téléphone/WhatsApp `+212 657 567 876`
+- l’e-mail `contact@sealsi.com` et le téléphone/WhatsApp `+212 730 804 136`
   (**à confirmer**),
 - les champs légaux marqués `[À COMPLÉTER]` (raison sociale, siège, SIRET,
   TVA, responsable de publication, hébergeur, médiateur).

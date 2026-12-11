@@ -7,12 +7,11 @@ import { Logo } from './Logo'
 
 type HeaderProps = {
   page: PageId
-  cartons: number
   dark?: boolean
   onNavigate: (page: PageId, section?: string) => void
 }
 
-export function Header({ page, cartons, dark = false, onNavigate }: HeaderProps) {
+export function Header({ page, dark = false, onNavigate }: HeaderProps) {
   const { c, lang, setLang, hrefFor } = useLanguage()
   const [menuOpen, setMenuOpen] = useState(false)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
@@ -114,22 +113,6 @@ export function Header({ page, cartons, dark = false, onNavigate }: HeaderProps)
             <Icon name="whatsapp" />
             <span>WhatsApp</span>
           </a>
-          <a
-            href={hrefFor('demande')}
-            className="cart-link"
-            aria-label={c.header.cartAria(cartons)}
-            aria-current={page === 'demande' ? 'page' : undefined}
-            onClick={(event) => {
-              event.preventDefault()
-              go('demande')
-            }}
-          >
-            <Icon name="bag" />
-            <span className="cart-text">{c.header.cart}</span>{' '}
-            <span className="cart-badge" aria-hidden="true">
-              {cartons}
-            </span>
-          </a>
           <button
             ref={menuButtonRef}
             type="button"
@@ -163,16 +146,6 @@ export function Header({ page, cartons, dark = false, onNavigate }: HeaderProps)
               {item.label}
             </a>
           ))}
-          <a
-            href={hrefFor('demande')}
-            aria-current={page === 'demande' ? 'page' : undefined}
-            onClick={(event) => {
-              event.preventDefault()
-              go('demande')
-            }}
-          >
-            {c.header.cart}
-          </a>
           <a
             href={whatsappLink(c.request.directMessage)}
             className="mobile-contact"

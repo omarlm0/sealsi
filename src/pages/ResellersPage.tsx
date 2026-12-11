@@ -81,6 +81,7 @@ export function ResellersPage({ cartons, onCartonsChange, onNavigate }: Reseller
             cartons={cartons}
             onCartonsChange={onCartonsChange}
             onNavigate={onNavigate}
+            audience="reseller"
           />
         </div>
       </section>

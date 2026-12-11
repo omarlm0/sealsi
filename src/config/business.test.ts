@@ -27,7 +27,7 @@ const DETAILS: RequestDetails = {
   type: 'Professionnel / revendeur',
   name: 'Amina Test',
   company: 'Épicerie du Port',
-  phone: '+212 657 567 876',
+  phone: '+212 730 804 136',
   city: 'Casablanca',
   email: 'amina@example.com',
   message: 'Besoin d’un réassort mensuel.',
@@ -48,7 +48,7 @@ describe('business helpers', () => {
     expect(message).toContain('Demande SEALSI — SLS-20261104-ABCD')
     expect(message).toContain('Sélection : 6 cartons = 18 bouteilles = 90 L')
     expect(message).toContain('Société : Épicerie du Port')
-    expect(message).toContain('Téléphone : +212 657 567 876')
+    expect(message).toContain('Téléphone : +212 730 804 136')
     expect(message).toContain('Ville : Casablanca')
     expect(message).toContain('Message : Besoin d’un réassort mensuel.')
   })
@@ -86,7 +86,7 @@ describe('business helpers', () => {
       'Demande SEALSI SLS-20261104-ABCD — 6 cartons',
     )
     expect(whatsappLink('Bonjour SEALSI')).toContain(
-      'https://wa.me/212657567876?text=Bonjour%20SEALSI',
+      'https://wa.me/212730804136?text=Bonjour%20SEALSI',
     )
     const mail = mailtoLink('Sujet', 'Corps du message')
     expect(mail).toContain('mailto:contact@sealsi.com')
@@ -102,7 +102,7 @@ const INFO_DETAILS: InfoRequestDetails = {
   company: 'Hôtel Atlas',
   name: '',
   email: 'contact@hotel-atlas.example',
-  phone: '+212 657 567 876',
+  phone: '+212 730 804 136',
   address: '12 rue des Dunes',
   city: 'Casablanca',
 }
@@ -114,7 +114,7 @@ describe('info request helpers', () => {
     expect(message).toContain('Type de demande : Professionnel')
     expect(message).toContain('Société : Hôtel Atlas')
     expect(message).toContain('E-mail : contact@hotel-atlas.example')
-    expect(message).toContain('Téléphone : +212 657 567 876')
+    expect(message).toContain('Téléphone : +212 730 804 136')
     expect(message).toContain('Adresse : 12 rue des Dunes')
     expect(message).toContain('Ville : Casablanca')
     expect(message).not.toContain('Nom complet :')

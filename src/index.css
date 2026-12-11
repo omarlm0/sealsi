@@ -475,7 +475,7 @@ p {
   display: flex;
   gap: 30px;
   align-items: center;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 550;
 }
 
@@ -498,7 +498,7 @@ p {
   display: flex;
   align-items: center;
   gap: 23px;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .header-language {
@@ -506,7 +506,7 @@ p {
   align-items: center;
   gap: 2px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 550;
   letter-spacing: 0.03em;
 }
@@ -593,30 +593,6 @@ p {
 .mobile-contact .icon {
   width: 17px;
   height: 17px;
-}
-
-.cart-link {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  padding: 4px 0;
-}
-
-.cart-badge {
-  min-width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--ivory);
-  color: var(--navy);
-  font-size: 10px;
-  font-weight: 700;
-}
-
-.dark .cart-badge {
-  background: var(--gold);
 }
 
 .menu-button {
@@ -1075,6 +1051,7 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-height: 24px;
 }
 
 .contact-ribbon-direct a:hover {
@@ -2259,15 +2236,6 @@ p {
     justify-content: center;
   }
 
-  .cart-link .cart-text {
-    display: none;
-  }
-
-  .cart-badge {
-    min-width: 18px;
-    height: 18px;
-  }
-
   .hero .wrap {
     display: block;
     min-height: 0;
@@ -2676,8 +2644,7 @@ p {
     gap: 16px;
   }
 
-  .nav a,
-  .cart-text {
+  .nav a {
     white-space: nowrap;
   }
 }

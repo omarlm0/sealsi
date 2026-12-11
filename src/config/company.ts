@@ -23,10 +23,10 @@ export const SITE = {
 
 export const CONTACT = {
   email: 'contact@sealsi.com',
-  phoneDisplay: '+212 657 567 876',
-  phoneHref: 'tel:+212657567876',
-  whatsappNumber: '212657567876',
-  whatsappDisplay: '+212 657 567 876',
+  phoneDisplay: '+212 730 804 136',
+  phoneHref: 'tel:+212730804136',
+  whatsappNumber: '212730804136',
+  whatsappDisplay: '+212 730 804 136',
 } as const
 
 export const LEGAL = {

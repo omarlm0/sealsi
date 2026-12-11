@@ -9,6 +9,8 @@ type SummaryCardProps = {
   final?: boolean
   onContinue?: () => void
   continueDisabled?: boolean
+  /** Resellers get a confirmation, professionals get a quote. */
+  amountLabel?: string
 }
 
 export function SummaryCard({
@@ -17,6 +19,7 @@ export function SummaryCard({
   final = false,
   onContinue,
   continueDisabled = false,
+  amountLabel,
 }: SummaryCardProps) {
   const { c } = useLanguage()
   const hasQuantity = cartons > 0
@@ -65,7 +68,7 @@ export function SummaryCard({
       <div className="divider" />
 
       <span className="small">{c.summary.amount}</span>
-      <div className="summary-price">{c.summary.quote}</div>
+      <div className="summary-price">{amountLabel ?? c.summary.quote}</div>
 
       {final ? null : (
         <button

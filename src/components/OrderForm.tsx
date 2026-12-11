@@ -27,6 +27,11 @@ type OrderFormProps = {
   cartons: number
   onCartonsChange: (cartons: number) => void
   onNavigate: (page: PageId, section?: string) => void
+  /**
+   * Landing-page audience. Resellers order directly (no company field and no
+   * quote wording); professionals request a quote, so their company matters.
+   */
+  audience?: 'reseller' | 'professional'
 }
 
 type FormValues = {
@@ -77,8 +82,14 @@ export function validate(values: FormValues, errors: Copy['request']['errors']):
  * the reseller / professional landing pages, where it replaces the old volume
  * cards so visitors can pick cartons and leave their details in one place.
  */
-export function OrderForm({ cartons, onCartonsChange, onNavigate }: OrderFormProps) {
+export function OrderForm({
+  cartons,
+  onCartonsChange,
+  onNavigate,
+  audience,
+}: OrderFormProps) {
   const { c, lang, hrefFor } = useLanguage()
+  const isReseller = audience === 'reseller'
   const quantity = useCartonInput(
     cartons,
     c.stepper.error(PRODUCT.minimumCartons, PRODUCT.maximumCartons),
@@ -170,7 +181,13 @@ export function OrderForm({ cartons, onCartonsChange, onNavigate }: OrderFormPro
       cartons: selectedCartons,
       bottles: bottlesFor(selectedCartons),
       litres: litresFor(selectedCartons),
-      type: values.company.trim() ? c.request.typePro : c.request.typeIndividual,
+      type: isReseller
+        ? c.request.typeReseller
+        : audience === 'professional'
+          ? c.request.typePro
+          : values.company.trim()
+            ? c.request.typePro
+            : c.request.typeIndividual,
       name: values.name.trim(),
       company: values.company.trim(),
       phone: values.phone.trim(),
@@ -411,20 +428,22 @@ export function OrderForm({ cartons, onCartonsChange, onNavigate }: OrderFormPro
                 ) : null}
               </div>
 
-              <div className="field">
-                <label htmlFor="company">
-                  {c.request.fields.companyLabel}{' '}
-                  <span className="optional">{c.request.fields.optional}</span>
-                </label>
-                <input
-                  id="company"
-                  name="company"
-                  autoComplete="organization"
-                  placeholder={c.request.fields.companyPlaceholder}
-                  value={values.company}
-                  onChange={(event) => update('company', event.target.value)}
-                />
-              </div>
+              {isReseller ? null : (
+                <div className="field">
+                  <label htmlFor="company">
+                    {c.request.fields.companyLabel}{' '}
+                    <span className="optional">{c.request.fields.optional}</span>
+                  </label>
+                  <input
+                    id="company"
+                    name="company"
+                    autoComplete="organization"
+                    placeholder={c.request.fields.companyPlaceholder}
+                    value={values.company}
+                    onChange={(event) => update('company', event.target.value)}
+                  />
+                </div>
+              )}
 
               <div className="field">
                 <label htmlFor="phone">{c.request.fields.phoneLabel}</label>
@@ -449,7 +468,7 @@ export function OrderForm({ cartons, onCartonsChange, onNavigate }: OrderFormPro
                 ) : null}
               </div>
 
-              <div className="field">
+              <div className={isReseller ? 'field full-row' : 'field'}>
                 <label htmlFor="city">{c.request.fields.cityLabel}</label>
                 <input
                   id="city"
@@ -587,7 +606,18 @@ export function OrderForm({ cartons, onCartonsChange, onNavigate }: OrderFormPro
           </section>
         </form>
 
-        <SummaryCard cartons={shownCartons} light final />
+        <SummaryCard
+          cartons={shownCartons}
+          light
+          final
+          amountLabel={
+            audience === 'professional'
+              ? c.summary.quote
+              : isReseller
+                ? c.summary.onConfirmation
+                : undefined
+          }
+        />
       </section>
 
       <dialog ref={dialogRef} className="demo-dialog" aria-labelledby="request-dialog-title">

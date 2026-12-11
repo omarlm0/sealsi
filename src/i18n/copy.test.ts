@@ -44,7 +44,7 @@ const SHARED_VALUES = new Set([
   '[À COMPLÉTER]',
   '06 XX XX XX XX',
   'contact@sealsi.com',
-  '+212 657 567 876',
+  '+212 730 804 136',
   '© 2026 SEALSI. Tous droits réservés.',
 ])
 

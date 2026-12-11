@@ -45,7 +45,7 @@ const fr = {
     revendeurs: {
       title: 'Offre Revendeurs & Grossistes — SEALSI',
       description:
-        'Commercialisez la lessive liquide 5 L Oceanic Scent dans votre magasin. Cartons de 3 bouteilles, conditions commerciales sur devis et livraison confirmée selon votre ville.',
+        'Commercialisez la lessive liquide 5 L Oceanic Scent dans votre magasin. Cartons de 3 bouteilles, conditions commerciales confirmées selon vos volumes et livraison selon votre ville.',
     },
     professionnels: {
       title: 'Hôtels & Professionnels — SEALSI',
@@ -85,16 +85,13 @@ const fr = {
   nav: [
     { label: 'Accueil', page: 'accueil' as PageId },
     { label: 'Revendeurs', page: 'revendeurs' as PageId },
-    { label: 'Hôtels & Pros', page: 'professionnels' as PageId },
+    { label: 'Demander un devis', page: 'professionnels' as PageId },
   ] as NavItem[],
   header: {
     homeAria: 'SEALSI — Accueil',
     mainNavAria: 'Navigation principale',
     languageAria: 'Langue du site',
     whatsappAria: 'Contacter SEALSI sur WhatsApp',
-    cartAria: (n: number) =>
-      `Ma commande ${n} carton${n === 1 ? '' : 's'}`,
-    cart: 'Ma commande',
     openMenu: 'Ouvrir le menu',
     closeMenu: 'Fermer le menu',
     mobileNavAria: 'Navigation mobile',
@@ -142,7 +139,7 @@ const fr = {
     proTitle1: 'Vos quantités.',
     proTitle2: 'Notre attention.',
     proLead:
-      'Vous êtes revendeur ou vous préparez un approvisionnement en volume ? Construisons une demande adaptée à vos besoins.',
+      'Un approvisionnement en volume ? Construisons une demande adaptée à vos besoins.',
     proButton: 'Découvrir nos services',
     proFeatures: [
       {
@@ -247,7 +244,8 @@ const fr = {
       submit:
         'L’envoi automatique n’a pas abouti. Réessayez ou transmettez votre demande via WhatsApp ou e-mail.',
     },
-    typePro: 'Professionnel / revendeur',
+    typePro: 'Professionnel',
+    typeReseller: 'Revendeur',
     typeIndividual: 'Particulier',
     mailSubject: 'Demande d’information SEALSI',
     directMessage:
@@ -327,9 +325,9 @@ const fr = {
     perCarton: 'par carton (3 × 5 L = 15 L)',
     servicesEyebrow: 'LES ATOUTS REVENDEURS',
     servicesTitle1: 'Un format lisible en rayon,',
-    servicesTitle2: 'des conditions sur devis.',
+    servicesTitle2: 'des conditions adaptées.',
     servicesLead:
-      'Une formule 4 en 1 et un conditionnement de 3 × 5 L pensés pour la présentation en rayon. Les conditions commerciales sont précisées dans le devis.',
+      'Une formule 4 en 1 et un conditionnement de 3 × 5 L pensés pour la présentation en rayon. Les conditions commerciales sont confirmées selon vos volumes.',
     services: [
       {
         icon: 'spark',
@@ -338,8 +336,8 @@ const fr = {
       },
       {
         icon: 'grid',
-        title: 'Conditions d’achat sur devis',
-        text: 'Les tarifs et remises sont établis dans le devis, selon les volumes retenus et les modalités convenues ensemble.',
+        title: 'Conditions d’achat adaptées',
+        text: 'Les tarifs et remises sont confirmés selon les volumes retenus et les modalités convenues ensemble.',
       },
       {
         icon: 'box',
@@ -771,7 +769,7 @@ const ar: Copy = {
     revendeurs: {
       title: 'عرض الموزعين ونقاط البيع — SEALSI',
       description:
-        'بيع غسول أوشيانيك 5 لتر في محلاتكم: تعبئة كرتونية من 3 زجاجات، وشروط تجارية حسب العرض، وتوصيل يُؤكَّد حسب مدينتكم.',
+        'بيع غسول أوشيانيك 5 لتر في محلاتكم: تعبئة كرتونية من 3 زجاجات، وشروط تجارية تُؤكَّد حسب كمياتكم، وتوصيل يُؤكَّد حسب مدينتكم.',
     },
     professionnels: {
       title: 'الفنادق والمحترفين — SEALSI',
@@ -809,15 +807,13 @@ const ar: Copy = {
   nav: [
     { label: 'الرئيسية', page: 'accueil' as PageId },
     { label: 'الموزعون', page: 'revendeurs' as PageId },
-    { label: 'الفنادق والمحترفون', page: 'professionnels' as PageId },
+    { label: 'اطلب عرض سعر', page: 'professionnels' as PageId },
   ] as NavItem[],
   header: {
     homeAria: 'SEALSI — الرئيسية',
     mainNavAria: 'التنقل الرئيسي',
     languageAria: 'لغة الموقع',
     whatsappAria: 'تواصل مع SEALSI عبر WhatsApp',
-    cartAria: (n: number) => `طلبي ${n} كرتونة`,
-    cart: 'طلبي',
     openMenu: 'فتح القائمة',
     closeMenu: 'إغلاق القائمة',
     mobileNavAria: 'قائمة التنقل للجوال',
@@ -863,7 +859,7 @@ const ar: Copy = {
     proTitle1: 'كمياتك.',
     proTitle2: 'وعنايتنا.',
     proLead:
-      'هل أنت موزّع أو تحضّر تموينًا بكميات كبيرة؟ لنضع معًا طلبًا يناسب احتياجاتك.',
+      'هل تحضّر تموينًا بكميات كبيرة؟ لنضع معًا طلبًا يناسب احتياجاتك.',
     proButton: 'اكتشف خدماتنا',
     proFeatures: [
       {
@@ -964,7 +960,8 @@ const ar: Copy = {
       submit:
         'لم يتم الإرسال التلقائي. أعد المحاولة أو أرسل طلبك عبر واتساب أو البريد الإلكتروني.',
     },
-    typePro: 'محترف / موزّع',
+    typePro: 'محترف',
+    typeReseller: 'موزّع',
     typeIndividual: 'فرد',
     mailSubject: 'طلب معلومات SEALSI',
     directMessage: 'مرحبًا SEALSI، أريد معلومات عن سائل الغسيل Oceanic Scent 5 لتر.',
@@ -1040,9 +1037,9 @@ const ar: Copy = {
     perCarton: 'لكل كرتونة (3 × 5 لتر = 15 لتر)',
     servicesEyebrow: 'مزايا الموزعين',
     servicesTitle1: 'صيغة واضحة في الرف،',
-    servicesTitle2: 'وأسعار تُحدَّد في عرض السعر.',
+    servicesTitle2: 'وأسعار تُؤكَّد حسب الكميات.',
     servicesLead:
-      'تركيبة 4 في 1 وتعبئة من 3 × 5 لتر مناسبة للعرض في نقطة بيعكم. وتُحدَّد الشروط التجارية في عرض السعر.',
+      'تركيبة 4 في 1 وتعبئة من 3 × 5 لتر مناسبة للعرض في نقطة بيعكم. وتُؤكَّد الشروط التجارية حسب كمياتكم.',
     services: [
       {
         icon: 'spark',
@@ -1051,8 +1048,8 @@ const ar: Copy = {
       },
       {
         icon: 'grid',
-        title: 'شروط الشراء عبر عرض السعر',
-        text: 'تُحدَّد الأسعار والتخفيضات في عرض السعر حسب الكميات والترتيبات المتفق عليها.',
+        title: 'شروط شراء مرنة',
+        text: 'تُؤكَّد الأسعار والتخفيضات حسب الكميات والترتيبات المتفق عليها.',
       },
       {
         icon: 'box',

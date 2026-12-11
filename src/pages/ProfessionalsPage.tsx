@@ -85,6 +85,7 @@ export function ProfessionalsPage({
             cartons={cartons}
             onCartonsChange={onCartonsChange}
             onNavigate={onNavigate}
+            audience="professional"
           />
         </div>
       </section>

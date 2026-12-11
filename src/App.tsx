@@ -216,7 +216,6 @@ export function App() {
 
       <Header
         page={route.page}
-        cartons={cartons}
         dark={route.page === 'accueil'}
         onNavigate={navigate}
       />
