@@ -1391,8 +1391,8 @@ p {
 }
 
 .form-panel {
-  background: white;
-  border: 1px solid var(--line);
+  background: var(--ivory);
+  border: 1px solid #e4dccb;
   border-radius: 11px;
   padding: 30px;
 }
@@ -1513,8 +1513,8 @@ p {
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: var(--ivory);
-  color: var(--navy);
+  background: #e6f4f8;
+  color: #0d7388;
   display: grid;
   place-items: center;
   font-size: 11px;
