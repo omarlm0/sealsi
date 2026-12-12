@@ -237,6 +237,7 @@ const fr = {
     },
     errors: {
       name: 'Indiquez votre nom et prénom.',
+      company: 'Indiquez le nom de votre société ou commerce.',
       phone: 'Indiquez un numéro de téléphone valide (8 à 20 caractères).',
       city: 'Indiquez votre ville.',
       email: 'Indiquez une adresse e-mail valide.',
@@ -953,6 +954,7 @@ const ar: Copy = {
     },
     errors: {
       name: 'أدخل اسمك الكامل.',
+      company: 'أدخل اسم شركتك أو متجرك.',
       phone: 'أدخل رقم هاتف صالحًا (من 8 إلى 20 حرفًا).',
       city: 'أدخل مدينتك.',
       email: 'أدخل بريدًا إلكترونيًا صالحًا.',

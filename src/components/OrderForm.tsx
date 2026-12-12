@@ -60,17 +60,36 @@ const INITIAL_VALUES: FormValues = {
   consent: false,
 }
 
-const FIELD_ORDER: Array<keyof FormValues> = ['name', 'phone', 'city', 'email', 'consent']
+const FIELD_ORDER: Array<keyof FormValues> = [
+  'name',
+  'company',
+  'phone',
+  'city',
+  'email',
+  'consent',
+]
 
 export type OrderFormValues = FormValues
 export type OrderFormErrors = FormErrors
 
-export function validate(values: FormValues, errors: Copy['request']['errors']): FormErrors {
+type ValidationOptions = {
+  requireCompany?: boolean
+  requireEmail?: boolean
+}
+
+export function validate(
+  values: FormValues,
+  errors: Copy['request']['errors'],
+  options: ValidationOptions = {},
+): FormErrors {
   const next: FormErrors = {}
   if (!values.name.trim()) next.name = errors.name
+  if (options.requireCompany && !values.company.trim()) next.company = errors.company
   if (!/^[+0-9 ()-]{8,20}$/.test(values.phone.trim())) next.phone = errors.phone
   if (!values.city.trim()) next.city = errors.city
-  if (values.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) {
+  if (options.requireEmail && !values.email.trim()) {
+    next.email = errors.email
+  } else if (values.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) {
     next.email = errors.email
   }
   if (!values.consent) next.consent = errors.consent
@@ -90,6 +109,7 @@ export function OrderForm({
 }: OrderFormProps) {
   const { c, lang, hrefFor } = useLanguage()
   const isReseller = audience === 'reseller'
+  const requireAll = Boolean(audience)
   const quantity = useCartonInput(
     cartons,
     c.stepper.error(PRODUCT.minimumCartons, PRODUCT.maximumCartons),
@@ -165,7 +185,10 @@ export function OrderForm({
       return
     }
 
-    const nextErrors = validate(values, c.request.errors)
+    const nextErrors = validate(values, c.request.errors, {
+      requireCompany: audience === 'professional',
+      requireEmail: requireAll,
+    })
     setErrors(nextErrors)
     const firstInvalid = FIELD_ORDER.find((field) => nextErrors[field])
     if (firstInvalid) {
@@ -430,15 +453,26 @@ export function OrderForm({
 
               {isReseller ? null : (
                 <div className="field">
-                  <label htmlFor="company">{c.request.fields.companyLabel}</label>
+                  <label htmlFor="company">
+                    {c.request.fields.companyLabel}
+                    {audience === 'professional' ? ' *' : null}
+                  </label>
                   <input
                     id="company"
                     name="company"
                     autoComplete="organization"
+                    required={audience === 'professional'}
                     placeholder={c.request.fields.companyPlaceholder}
                     value={values.company}
                     onChange={(event) => update('company', event.target.value)}
+                    aria-invalid={Boolean(errors.company)}
+                    aria-describedby={describedBy('company')}
                   />
+                  {errors.company ? (
+                    <p className="field-error" id="company-error">
+                      {errors.company}
+                    </p>
+                  ) : null}
                 </div>
               )}
 
@@ -486,13 +520,17 @@ export function OrderForm({
               </div>
 
               <div className="field full-row">
-                <label htmlFor="email">{c.request.fields.emailLabel}</label>
+                <label htmlFor="email">
+                  {c.request.fields.emailLabel}
+                  {requireAll ? ' *' : null}
+                </label>
                 <input
                   id="email"
                   name="email"
                   type="email"
                   dir="ltr"
                   autoComplete="email"
+                  required={requireAll}
                   placeholder={c.request.fields.emailPlaceholder}
                   value={values.email}
                   onChange={(event) => update('email', event.target.value)}

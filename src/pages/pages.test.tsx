@@ -66,6 +66,9 @@ describe('bilingual server render', () => {
     // Resellers order directly: no company field and no quote wording.
     expect(html).not.toContain('id="company"')
     expect(html).not.toContain(COPY.fr.summary.quote)
+    // Every contact field is required except the optional message.
+    expect(html).toMatch(/id="email"[^>]*required/)
+    expect(html).not.toMatch(/id="message"[^>]*required/)
   })
 
   it('embeds the quantity + contact form on the professional page', () => {
@@ -80,5 +83,9 @@ describe('bilingual server render', () => {
     // Professionals request a quote, so the company field stays.
     expect(html).toContain('id="company"')
     expect(html).toContain(COPY.fr.summary.quote)
+    // The company and e-mail are required; only the message stays optional.
+    expect(html).toMatch(/id="company"[^>]*required/)
+    expect(html).toMatch(/id="email"[^>]*required/)
+    expect(html).not.toMatch(/id="message"[^>]*required/)
   })
 })
