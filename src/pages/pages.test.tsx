@@ -68,6 +68,7 @@ describe('bilingual server render', () => {
     expect(html).not.toContain(COPY.fr.summary.quote)
     // Every contact field is required except the optional message.
     expect(html).toMatch(/id="email"[^>]*required/)
+    expect(html).toMatch(/id="address"[^>]*required/)
     expect(html).not.toMatch(/id="message"[^>]*required/)
   })
 
@@ -86,6 +87,7 @@ describe('bilingual server render', () => {
     // The company and e-mail are required; only the message stays optional.
     expect(html).toMatch(/id="company"[^>]*required/)
     expect(html).toMatch(/id="email"[^>]*required/)
+    expect(html).toMatch(/id="address"[^>]*required/)
     expect(html).not.toMatch(/id="message"[^>]*required/)
   })
 })

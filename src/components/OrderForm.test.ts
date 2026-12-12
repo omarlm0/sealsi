@@ -6,8 +6,9 @@ const VALID = {
   name: 'Amina Test',
   company: 'Épicerie du Port',
   phone: '+212 730 804 136',
-  city: 'Casablanca',
   email: 'amina@example.com',
+  address: '12 rue des Dunes',
+  city: 'Casablanca',
   message: '',
   consent: true,
 }
@@ -22,13 +23,14 @@ describe('order form validation', () => {
     ).toEqual({})
 
     const missing = validate(
-      { ...VALID, company: '', email: '', message: '' },
+      { ...VALID, company: '', email: '', address: '', message: '' },
       COPY.fr.request.errors,
       { requireCompany: true, requireEmail: true },
     )
 
     expect(missing.company).toBe(COPY.fr.request.errors.company)
     expect(missing.email).toBe(COPY.fr.request.errors.email)
+    expect(missing.address).toBe(COPY.fr.request.errors.address)
     expect(missing.message).toBeUndefined()
   })
 

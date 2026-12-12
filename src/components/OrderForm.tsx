@@ -38,8 +38,9 @@ type FormValues = {
   name: string
   company: string
   phone: string
-  city: string
   email: string
+  address: string
+  city: string
   message: string
   consent: boolean
 }
@@ -54,8 +55,9 @@ const INITIAL_VALUES: FormValues = {
   name: '',
   company: '',
   phone: '',
-  city: '',
   email: '',
+  address: '',
+  city: '',
   message: '',
   consent: false,
 }
@@ -64,8 +66,9 @@ const FIELD_ORDER: Array<keyof FormValues> = [
   'name',
   'company',
   'phone',
-  'city',
   'email',
+  'address',
+  'city',
   'consent',
 ]
 
@@ -86,6 +89,7 @@ export function validate(
   if (!values.name.trim()) next.name = errors.name
   if (options.requireCompany && !values.company.trim()) next.company = errors.company
   if (!/^[+0-9 ()-]{8,20}$/.test(values.phone.trim())) next.phone = errors.phone
+  if (!values.address.trim()) next.address = errors.address
   if (!values.city.trim()) next.city = errors.city
   if (options.requireEmail && !values.email.trim()) {
     next.email = errors.email
@@ -214,6 +218,7 @@ export function OrderForm({
       name: values.name.trim(),
       company: values.company.trim(),
       phone: values.phone.trim(),
+      address: values.address.trim(),
       city: values.city.trim(),
       email: values.email.trim(),
       message: values.message.trim(),
@@ -500,26 +505,6 @@ export function OrderForm({
               </div>
 
               <div className={isReseller ? 'field full-row' : 'field'}>
-                <label htmlFor="city">{c.request.fields.cityLabel}</label>
-                <input
-                  id="city"
-                  name="city"
-                  autoComplete="address-level2"
-                  required
-                  placeholder={c.request.fields.cityPlaceholder}
-                  value={values.city}
-                  onChange={(event) => update('city', event.target.value)}
-                  aria-invalid={Boolean(errors.city)}
-                  aria-describedby={describedBy('city')}
-                />
-                {errors.city ? (
-                  <p className="field-error" id="city-error">
-                    {errors.city}
-                  </p>
-                ) : null}
-              </div>
-
-              <div className="field full-row">
                 <label htmlFor="email">
                   {c.request.fields.emailLabel}
                   {requireAll ? ' *' : null}
@@ -540,6 +525,46 @@ export function OrderForm({
                 {errors.email ? (
                   <p className="field-error" id="email-error">
                     {errors.email}
+                  </p>
+                ) : null}
+              </div>
+
+              <div className="field">
+                <label htmlFor="address">{c.request.fields.addressLabel}</label>
+                <input
+                  id="address"
+                  name="address"
+                  autoComplete="street-address"
+                  required
+                  placeholder={c.request.fields.addressPlaceholder}
+                  value={values.address}
+                  onChange={(event) => update('address', event.target.value)}
+                  aria-invalid={Boolean(errors.address)}
+                  aria-describedby={describedBy('address')}
+                />
+                {errors.address ? (
+                  <p className="field-error" id="address-error">
+                    {errors.address}
+                  </p>
+                ) : null}
+              </div>
+
+              <div className="field">
+                <label htmlFor="city">{c.request.fields.cityLabel}</label>
+                <input
+                  id="city"
+                  name="city"
+                  autoComplete="address-level2"
+                  required
+                  placeholder={c.request.fields.cityPlaceholder}
+                  value={values.city}
+                  onChange={(event) => update('city', event.target.value)}
+                  aria-invalid={Boolean(errors.city)}
+                  aria-describedby={describedBy('city')}
+                />
+                {errors.city ? (
+                  <p className="field-error" id="city-error">
+                    {errors.city}
                   </p>
                 ) : null}
               </div>

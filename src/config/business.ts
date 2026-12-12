@@ -29,6 +29,7 @@ export type RequestDetails = {
   name: string
   company: string
   phone: string
+  address: string
   city: string
   email: string
   message: string
@@ -64,6 +65,7 @@ export type RequestRecapCopy = {
   name: string
   company: string
   phone: string
+  address: string
   city: string
   email: string
   message: string
@@ -89,6 +91,7 @@ export function buildRequestMessage(
 
   if (details.company.trim()) lines.push(`${recap.company} : ${details.company.trim()}`)
   lines.push(`${recap.phone} : ${details.phone}`)
+  lines.push(`${recap.address} : ${details.address.trim()}`)
   lines.push(`${recap.city} : ${details.city}`)
 
   if (details.email.trim()) lines.push(`${recap.email} : ${details.email.trim()}`)

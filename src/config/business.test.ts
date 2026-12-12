@@ -28,6 +28,7 @@ const DETAILS: RequestDetails = {
   name: 'Amina Test',
   company: 'Épicerie du Port',
   phone: '+212 730 804 136',
+  address: '12 rue des Dunes',
   city: 'Casablanca',
   email: 'amina@example.com',
   message: 'Besoin d’un réassort mensuel.',
@@ -49,6 +50,7 @@ describe('business helpers', () => {
     expect(message).toContain('Sélection : 6 cartons = 18 bouteilles = 90 L')
     expect(message).toContain('Société : Épicerie du Port')
     expect(message).toContain('Téléphone : +212 730 804 136')
+    expect(message).toContain('Adresse : 12 rue des Dunes')
     expect(message).toContain('Ville : Casablanca')
     expect(message).toContain('Message : Besoin d’un réassort mensuel.')
   })
