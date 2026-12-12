@@ -1513,8 +1513,8 @@ p {
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: #e6f4f8;
-  color: #0d7388;
+  background: var(--ivory);
+  color: var(--navy);
   display: grid;
   place-items: center;
   font-size: 11px;
