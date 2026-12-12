@@ -12,9 +12,7 @@ type HomePageProps = {
 }
 
 export function HomePage({ onNavigate }: HomePageProps) {
-  const { c, lang, hrefFor } = useLanguage()
-
-  const heroBase = lang === 'ar' ? '/assets/oceanic-hero-ar' : '/assets/oceanic-hero'
+  const { c, hrefFor } = useLanguage()
 
   const go = (page: PageId, section?: string) => (event: MouseEvent) => {
     event.preventDefault()
@@ -56,25 +54,33 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </div>
             <p className="hero-footnote">{c.hero.footnote}</p>
           </div>
-        </div>
 
-        <div className="hero-media" aria-hidden="true">
-          <img
-            src={`${heroBase}.webp`}
-            srcSet={[
-              `${heroBase}-640.webp 640w`,
-              `${heroBase}-960.webp 960w`,
-              `${heroBase}-1280.webp 1280w`,
-              `${heroBase}.webp 1672w`,
-            ].join(', ')}
-            sizes="100vw"
-            alt=""
-            width={1672}
-            height={941}
-            loading="eager"
-            fetchPriority="high"
-            decoding="async"
-          />
+          <div className="hero-visual" aria-hidden="true">
+            <span className="hero-halo" />
+            <img
+              className="hero-signature"
+              src="/assets/sealsi-oceanic-signature-700.webp"
+              srcSet="/assets/sealsi-oceanic-signature-700.webp 700w, /assets/sealsi-oceanic-signature-1000.webp 1000w, /assets/sealsi-oceanic-signature.webp 1400w"
+              sizes="(max-width: 949px) 100vw, 48vw"
+              alt=""
+              width={1400}
+              height={1078}
+              loading="eager"
+              decoding="async"
+            />
+            <span className="hero-ring" />
+            <span className="hero-sparkle hero-sparkle-a" />
+            <span className="hero-sparkle hero-sparkle-b" />
+            <div className="hero-bottle-stage">
+              <Packshot
+                className="hero-bottle"
+                priority
+                alt=""
+                sizes="(max-width: 949px) 70vw, 34vw"
+              />
+              <span className="hero-bottle-shadow" />
+            </div>
+          </div>
         </div>
         <span className="hero-caption" aria-hidden="true">
           {c.hero.caption}

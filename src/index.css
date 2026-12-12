@@ -640,87 +640,60 @@ p {
 
 .hero {
   position: relative;
-  background: var(--deep);
+  background:
+    radial-gradient(58% 62% at 76% 42%, #0b3f7e 0%, rgba(11, 63, 126, 0) 68%),
+    radial-gradient(42% 46% at 92% 86%, rgba(214, 177, 93, 0.16) 0%, rgba(214, 177, 93, 0) 70%),
+    linear-gradient(112deg, #020e24 0%, #04152f 52%, #062048 100%);
   color: white;
   overflow: hidden;
   display: flex;
   flex-direction: column;
 }
 
-.hero-media {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background: var(--navy);
-}
-
-.hero-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: right center;
-}
-
-.hero-media::after {
+/* A soft dot-grid bloom behind the product keeps the flat navy from reading
+   as an empty band without competing with the bottle. */
+.hero::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    90deg,
-    #04152ff7 0%,
-    #04152feb 18%,
-    #04152f9c 36%,
-    #04152f1f 55%,
-    transparent 68%
-  );
-}
-
-/* RTL: bottle sits on the left, gradient overlay fades from right to left */
-:root[dir='rtl'] .hero-media img {
-  object-position: left center;
-}
-
-:root[dir='rtl'] .hero-media::after {
-  background: linear-gradient(
-    270deg,
-    #04152ff7 0%,
-    #04152feb 18%,
-    #04152f9c 36%,
-    #04152f1f 55%,
-    transparent 68%
-  );
+  z-index: 0;
+  background-image: radial-gradient(rgba(112, 223, 239, 0.16) 1px, transparent 1px);
+  background-size: 38px 38px;
+  mask-image: radial-gradient(64% 68% at 74% 42%, #000 0%, transparent 78%);
+  opacity: 0.45;
+  pointer-events: none;
 }
 
 .hero .wrap {
   width: 100%;
-  min-height: clamp(700px, 47vw, 900px);
-  display: flex;
+  min-height: clamp(680px, 46vw, 860px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
   align-items: center;
+  gap: clamp(20px, 3vw, 56px);
   position: relative;
   z-index: 2;
+  padding-block: clamp(48px, 5vw, 76px);
 }
 
 .hero-copy {
   position: relative;
   z-index: 3;
-  max-width: 640px;
-  padding: clamp(52px, 5vw, 76px) 0;
+  max-width: 660px;
 }
 
 .hero .eyebrow {
   color: var(--cyan);
 }
 
-/* The secondary hero button can sit over the bright water splash on narrow
-   desktops; a translucent navy fill keeps its white label readable. */
 .hero .btn-ghost {
-  border-color: #ffffff66;
-  background: #04152f73;
+  border-color: #ffffff5c;
+  background: #ffffff0d;
 }
 
 .hero h1 {
-  font-size: clamp(76px, 4.4vw, 88px);
-  line-height: 1.01;
+  font-size: clamp(70px, 5vw, 94px);
+  line-height: 1;
   letter-spacing: -0.055em;
   max-width: 640px;
 }
@@ -735,12 +708,9 @@ p {
 
 .hero-copy > p {
   font-size: 16px;
-  max-width: 425px;
-  color: #c1d0e3;
+  max-width: 430px;
+  color: #c6d6ea;
   margin: 22px 0 26px;
-  /* The copy sits over the water splash at some widths; the shadow keeps it
-     legible without darkening the whole scene. */
-  text-shadow: 0 1px 3px #04152f99;
 }
 
 .hero-meta {
@@ -765,6 +735,111 @@ p {
   color: #b9c9dd;
 }
 
+/* --------------------------------------------------------------------------
+   Hero product stage
+   -------------------------------------------------------------------------- */
+
+.hero-visual {
+  position: relative;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  min-height: 480px;
+  isolation: isolate;
+}
+
+.hero-halo {
+  position: absolute;
+  width: min(640px, 96%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 46%,
+    rgba(79, 196, 255, 0.34) 0%,
+    rgba(9, 76, 148, 0.2) 44%,
+    rgba(2, 14, 36, 0) 72%
+  );
+  filter: blur(4px);
+  z-index: 0;
+}
+
+.hero-signature {
+  position: absolute;
+  width: min(780px, 122%);
+  height: auto;
+  opacity: 0.55;
+  transform: translateY(-3%) rotate(-7deg);
+  z-index: 1;
+}
+
+:root[dir='rtl'] .hero-signature {
+  transform: translateY(-3%) rotate(7deg);
+}
+
+.hero-ring {
+  position: absolute;
+  width: min(500px, 82%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(214, 177, 93, 0.45);
+  box-shadow:
+    inset 0 0 70px rgba(112, 223, 239, 0.06),
+    0 0 90px rgba(214, 177, 93, 0.08);
+  transform: rotate(-9deg);
+  z-index: 1;
+}
+
+.hero-sparkle {
+  position: absolute;
+  width: 22px;
+  aspect-ratio: 1;
+  background: var(--cyan);
+  -webkit-mask: url("/assets/sealsi-star.svg") center / contain no-repeat;
+  mask: url("/assets/sealsi-star.svg") center / contain no-repeat;
+  z-index: 3;
+  opacity: 0.9;
+}
+
+.hero-sparkle-a {
+  top: 16%;
+  inset-inline-end: 20%;
+}
+
+.hero-sparkle-b {
+  bottom: 20%;
+  inset-inline-start: 17%;
+  width: 14px;
+  background: var(--gold);
+  opacity: 0.8;
+}
+
+.hero-bottle-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.hero-bottle {
+  height: 100%;
+  width: auto;
+  max-width: none;
+  filter: drop-shadow(0 34px 44px rgba(0, 0, 0, 0.5));
+}
+
+.hero-bottle-shadow {
+  position: absolute;
+  bottom: -8px;
+  width: 56%;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(2, 14, 36, 0.9) 0%, rgba(2, 14, 36, 0) 70%);
+  filter: blur(7px);
+  z-index: -1;
+}
+
 .hero-caption {
   position: absolute;
   inset-inline-end: max(
@@ -784,28 +859,6 @@ p {
   line-height: 1.5;
   color: #e6f7fc;
   box-shadow: 0 10px 28px #020e2440;
-}
-
-/* Wide screens: let the scene fill the full bleed instead of leaving a flat
-   navy band on the outer edge. The 1920 px cap keeps the bottle from being
-   cropped on ultra-wide monitors. */
-@media (min-width: 950px) {
-  .hero-media {
-    display: flex;
-    justify-content: flex-end;
-  }
-
-  .hero-media img {
-    max-width: 1920px;
-    object-fit: cover;
-    /* 25% keeps the cap and the bottle base inside the frame at every width;
-       a smaller value clipped the base on 1920 px+ screens. */
-    object-position: right 25%;
-  }
-
-  :root[dir='rtl'] .hero-media img {
-    object-position: left 25%;
-  }
 }
 
 /* --------------------------------------------------------------------------
@@ -2105,15 +2158,19 @@ p {
   }
 
   .hero h1 {
-    font-size: 61px;
+    font-size: 58px;
   }
 
   .hero .wrap {
-    min-height: 640px;
+    min-height: 620px;
   }
 
-  .hero-copy {
-    padding: 44px 0 50px;
+  .hero-visual {
+    min-height: 420px;
+  }
+
+  .hero-ring {
+    width: min(400px, 90%);
   }
 
   .hero-caption {
@@ -2153,35 +2210,39 @@ p {
   }
 }
 
-/* Tablet portrait: stack the hero instead of letting the bottle slide under
-   the buttons. The full scene keeps its natural ratio, so nothing is cropped. */
+/* Tablet portrait: stack the copy and the product stage so neither the bottle
+   nor the buttons get squeezed. */
 @media (min-width: 761px) and (max-width: 949px) {
   .hero .wrap {
-    display: block;
+    grid-template-columns: 1fr;
+    gap: 0;
     min-height: 0;
+    padding-block: 0;
   }
 
   .hero-copy {
     width: 100%;
     max-width: 560px;
-    padding: 44px 0 38px;
+    padding: 44px 0 18px;
   }
 
-  .hero-media {
-    position: relative;
-    inset: auto;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1672 / 941;
+  .hero-visual {
+    height: clamp(360px, 60vw, 500px);
+    min-height: 0;
+    margin-bottom: 34px;
   }
 
-  .hero-media img {
-    object-fit: cover;
-    object-position: right center;
+  .hero-signature {
+    width: min(620px, 120%);
+    opacity: 0.45;
   }
 
-  .hero-media::after {
-    display: none;
+  .hero-ring {
+    width: min(400px, 74%);
+  }
+
+  .hero-halo {
+    width: min(520px, 108%);
   }
 
   .hero-caption {
@@ -2234,12 +2295,14 @@ p {
   }
 
   .hero .wrap {
-    display: block;
+    grid-template-columns: 1fr;
+    gap: 0;
     min-height: 0;
+    padding-block: 0;
   }
 
   .hero-copy {
-    padding: 43px 0 36px;
+    padding: 38px 0 14px;
     width: 100%;
   }
 
@@ -2287,31 +2350,35 @@ p {
     margin-top: 10px;
   }
 
-  .hero-media {
-    position: relative;
-    inset: auto;
-    height: 370px;
-    width: 100%;
+  .hero-visual {
+    height: 340px;
+    min-height: 0;
+    margin-bottom: 20px;
   }
 
-  .hero-media img {
-    object-fit: cover;
-    object-position: right center;
+  .hero-signature {
+    width: 460px;
+    max-width: none;
+    opacity: 0.4;
   }
 
-  :root[dir='rtl'] .hero-media img {
-    object-position: left center;
+  .hero-ring {
+    width: min(300px, 78%);
   }
 
-  .hero-media::after {
-    display: none;
+  .hero-halo {
+    width: min(400px, 104%);
   }
 
+  .hero-sparkle-a {
+    top: 18%;
+    inset-inline-end: 10%;
+  }
+
+  /* The plaque would sit on the bottle at this width; the product stage already
+     carries the branding, so drop it on phones. */
   .hero-caption {
-    inset-inline-end: 22px;
-    bottom: 14px;
-    font-size: 9px;
-    padding-inline-start: 9px;
+    display: none;
   }
 
   .benefit-bar .wrap {
