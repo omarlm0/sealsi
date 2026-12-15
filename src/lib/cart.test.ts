@@ -8,9 +8,9 @@ import {
 } from './cart'
 
 describe('carton calculations', () => {
-  it('converts 10 cartons to 30 bottles and 150 litres', () => {
-    expect(bottlesFor(10)).toBe(30)
-    expect(litresFor(10)).toBe(150)
+  it('converts 10 cartons to 40 bottles and 200 litres', () => {
+    expect(bottlesFor(10)).toBe(40)
+    expect(litresFor(10)).toBe(200)
   })
 
   it('accepts whole positive quantities only', () => {

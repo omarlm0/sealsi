@@ -1730,19 +1730,24 @@ p {
 }
 
 .service-visual img:nth-child(1) {
-  inset-inline-start: 10%;
-  height: 300px;
+  inset-inline-start: 2%;
+  height: 270px;
   opacity: 0.75;
 }
 
 .service-visual img:nth-child(2) {
-  inset-inline-start: 43%;
-  height: 300px;
+  inset-inline-start: 70%;
+  height: 270px;
   opacity: 0.75;
 }
 
 .service-visual img:nth-child(3) {
-  inset-inline-start: 25%;
+  inset-inline-start: 23%;
+  z-index: 2;
+}
+
+.service-visual img:nth-child(4) {
+  inset-inline-start: 47%;
   z-index: 2;
 }
 
@@ -2650,7 +2655,7 @@ p {
 
   .service-visual img:nth-child(1),
   .service-visual img:nth-child(2) {
-    height: 240px;
+    height: 235px;
   }
 
   .carton-label {

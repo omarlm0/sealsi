@@ -30,12 +30,12 @@ const fr = {
     accueil: {
       title: 'SEALSI — Le propre. Une vague de fraîcheur.',
       description:
-        'Découvrez SEALSI Oceanic Scent, la lessive liquide 5 L inspirée de l’océan. Format 5 litres, 3 bouteilles par carton, tarif sur confirmation.',
+        'Découvrez SEALSI Oceanic Scent, la lessive liquide 5 L inspirée de l’océan. Format 5 litres, 4 bouteilles par carton, tarif sur confirmation.',
     },
     selection: {
       title: 'Votre commande — SEALSI',
       description:
-        'Choisissez votre nombre de cartons SEALSI Oceanic Scent. 1 carton = 3 bouteilles de 5 L = 15 litres. Tarif et livraison sur confirmation.',
+        'Choisissez votre nombre de cartons SEALSI Oceanic Scent. 1 carton = 4 bouteilles de 5 L = 20 litres. Tarif et livraison sur confirmation.',
     },
     demande: {
       title: 'Votre commande — SEALSI',
@@ -45,7 +45,7 @@ const fr = {
     revendeurs: {
       title: 'Offre Revendeurs & Grossistes — SEALSI',
       description:
-        'Commercialisez la lessive liquide 5 L Oceanic Scent dans votre magasin. Cartons de 3 bouteilles, conditions commerciales confirmées selon vos volumes et livraison selon votre ville.',
+        'Commercialisez la lessive liquide 5 L Oceanic Scent dans votre magasin. Cartons de 4 bouteilles, conditions commerciales confirmées selon vos volumes et livraison selon votre ville.',
     },
     professionnels: {
       title: 'Hôtels & Professionnels — SEALSI',
@@ -131,7 +131,7 @@ const fr = {
     signatureLink: 'Explorer notre lessive',
     productEyebrow: 'LE PRODUIT',
     productLead:
-      'Le format 5 litres, pensé pour durer : jusqu’à 100 lavages par bouteille, une formule 4 en 1 et un parfum marin qui accompagne chaque cycle. Un carton réunit 3 bouteilles, soit 15 litres.',
+      'Le format 5 litres, pensé pour durer : jusqu’à 100 lavages par bouteille, une formule 4 en 1 et un parfum marin qui accompagne chaque cycle. Un carton réunit 4 bouteilles, soit 20 litres.',
     productAlt:
       'Bouteille SEALSI Oceanic Scent 5 litres, bleue avec bouchon doré',
     productLink: 'Préparer ma commande',
@@ -145,7 +145,7 @@ const fr = {
       {
         icon: 'box',
         title: 'Un conditionnement clair',
-        text: '1 carton = 3 bouteilles de 5 litres.',
+        text: '1 carton = 4 bouteilles de 5 litres.',
       },
       {
         icon: 'grid',
@@ -324,15 +324,15 @@ const fr = {
     heroTitle1: 'Développez vos ventes',
     heroTitle2: 'avec Oceanic Scent 5 L.',
     heroLead:
-      'Épiceries, drogueries, supérettes et grossistes : proposez à vos clients une lessive liquide 5 L haut de gamme, conditionnée par cartons de 3 bouteilles. Les conditions commerciales sont confirmées selon vos volumes.',
+      'Épiceries, drogueries, supérettes et grossistes : proposez à vos clients une lessive liquide 5 L haut de gamme, conditionnée par cartons de 4 bouteilles. Les conditions commerciales sont confirmées selon vos volumes.',
     heroButton: 'Commander pour mon commerce',
     whatsappButton: 'Tarifs revendeurs sur WhatsApp',
-    perCarton: 'par carton (3 × 5 L = 15 L)',
+    perCarton: 'par carton (4 × 5 L = 20 L)',
     servicesEyebrow: 'LES ATOUTS REVENDEURS',
     servicesTitle1: 'Un format lisible en rayon,',
     servicesTitle2: 'des conditions adaptées.',
     servicesLead:
-      'Une formule 4 en 1 et un conditionnement de 3 × 5 L pensés pour la présentation en rayon. Les conditions commerciales sont confirmées selon vos volumes.',
+      'Une formule 4 en 1 et un conditionnement de 4 × 5 L pensés pour la présentation en rayon. Les conditions commerciales sont confirmées selon vos volumes.',
     services: [
       {
         icon: 'spark',
@@ -346,8 +346,8 @@ const fr = {
       },
       {
         icon: 'box',
-        title: 'Cartons 3 × 5 L',
-        text: 'Conditionnement de 15 L, facile à empiler en réserve et à manipuler au quotidien.',
+        title: 'Cartons 4 × 5 L',
+        text: 'Conditionnement de 20 L, facile à empiler en réserve et à manipuler au quotidien.',
       },
       {
         icon: 'message',
@@ -360,10 +360,10 @@ const fr = {
     packagesLead:
       'Choisissez le volume de cartons correspondant à la taille de votre rayon ou magasin.',
     packages: [
-      { cartons: 5, bottles: 15, litres: 75, label: 'Découverte / Test en rayon' },
-      { cartons: 10, bottles: 30, litres: 150, label: 'Réassort régulier commerce' },
-      { cartons: 30, bottles: 90, litres: 450, label: 'Approvisionnement supérette' },
-      { cartons: 50, bottles: 150, litres: 750, label: 'Volume grossiste & distributeur' },
+      { cartons: 5, bottles: 20, litres: 100, label: 'Découverte / Test en rayon' },
+      { cartons: 10, bottles: 40, litres: 200, label: 'Réassort régulier commerce' },
+      { cartons: 30, bottles: 120, litres: 600, label: 'Approvisionnement supérette' },
+      { cartons: 50, bottles: 200, litres: 1000, label: 'Volume grossiste & distributeur' },
     ],
     selectVolume: 'Sélectionner ce volume',
     faqEyebrow: 'QUESTIONS REVENDEURS',
@@ -402,7 +402,7 @@ const fr = {
       'Hôtels, riads, résidences, blanchisseries et collectivités : garantissez à vos résidents un linge d’une douceur irréprochable et un parfum marin signature, tout en maîtrisant votre coût par cycle de lavage.',
     heroButton: 'Demander un devis établissement',
     whatsappButton: 'Devis sur WhatsApp',
-    perCarton: 'par carton (3 × 5 L = 300 lavages)',
+    perCarton: 'par carton (4 × 5 L = 400 lavages)',
     servicesEyebrow: 'SOLUTIONS ÉTABLISSEMENTS',
     servicesTitle1: 'Soin du linge, rentabilité,',
     servicesTitle2: 'fraîcheur hôtelière.',
@@ -435,10 +435,10 @@ const fr = {
     packagesLead:
       'Estimez vos besoins selon le nombre de chambres ou de cycles quotidiens.',
     packages: [
-      { cartons: 5, bottles: 15, litres: 75, label: 'Maison d’hôtes / Riad (10-15 chambres)' },
-      { cartons: 10, bottles: 30, litres: 150, label: 'Hôtel boutique (20-40 chambres)' },
-      { cartons: 25, bottles: 75, litres: 375, label: 'Hôtel grande capacité / Blanchisserie' },
-      { cartons: 50, bottles: 150, litres: 750, label: 'Approvisionnement mensuel groupe' },
+      { cartons: 5, bottles: 20, litres: 100, label: 'Maison d’hôtes / Riad (10-15 chambres)' },
+      { cartons: 10, bottles: 40, litres: 200, label: 'Hôtel boutique (20-40 chambres)' },
+      { cartons: 25, bottles: 100, litres: 500, label: 'Hôtel grande capacité / Blanchisserie' },
+      { cartons: 50, bottles: 200, litres: 1000, label: 'Approvisionnement mensuel groupe' },
     ],
     selectVolume: 'Sélectionner ce volume',
     faqEyebrow: 'QUESTIONS PROFESSIONNELS',
@@ -759,12 +759,12 @@ const ar: Copy = {
     accueil: {
       title: 'SEALSI — النقاء. موجة من الانتعاش.',
       description:
-        'اكتشف SEALSI Oceanic Scent، سائل الغسيل 5 لترات المستوحى من المحيط. حجم 5 لترات، 3 زجاجات لكل كرتونة، والسعر عند التأكيد.',
+        'اكتشف SEALSI Oceanic Scent، سائل الغسيل 5 لترات المستوحى من المحيط. حجم 5 لترات، 4 زجاجات لكل كرتونة، والسعر عند التأكيد.',
     },
     selection: {
       title: 'طلبك — SEALSI',
       description:
-        'اختر عدد كراتين SEALSI Oceanic Scent. كرتونة واحدة = 3 زجاجات سعة 5 لترات = 15 لترًا. السعر والتوصيل عند التأكيد.',
+        'اختر عدد كراتين SEALSI Oceanic Scent. كرتونة واحدة = 4 زجاجات سعة 5 لترات = 20 لترًا. السعر والتوصيل عند التأكيد.',
     },
     demande: {
       title: 'طلبك — SEALSI',
@@ -774,7 +774,7 @@ const ar: Copy = {
     revendeurs: {
       title: 'عرض الموزعين ونقاط البيع — SEALSI',
       description:
-        'بيع غسول أوشيانيك 5 لتر في محلاتكم: تعبئة كرتونية من 3 زجاجات، وشروط تجارية تُؤكَّد حسب كمياتكم، وتوصيل يُؤكَّد حسب مدينتكم.',
+        'بيع غسول أوشيانيك 5 لتر في محلاتكم: تعبئة كرتونية من 4 زجاجات، وشروط تجارية تُؤكَّد حسب كمياتكم، وتوصيل يُؤكَّد حسب مدينتكم.',
     },
     professionnels: {
       title: 'الفنادق والمحترفين — SEALSI',
@@ -857,7 +857,7 @@ const ar: Copy = {
     signatureLink: 'اكتشف غسولنا',
     productEyebrow: 'المنتج',
     productLead:
-      'عبوة سعة 5 لترات مصممة لتدوم: حتى 100 غسلة للزجاجة، وتركيبة 4 في 1 وعطر بحري يرافق كل دورة غسيل. تضم الكرتونة 3 زجاجات، أي 15 لترًا.',
+      'عبوة سعة 5 لترات مصممة لتدوم: حتى 100 غسلة للزجاجة، وتركيبة 4 في 1 وعطر بحري يرافق كل دورة غسيل. تضم الكرتونة 4 زجاجات، أي 20 لترًا.',
     productAlt: 'زجاجة SEALSI Oceanic Scent سعة 5 لترات، زرقاء بغطاء ذهبي',
     productLink: 'حضّر طلبي',
     proEyebrow: 'للمحترفين',
@@ -870,7 +870,7 @@ const ar: Copy = {
       {
         icon: 'box',
         title: 'تغليف واضح',
-        text: 'كرتونة واحدة = 3 زجاجات سعة 5 لترات.',
+        text: 'كرتونة واحدة = 4 زجاجات سعة 5 لترات.',
       },
       {
         icon: 'grid',
@@ -1041,15 +1041,15 @@ const ar: Copy = {
     heroTitle1: 'طوّروا مبيعاتكم',
     heroTitle2: 'مع غسول أوشيانيك 5 لتر.',
     heroLead:
-      'محلات البقالة، مستودعات المنظفات، الأسواق الممتازة والموزعون: وفروا لزبائنكم غسولاً سائلاً ممتازاً سعة 5 لتر، معبأ في كراتين من 3 زجاجات. وتُؤكَّد الشروط التجارية حسب كمياتكم.',
+      'محلات البقالة، مستودعات المنظفات، الأسواق الممتازة والموزعون: وفروا لزبائنكم غسولاً سائلاً ممتازاً سعة 5 لتر، معبأ في كراتين من 4 زجاجات. وتُؤكَّد الشروط التجارية حسب كمياتكم.',
     heroButton: 'طلب كراتين لمحلي التجاري',
     whatsappButton: 'أسعار الموزعين عبر واتساب',
-    perCarton: 'لكل كرتونة (3 × 5 لتر = 15 لتر)',
+    perCarton: 'لكل كرتونة (4 × 5 لتر = 20 لتر)',
     servicesEyebrow: 'مزايا الموزعين',
     servicesTitle1: 'صيغة واضحة في الرف،',
     servicesTitle2: 'وأسعار تُؤكَّد حسب الكميات.',
     servicesLead:
-      'تركيبة 4 في 1 وتعبئة من 3 × 5 لتر مناسبة للعرض في نقطة بيعكم. وتُؤكَّد الشروط التجارية حسب كمياتكم.',
+      'تركيبة 4 في 1 وتعبئة من 4 × 5 لتر مناسبة للعرض في نقطة بيعكم. وتُؤكَّد الشروط التجارية حسب كمياتكم.',
     services: [
       {
         icon: 'spark',
@@ -1063,8 +1063,8 @@ const ar: Copy = {
       },
       {
         icon: 'box',
-        title: 'كراتين 3 × 5 لتر',
-        text: 'تعبئة سعة 15 لتر يسهل تخزينها وترتيبها في المستودع.',
+        title: 'كراتين 4 × 5 لتر',
+        text: 'تعبئة سعة 20 لتر يسهل تخزينها وترتيبها في المستودع.',
       },
       {
         icon: 'message',
@@ -1076,10 +1076,10 @@ const ar: Copy = {
     packagesTitle: 'كميات تناسب حجم نشاطكم',
     packagesLead: 'اختر كمية الكراتين المناسبة لحجم متجرك أو مستودعك.',
     packages: [
-      { cartons: 5, bottles: 15, litres: 75, label: 'تجربة / اختبار الرف' },
-      { cartons: 10, bottles: 30, litres: 150, label: 'تموين منتظم للمحل' },
-      { cartons: 30, bottles: 90, litres: 450, label: 'تموين سوبرماركت' },
-      { cartons: 50, bottles: 150, litres: 750, label: 'كميات الجملة والتوزيع' },
+      { cartons: 5, bottles: 20, litres: 100, label: 'تجربة / اختبار الرف' },
+      { cartons: 10, bottles: 40, litres: 200, label: 'تموين منتظم للمحل' },
+      { cartons: 30, bottles: 120, litres: 600, label: 'تموين سوبرماركت' },
+      { cartons: 50, bottles: 200, litres: 1000, label: 'كميات الجملة والتوزيع' },
     ],
     selectVolume: 'اختر هذه الكمية',
     faqEyebrow: 'أسئلة الموزعين',
@@ -1114,7 +1114,7 @@ const ar: Copy = {
       'فنادق، رياضات، دور ضيافة، مصبغات ومؤسسات: اضمنوا لزبائنكم غسيلاً فائق النعومة بعطر بحري مميز، مع التحكم الكامل في تكلفة كل دورة غسيل.',
     heroButton: 'طلب عرض أسعار للمؤسسات',
     whatsappButton: 'عرض أسعار عبر واتساب',
-    perCarton: 'لكل كرتونة (3 × 5 لتر = 300 غسلة)',
+    perCarton: 'لكل كرتونة (4 × 5 لتر = 400 غسلة)',
     servicesEyebrow: 'حلول المؤسسات',
     servicesTitle1: 'العناية بالأقمشة، المردودية،',
     servicesTitle2: 'وانتعاش فندقي رفيع.',
@@ -1146,10 +1146,10 @@ const ar: Copy = {
     packagesTitle: 'مخصص لقدرة استيعاب مؤسستكم',
     packagesLead: 'قدّروا احتياجكم حسب عدد الغرف أو دورات الغسيل اليومية.',
     packages: [
-      { cartons: 5, bottles: 15, litres: 75, label: 'دار ضيافة / رياض (10-15 غرفة)' },
-      { cartons: 10, bottles: 30, litres: 150, label: 'فندق بوتيك (20-40 غرفة)' },
-      { cartons: 25, bottles: 75, litres: 375, label: 'فندق كبير / مصبغة احترافية' },
-      { cartons: 50, bottles: 150, litres: 750, label: 'تموين شهري لمجموعة فندقية' },
+      { cartons: 5, bottles: 20, litres: 100, label: 'دار ضيافة / رياض (10-15 غرفة)' },
+      { cartons: 10, bottles: 40, litres: 200, label: 'فندق بوتيك (20-40 غرفة)' },
+      { cartons: 25, bottles: 100, litres: 500, label: 'فندق كبير / مصبغة احترافية' },
+      { cartons: 50, bottles: 200, litres: 1000, label: 'تموين شهري لمجموعة فندقية' },
     ],
     selectVolume: 'اختر هذه الكمية',
     faqEyebrow: 'أسئلة المحترفين',

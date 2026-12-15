@@ -117,8 +117,8 @@ async function buildOpenGraphCard() {
       <text x="80" y="332" fill="#d7f8fe" font-family="Segoe UI, Arial, sans-serif" font-size="66" font-weight="500" letter-spacing="-2">Une vague</text>
       <text x="80" y="408" fill="#d7f8fe" font-family="Segoe UI, Arial, sans-serif" font-size="66" font-weight="500" letter-spacing="-2">de fraîcheur.</text>
       <rect x="80" y="446" width="70" height="3" fill="#d6b15d" />
-      <text x="80" y="500" fill="#c9d8ea" font-family="Segoe UI, Arial, sans-serif" font-size="26">Lessive liquide 5 L — 3 bouteilles par carton</text>
-      <text x="80" y="544" fill="#9db3cc" font-family="Segoe UI, Arial, sans-serif" font-size="22">1 carton = 15 litres · Tarif sur confirmation</text>
+      <text x="80" y="500" fill="#c9d8ea" font-family="Segoe UI, Arial, sans-serif" font-size="26">Lessive liquide 5 L — 4 bouteilles par carton</text>
+      <text x="80" y="544" fill="#9db3cc" font-family="Segoe UI, Arial, sans-serif" font-size="22">1 carton = 20 litres · Tarif sur confirmation</text>
     </svg>
   `)
 

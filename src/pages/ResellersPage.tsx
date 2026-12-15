@@ -1,4 +1,5 @@
 import type { MouseEvent } from 'react'
+import { PRODUCT } from '../data/site'
 import type { PageId } from '../data/site'
 import { useLanguage } from '../i18n/LanguageContext'
 import { ContactRibbon } from '../components/ContactRibbon'
@@ -53,13 +54,15 @@ export function ResellersPage({ cartons, onCartonsChange, onNavigate }: Reseller
           </div>
 
           <div className="service-visual" aria-hidden="true">
-            <Packshot sizes="(max-width: 760px) 40vw, 20vw" />
-            <Packshot sizes="(max-width: 760px) 40vw, 20vw" />
-            <Packshot sizes="(max-width: 760px) 40vw, 20vw" />
+            {Array.from({ length: PRODUCT.bottlesPerCarton }, (_, index) => (
+              <Packshot key={index} sizes="(max-width: 760px) 40vw, 20vw" />
+            ))}
             <div className="carton-label">
               <Icon name="box" />
               <div>
-                <strong>3 × 5 L</strong>
+                <strong>
+                  {PRODUCT.bottlesPerCarton} × {PRODUCT.volumeL} L
+                </strong>
                 {c.resellers.perCarton}
               </div>
             </div>

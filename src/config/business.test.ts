@@ -22,8 +22,8 @@ const DETAILS: RequestDetails = {
   createdAt: '2026-11-04T10:30:00.000Z',
   product: 'Oceanic Scent 5 L',
   cartons: 6,
-  bottles: 18,
-  litres: 90,
+  bottles: 24,
+  litres: 120,
   type: 'Professionnel / revendeur',
   name: 'Amina Test',
   company: 'Épicerie du Port',
@@ -47,7 +47,7 @@ describe('business helpers', () => {
   it('formats the handoff message with the full selection and contact details', () => {
     const message = buildRequestMessage(DETAILS, RECAP_FR, 'fr-FR')
     expect(message).toContain('Demande SEALSI — SLS-20261104-ABCD')
-    expect(message).toContain('Sélection : 6 cartons = 18 bouteilles = 90 L')
+    expect(message).toContain('Sélection : 6 cartons = 24 bouteilles = 120 L')
     expect(message).toContain('Société : Épicerie du Port')
     expect(message).toContain('Téléphone : +212 730 804 136')
     expect(message).toContain('Adresse : 12 rue des Dunes')
@@ -58,18 +58,18 @@ describe('business helpers', () => {
   it('formats the handoff message in Arabic for the Arabic site', () => {
     const message = buildRequestMessage(DETAILS, RECAP_AR, 'ar-MA')
     expect(message).toContain('طلب SEALSI — SLS-20261104-ABCD')
-    expect(message).toContain('الاختيار: 6 كرتونة = 18 زجاجة = 90 لتر')
+    expect(message).toContain('الاختيار: 6 كرتونة = 24 زجاجة = 120 لتر')
     expect(message).toContain('المدينة : Casablanca')
     expect(message).not.toContain('Sélection')
   })
 
   it('uses the singular for a one-carton request', () => {
     const message = buildRequestMessage(
-      { ...DETAILS, cartons: 1, bottles: 3, litres: 15 },
+      { ...DETAILS, cartons: 1, bottles: 4, litres: 20 },
       RECAP_FR,
       'fr-FR',
     )
-    expect(message).toContain('Sélection : 1 carton = 3 bouteilles = 15 L')
+    expect(message).toContain('Sélection : 1 carton = 4 bouteilles = 20 L')
   })
 
   it('omits optional empty fields from the message', () => {

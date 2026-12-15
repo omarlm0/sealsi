@@ -77,7 +77,7 @@ dans **`src/config/company.ts`** (ré-exporté par `business.ts`) ; le contenu d
 trois pages légales est dans `COPY.*.legal.docs`.
 
 - Bouteille : **5 L**
-- Carton : **3 bouteilles = 15 L**
+- Carton : **4 bouteilles = 20 L**
 - Quantité exprimée en **cartons entiers** (1 à 999 dans cette version)
 - **100 lavages** sur la base de 50 ml par lavage, selon dosage, charge et
   dureté de l’eau
@@ -121,8 +121,8 @@ accepte un `POST` JSON. Le payload contient :
   "createdAt": "2026-11-04T10:30:00.000Z",
   "product": "Oceanic Scent 5 L",
   "cartons": 6,
-  "bottles": 18,
-  "litres": 90,
+  "bottles": 24,
+  "litres": 120,
   "type": "Professionnel / revendeur",
   "name": "…",
   "company": "…",

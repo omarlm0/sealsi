@@ -21,7 +21,7 @@ function shape(value: unknown): Shape {
 
 /** Calls functions with sample arguments so their output can be compared. */
 function sample(value: unknown): string {
-  if (typeof value === 'function') return String(value(3, 15, 45))
+  if (typeof value === 'function') return String(value(3, 12, 60))
   return String(value)
 }
 
@@ -78,8 +78,8 @@ describe('bilingual copy', () => {
 
   it('localizes the quantity error and the recap labels', () => {
     expect(COPY.ar.stepper.error(1, 999)).not.toBe(COPY.fr.stepper.error(1, 999))
-    expect(COPY.ar.request.recap.selection(3, 9, 45)).not.toBe(
-      COPY.fr.request.recap.selection(3, 9, 45),
+    expect(COPY.ar.request.recap.selection(3, 12, 60)).not.toBe(
+      COPY.fr.request.recap.selection(3, 12, 60),
     )
     expect(COPY.ar.request.recap.subject('SLS-1', 3)).not.toContain('Demande')
   })
