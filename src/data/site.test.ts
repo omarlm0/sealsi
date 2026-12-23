@@ -17,6 +17,13 @@ describe('site routing', () => {
     expect(parseLocation({ pathname: '/revendeurs/infos', hash: '' }).page).toBe(
       'revendeurs-infos',
     )
+    expect(parseLocation({ pathname: '/contact', hash: '' }).page).toBe('contact')
+    expect(parseLocation({ pathname: '/dashboard', hash: '' }).page).toBe('dashboard')
+    expect(parseLocation({ pathname: '/ar/contact', hash: '' })).toEqual({
+      page: 'contact',
+      section: null,
+      lang: 'ar',
+    })
   })
 
   it('maps legal pages', () => {

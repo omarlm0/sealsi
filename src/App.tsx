@@ -30,6 +30,12 @@ const InfoRequestPage = lazy(() =>
 const LegalPage = lazy(() =>
   import('./pages/LegalPage').then((module) => ({ default: module.LegalPage })),
 )
+const ContactPage = lazy(() =>
+  import('./pages/ContactPage').then((module) => ({ default: module.ContactPage })),
+)
+const DashboardPage = lazy(() =>
+  import('./pages/DashboardPage').then((module) => ({ default: module.DashboardPage })),
+)
 const NotFoundPage = lazy(() =>
   import('./pages/NotFoundPage').then((module) => ({ default: module.NotFoundPage })),
 )
@@ -193,6 +199,10 @@ export function App() {
         return <InfoRequestPage audience="professional" onNavigate={navigate} />
       case 'revendeurs-infos':
         return <InfoRequestPage audience="reseller" onNavigate={navigate} />
+      case 'contact':
+        return <ContactPage onNavigate={navigate} />
+      case 'dashboard':
+        return <DashboardPage onNavigate={navigate} />
       case 'introuvable':
         return <NotFoundPage onNavigate={navigate} />
       case 'accueil':

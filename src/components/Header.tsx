@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { whatsappLink } from '../config/business'
 import type { PageId } from '../data/site'
 import { useLanguage } from '../i18n/LanguageContext'
 import { Icon } from './Icon'
@@ -103,16 +102,6 @@ export function Header({ page, dark = false, onNavigate }: HeaderProps) {
 
         <div className="header-right">
           {languageSwitch}
-          <a
-            className="header-contact"
-            href={whatsappLink(c.request.directMessage)}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={c.header.whatsappAria}
-          >
-            <Icon name="whatsapp" />
-            <span>WhatsApp</span>
-          </a>
           <button
             ref={menuButtonRef}
             type="button"
@@ -146,14 +135,6 @@ export function Header({ page, dark = false, onNavigate }: HeaderProps) {
               {item.label}
             </a>
           ))}
-          <a
-            href={whatsappLink(c.request.directMessage)}
-            className="mobile-contact"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Icon name="whatsapp" /> WhatsApp
-          </a>
           {languageSwitch}
         </nav>
       ) : null}

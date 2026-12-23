@@ -45,8 +45,10 @@ describe('route metadata', () => {
     }
   })
 
-  it('marks the selection alias and the 404 as noindex', () => {
+  it('marks the selection alias, dashboard and 404 as noindex', () => {
     expect(buildRouteMeta('selection', 'fr').robots).toBe('noindex, follow')
+    expect(buildRouteMeta('dashboard', 'fr').robots).toBe('noindex, follow')
+    expect(buildRouteMeta('dashboard', 'ar').robots).toBe('noindex, follow')
     expect(buildRouteMeta('introuvable', 'fr', '/404').robots).toBe('noindex, follow')
   })
 

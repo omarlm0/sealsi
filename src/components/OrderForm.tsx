@@ -3,19 +3,15 @@ import type { FormEvent } from 'react'
 import {
   COMMERCE,
   CONTACT,
-  REQUEST_ENDPOINT,
   buildReference,
-  buildRequestMessage,
-  buildRequestSubject,
-  mailtoLink,
-  whatsappLink,
 } from '../config/business'
 import type { RequestDetails } from '../config/business'
 import { PRODUCT } from '../data/site'
 import type { PageId } from '../data/site'
 import type { Copy } from '../i18n/copy'
 import { bottlesFor, litresFor } from '../lib/cart'
-import { restoreFocus, selectAllText } from '../lib/focus'
+import { restoreFocus } from '../lib/focus'
+import { submitOrderRequest } from '../lib/requestsApi'
 import { useCartonInput } from '../lib/useCartonInput'
 import { useLanguage } from '../i18n/LanguageContext'
 import { Icon } from './Icon'
@@ -46,8 +42,7 @@ type FormValues = {
 }
 
 type FormErrors = Partial<Record<keyof FormValues, string>>
-type DialogMode = 'handoff' | 'sent' | 'error'
-type CopyState = 'idle' | 'copied' | 'error'
+type DialogMode = 'sent' | 'error'
 
 const PRESETS = [1, 5, 10, 30, 50]
 
@@ -111,7 +106,7 @@ export function OrderForm({
   onNavigate,
   audience,
 }: OrderFormProps) {
-  const { c, lang, hrefFor } = useLanguage()
+  const { c, hrefFor } = useLanguage()
   const isReseller = audience === 'reseller'
   const requireAll = Boolean(audience)
   const quantity = useCartonInput(
@@ -126,10 +121,8 @@ export function OrderForm({
   const [submitError, setSubmitError] = useState('')
   const [lastRequest, setLastRequest] = useState<RequestDetails | null>(null)
   const [dialogMode, setDialogMode] = useState<DialogMode | null>(null)
-  const [copyState, setCopyState] = useState<CopyState>('idle')
   const dialogRef = useRef<HTMLDialogElement>(null)
   const submitRef = useRef<HTMLButtonElement>(null)
-  const recapRef = useRef<HTMLTextAreaElement>(null)
 
   const shownCartons = quantity.value ?? 0
   const quantityError = quantityTouched ? quantity.error : ''
@@ -155,18 +148,11 @@ export function OrderForm({
     if (!dialog) return
     const handleClose = () => {
       setDialogMode(null)
-      setCopyState('idle')
       restoreFocus(submitRef.current)
     }
     dialog.addEventListener('close', handleClose)
     return () => dialog.removeEventListener('close', handleClose)
   }, [])
-
-  useEffect(() => {
-    if (copyState !== 'copied') return
-    const timer = window.setTimeout(() => setCopyState('idle'), 3000)
-    return () => window.clearTimeout(timer)
-  }, [copyState])
 
   const update = <K extends keyof FormValues>(key: K, value: FormValues[K]) => {
     setValues((current) => ({ ...current, [key]: value }))
@@ -226,7 +212,6 @@ export function OrderForm({
 
     setLastRequest(details)
     setSubmitError('')
-    setCopyState('idle')
 
     // Honeypot: a real visitor never fills this hidden field. Bots get a
     // success-looking dialog without any network request or data transfer.
@@ -235,24 +220,9 @@ export function OrderForm({
       return
     }
 
-    if (!REQUEST_ENDPOINT) {
-      setDialogMode('handoff')
-      return
-    }
-
     setSubmitting(true)
     try {
-      const response = await fetch(REQUEST_ENDPOINT, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify(details),
-      })
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`)
-      }
+      await submitOrderRequest(details)
       setDialogMode('sent')
     } catch {
       setSubmitError(c.request.errors.submit)
@@ -262,68 +232,8 @@ export function OrderForm({
     }
   }
 
-  const copyMessage = async () => {
-    if (!lastRequest) return
-    try {
-      if (!navigator.clipboard?.writeText) throw new Error('Clipboard API unavailable')
-      await navigator.clipboard.writeText(recapMessage)
-      setCopyState('copied')
-    } catch {
-      setCopyState('error')
-      selectAllText(recapRef.current)
-    }
-  }
-
   const hasErrors = Object.keys(errors).length > 0
   const describedBy = (field: keyof FormValues) => (errors[field] ? `${field}-error` : undefined)
-  const recapMessage = lastRequest
-    ? buildRequestMessage(lastRequest, c.request.recap, lang === 'ar' ? 'ar-MA' : 'fr-FR')
-    : ''
-  const subject = lastRequest ? buildRequestSubject(lastRequest, c.request.recap) : ''
-  const directMessage = c.request.directMessage
-
-  const handoffActions = lastRequest ? (
-    <>
-      <p className="dialog-reference">
-        {c.request.dialog.reference} <strong>{lastRequest.reference}</strong>
-      </p>
-      <div className="dialog-actions">
-        <a
-          className="btn btn-primary full"
-          href={whatsappLink(recapMessage)}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Icon name="whatsapp" /> {c.request.dialog.whatsapp}
-        </a>
-        <a className="btn btn-outline full" href={mailtoLink(subject, recapMessage)}>
-          <Icon name="mail" /> {c.request.dialog.email}
-        </a>
-        <button type="button" className="btn btn-quiet full" onClick={copyMessage}>
-          <Icon name="copy" />
-          {copyState === 'copied' ? c.request.dialog.copied : c.request.dialog.copy}
-        </button>
-      </div>
-      {copyState === 'error' ? (
-        <p className="field-error" role="alert">
-          {c.request.dialog.copyError}
-        </p>
-      ) : null}
-      <label className="visually-hidden" htmlFor="request-recap-text">
-        {c.request.dialog.recapLabel}
-      </label>
-      <textarea
-        ref={recapRef}
-        id="request-recap-text"
-        className="dialog-recap"
-        readOnly
-        rows={5}
-        value={recapMessage}
-        onFocus={(event) => event.currentTarget.select()}
-      />
-      <p className="small muted">{c.request.dialog.handoffSmall}</p>
-    </>
-  ) : null
 
   return (
     <>
@@ -645,18 +555,17 @@ export function OrderForm({
               <h2>{c.request.directTitle}</h2>
               <p>{c.request.directLead}</p>
               <div className="form-direct-links">
-                <a
-                  href={whatsappLink(directMessage)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Icon name="whatsapp" /> WhatsApp
-                </a>
                 <a href={CONTACT.phoneHref} dir="ltr">
                   <Icon name="phone" /> {CONTACT.phoneDisplay}
                 </a>
-                <a href={mailtoLink(c.request.mailSubject, directMessage)} dir="ltr">
-                  <Icon name="mail" /> {CONTACT.email}
+                <a
+                  href={hrefFor('contact')}
+                  onClick={(event) => {
+                    event.preventDefault()
+                    onNavigate('contact')
+                  }}
+                >
+                  <Icon name="mail" /> {c.request.directContact}
                 </a>
               </div>
             </div>
@@ -694,26 +603,13 @@ export function OrderForm({
             </>
           ) : null}
 
-          {dialogMode === 'handoff' && lastRequest ? (
-            <>
-              <span className="eyebrow">{c.request.dialog.handoffEyebrow}</span>
-              <h2 id="request-dialog-title">{c.request.dialog.handoffTitle}</h2>
-              <p>{c.request.dialog.handoffLead}</p>
-              {handoffActions}
-              <form method="dialog">
-                <button className="btn btn-quiet">{c.request.dialog.close}</button>
-              </form>
-            </>
-          ) : null}
-
-          {dialogMode === 'error' && lastRequest ? (
+          {dialogMode === 'error' ? (
             <>
               <span className="eyebrow">{c.request.dialog.errorEyebrow}</span>
               <h2 id="request-dialog-title">{c.request.dialog.errorTitle}</h2>
               <p>{c.request.dialog.errorLead}</p>
-              {handoffActions}
               <form method="dialog">
-                <button className="btn btn-quiet">{c.request.dialog.close}</button>
+                <button className="btn btn-primary">{c.request.dialog.close}</button>
               </form>
             </>
           ) : null}

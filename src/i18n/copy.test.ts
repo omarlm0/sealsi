@@ -38,14 +38,12 @@ function leaves(value: unknown, path = ''): Array<[string, string]> {
 const SHARED_VALUES = new Set([
   'SEALSI',
   'Oceanic Scent',
-  'WhatsApp',
   'FR',
   'AR',
   '[À COMPLÉTER]',
   '06 XX XX XX XX',
-  'contact@sealsi.com',
+  'sealsy.contact@gmail.com',
   '+212 730 804 136',
-  '© 2026 SEALSI. Tous droits réservés.',
 ])
 
 describe('bilingual copy', () => {
@@ -76,11 +74,25 @@ describe('bilingual copy', () => {
     }
   })
 
-  it('localizes the quantity error and the recap labels', () => {
+  it('translates the contact and dashboard copy', () => {
+    const frenchContact = new Map(leaves(COPY.fr.contact))
+    const frenchDashboard = new Map(leaves(COPY.fr.dashboard))
+
+    for (const [path, value] of leaves(COPY.ar.contact)) {
+      if (SHARED_VALUES.has(value)) continue
+      expect(value, `contact.${path} is still French`).not.toBe(frenchContact.get(path))
+    }
+
+    for (const [path, value] of leaves(COPY.ar.dashboard)) {
+      if (SHARED_VALUES.has(value)) continue
+      expect(value, `dashboard.${path} is still French`).not.toBe(frenchDashboard.get(path))
+    }
+  })
+
+  it('localizes the quantity error and the contact email', () => {
     expect(COPY.ar.stepper.error(1, 999)).not.toBe(COPY.fr.stepper.error(1, 999))
-    expect(COPY.ar.request.recap.selection(3, 12, 60)).not.toBe(
-      COPY.fr.request.recap.selection(3, 12, 60),
-    )
-    expect(COPY.ar.request.recap.subject('SLS-1', 3)).not.toContain('Demande')
+    expect(COPY.fr.contact.emailTitle).not.toBe(COPY.ar.contact.emailTitle)
+    expect(COPY.fr.contact.eyebrow).not.toBe(COPY.ar.contact.eyebrow)
+    expect(COPY.fr.request.dialog.sentTitle).not.toBe(COPY.ar.request.dialog.sentTitle)
   })
 })

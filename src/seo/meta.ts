@@ -16,10 +16,14 @@ export const INDEXABLE_PAGES: readonly PageId[] = [
   'professionnels',
   'professionnels-infos',
   'revendeurs-infos',
+  'contact',
   'mentions-legales',
   'confidentialite',
   'conditions-de-vente',
 ]
+
+/** Routes that get a static HTML file but stay out of the sitemap. */
+export const PRERENDER_ONLY_PAGES: readonly PageId[] = ['dashboard']
 
 export const LANGS: readonly Lang[] = ['fr', 'ar']
 
@@ -121,12 +125,15 @@ export function buildRouteMeta(
 ): RouteMeta {
   const copy = COPY[lang]
   const pageCopy = copy.meta[page] ?? copy.meta.introuvable
-  const indexable = page !== 'introuvable' && page !== 'selection'
+  const indexable =
+    page !== 'introuvable' &&
+    page !== 'selection' &&
+    !PRERENDER_ONLY_PAGES.includes(page)
   const canonicalPath = indexable
     ? href(page, undefined, lang)
     : page === 'selection'
       ? href('demande', undefined, lang)
-      : currentPath
+      : href(page, undefined, lang)
   const canonical = absoluteUrl(canonicalPath)
   const alternateFr = indexable
     ? absoluteUrl(href(page, undefined, 'fr'))

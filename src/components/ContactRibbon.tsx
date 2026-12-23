@@ -1,4 +1,4 @@
-import { CONTACT, mailtoLink, whatsappLink } from '../config/business'
+import { CONTACT } from '../config/business'
 import type { PageId } from '../data/site'
 import { useLanguage } from '../i18n/LanguageContext'
 import { Icon } from './Icon'
@@ -20,27 +20,17 @@ export function ContactRibbon({ onNavigate }: ContactRibbonProps) {
         <div className="contact-ribbon-actions">
           <a
             className="btn btn-primary"
-            href={hrefFor('demande')}
+            href={hrefFor('contact')}
             onClick={(event) => {
               event.preventDefault()
-              onNavigate('demande')
+              onNavigate('contact')
             }}
           >
             {c.contactRibbon.button} <Icon name="arrow" />
           </a>
           <div className="contact-ribbon-direct">
-            <a
-              href={whatsappLink(c.contactRibbon.directMessage)}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Icon name="whatsapp" /> WhatsApp
-            </a>
             <a href={CONTACT.phoneHref} dir="ltr">
               <Icon name="phone" /> {CONTACT.phoneDisplay}
-            </a>
-            <a href={mailtoLink(c.contactRibbon.mailSubject, c.contactRibbon.directMessage)} dir="ltr">
-              <Icon name="mail" /> {CONTACT.email}
             </a>
           </div>
         </div>

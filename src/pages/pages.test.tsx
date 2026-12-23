@@ -2,6 +2,8 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import type { ReactNode } from 'react'
 import { describe, expect, it } from 'vitest'
 import { Header } from '../components/Header'
+import { ContactPage } from './ContactPage'
+import { DashboardPage } from './DashboardPage'
 import { HomePage } from './HomePage'
 import { InfoRequestPage } from './InfoRequestPage'
 import { ProfessionalsPage } from './ProfessionalsPage'
@@ -30,11 +32,14 @@ describe('bilingual server render', () => {
     expect(html).not.toContain(COPY.fr.hero.footnote)
   })
 
-  it('keeps the WhatsApp label inside its accessible name in both languages', () => {
+  it('shows the contact page in the nav and no longer renders WhatsApp links', () => {
     for (const lang of ['fr', 'ar'] as const) {
       const html = render(lang, <Header page="accueil" onNavigate={() => {}} />)
-      expect(COPY[lang].header.whatsappAria).toContain('WhatsApp')
-      expect(html).toContain(`aria-label="${COPY[lang].header.whatsappAria}"`)
+      const contactItem = COPY[lang].nav.find((item) => item.page === 'contact')
+      expect(contactItem).toBeDefined()
+      expect(html).toContain(contactItem!.label)
+      expect(html).toContain(`href="${lang === 'ar' ? '/ar' : ''}/contact"`)
+      expect(html).not.toMatch(/whatsapp/i)
     }
   })
 
@@ -42,6 +47,23 @@ describe('bilingual server render', () => {
     const html = render('fr', <Header page="accueil" onNavigate={() => {}} />)
     expect(html).toContain('Demander un devis')
     expect(html).not.toContain('Ma commande')
+  })
+
+  it('renders the contact page with direct contact details in both languages', () => {
+    for (const lang of ['fr', 'ar'] as const) {
+      const html = render(lang, <ContactPage onNavigate={() => {}} />)
+      expect(html).toContain(COPY[lang].contact.title)
+      expect(html).toContain('tel:+212730804136')
+      expect(html).toContain('mailto:sealsy.contact@gmail.com')
+      expect(html).not.toMatch(/whatsapp/i)
+    }
+  })
+
+  it('renders the empty dashboard state without requests', () => {
+    const html = render('fr', <DashboardPage onNavigate={() => {}} />)
+    expect(html).toContain(COPY.fr.dashboard.title)
+    expect(html).toContain(COPY.fr.dashboard.emptyTitle)
+    expect(html).toContain(COPY.fr.dashboard.localNotice)
   })
 
   it('renders the professional info form page in Arabic', () => {

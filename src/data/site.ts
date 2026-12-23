@@ -31,6 +31,8 @@ export type PageId =
   | 'professionnels'
   | 'professionnels-infos'
   | 'revendeurs-infos'
+  | 'contact'
+  | 'dashboard'
   | 'mentions-legales'
   | 'confidentialite'
   | 'conditions-de-vente'
@@ -59,6 +61,8 @@ export const PATHS: Record<PageId, string> = {
   professionnels: '/professionnels',
   'professionnels-infos': '/professionnels/infos',
   'revendeurs-infos': '/revendeurs/infos',
+  contact: '/contact',
+  dashboard: '/dashboard',
   'mentions-legales': '/mentions-legales',
   confidentialite: '/confidentialite',
   'conditions-de-vente': '/conditions-de-vente',

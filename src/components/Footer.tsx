@@ -1,4 +1,4 @@
-import { CONTACT, mailtoLink, whatsappLink } from '../config/business'
+import { CONTACT } from '../config/business'
 import type { LegalPageId, PageId } from '../data/site'
 import { useLanguage } from '../i18n/LanguageContext'
 import { Icon } from './Icon'
@@ -64,10 +64,7 @@ export function Footer({ onNavigate }: FooterProps) {
             <p className="footer-contact-intro">{c.footer.contactIntro}</p>
             <ul className="footer-contact">
               <li>
-                <a
-                  href={mailtoLink(c.request.mailSubject, c.request.directMessage)}
-                  dir="ltr"
-                >
+                <a href={`mailto:${CONTACT.email}`} dir="ltr">
                   <Icon name="mail" />
                   {CONTACT.email}
                 </a>
@@ -78,23 +75,13 @@ export function Footer({ onNavigate }: FooterProps) {
                   {CONTACT.phoneDisplay}
                 </a>
               </li>
-              <li>
-                <a
-                  href={whatsappLink(c.request.directMessage)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Icon name="whatsapp" />
-                  WhatsApp
-                </a>
-              </li>
             </ul>
             <a
               className="text-link"
-              href={hrefFor('demande')}
+              href={hrefFor('contact')}
               onClick={(event) => {
                 event.preventDefault()
-                onNavigate('demande')
+                onNavigate('contact')
               }}
             >
               {c.footer.write} <Icon name="arrow" />

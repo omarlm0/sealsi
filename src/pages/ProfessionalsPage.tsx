@@ -6,7 +6,6 @@ import { ContactRibbon } from '../components/ContactRibbon'
 import { Icon } from '../components/Icon'
 import { OrderForm } from '../components/OrderForm'
 import { Packshot } from '../components/Packshot'
-import { whatsappLink } from '../config/business'
 
 type ProfessionalsPageProps = {
   cartons: number
@@ -48,11 +47,10 @@ export function ProfessionalsPage({
               </a>
               <a
                 className="btn btn-outline"
-                href={whatsappLink(c.pros.directMessage)}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={hrefFor('contact')}
+                onClick={go('contact')}
               >
-                <Icon name="whatsapp" /> {c.pros.whatsappButton}
+                <Icon name="phone" /> {c.pros.contactButton}
               </a>
             </div>
           </div>

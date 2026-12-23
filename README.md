@@ -60,6 +60,8 @@ Le routage utilise l’API History (URL lisibles, sans `#`).
 | `/revendeurs/infos`                   | Formulaire d’information revendeur (cible directe) |
 | `/professionnels`                     | Offre professionnels + formulaire de commande (quantité & coordonnées) |
 | `/professionnels/infos`               | Formulaire d’information professionnel (cible directe) |
+| `/contact`                            | Page contact : téléphone, e-mail et accès au formulaire |
+| `/dashboard`                          | Tableau de bord interne des demandes (hors navigation, `noindex`) |
 | `/mentions-legales`                   | Mentions légales                                |
 | `/confidentialite`                    | Politique de confidentialité                    |
 | `/conditions-de-vente`                | Conditions générales de vente                   |
@@ -89,6 +91,13 @@ la règle commerciale validée avant mise en ligne.
 ## Commande et persistance
 
 - La quantité est stockée dans `localStorage` sous la clé `sealsi-cartons`.
+- Avec **Supabase configuré** (recommandé), chaque demande envoyée (commande ou
+  information) est insérée dans la table partagée `public.requests` via
+  `src/lib/requestsApi.ts`. Elle apparaît dans `/dashboard` sur tous les
+  appareils après connexion de l’équipe.
+- **Sans Supabase**, le formulaire retombe sur un stockage local
+  (`localStorage`, clé `sealsi-requests`, `src/lib/requestStore.ts`) : la demande
+  n’est alors visible que dans `/dashboard` sur le même navigateur.
 - `/demande` réunit la quantité et les coordonnées sur une seule page.
 - Aucune quantité n’est forcée à l’arrivée : la quantité démarre vide et le
   bouton de confirmation reste bloqué tant qu’un nombre entier de cartons n’a
@@ -110,48 +119,84 @@ conserve les valeurs saisies et annonce les erreurs via `role="alert"`.
 Le formulaire contient un **champ piège** invisible : un robot qui le remplit
 reçoit une confirmation factice sans aucune requête réseau.
 
-### Brancher un backend
+### Brancher Supabase (base partagée + connexion équipe)
 
-Définissez `VITE_REQUEST_ENDPOINT` (voir `.env.example`) avec une URL qui
-accepte un `POST` JSON. Le payload contient :
+Les requêtes utilisent l’API REST et l’API Auth de Supabase directement avec
+`fetch` (aucun SDK à installer). Le client est dans **`src/lib/supabase.ts`**,
+les opérations métier dans **`src/lib/requestsApi.ts`** et le schéma SQL dans
+**`supabase/schema.sql`**.
+
+1. Créez un projet sur <https://supabase.com>.
+2. Dans **SQL Editor**, exécutez le contenu de `supabase/schema.sql`. Il crée
+   la table `public.requests`, ses index, active la RLS et applique ces règles :
+   - `anon` peut seulement **insérer** une demande (`status = 'new'`, `note = ''`) ;
+   - `authenticated` peut **lire et mettre à jour** les demandes ;
+   - personne ne peut supprimer via l’API publique.
+3. Dans **Authentication > Users**, créez manuellement le compte de l’équipe
+   (e-mail + mot de passe, avec **Auto Confirm User** coché), puis désactivez
+   les inscriptions publiques (**Sign In / Providers** selon la version du
+   tableau de bord).
+4. Copiez **Project URL** et la clé **anon / publishable** dans `.env.local` en
+   local, puis dans les variables d’environnement de votre hébergeur :
+
+   ```env
+   VITE_SUPABASE_URL=https://xxxxxxxx.supabase.co
+   VITE_SUPABASE_ANON_KEY=...
+   ```
+
+   N’utilisez jamais une clé `service_role` dans une variable `VITE_*` : toute
+   valeur `VITE_*` est envoyée au navigateur.
+
+5. Relancez le serveur de développement (ou le build). Les formulaires envoient
+   désormais les demandes dans `public.requests`, et `/dashboard` demande la
+   connexion avant de les afficher.
+
+Payload inséré (correspond aux colonnes de `public.requests`) :
 
 ```json
 {
   "reference": "SLS-20261104-ABCD",
-  "createdAt": "2026-11-04T10:30:00.000Z",
-  "product": "Oceanic Scent 5 L",
-  "cartons": 6,
-  "bottles": 24,
-  "litres": 120,
-  "type": "Professionnel / revendeur",
-  "name": "…",
-  "company": "…",
-  "phone": "…",
-  "city": "…",
-  "email": "…",
-  "message": "…"
+  "kind": "order",
+  "created_at": "2026-11-04T10:30:00.000Z",
+  "status": "new",
+  "note": "",
+  "details": {
+    "reference": "SLS-20261104-ABCD",
+    "createdAt": "2026-11-04T10:30:00.000Z",
+    "product": "Oceanic Scent 5 L",
+    "cartons": 6,
+    "bottles": 24,
+    "litres": 120,
+    "type": "Professionnel / revendeur",
+    "name": "…",
+    "company": "…",
+    "phone": "…",
+    "city": "…",
+    "email": "…",
+    "message": "…"
+  }
 }
 ```
 
-La réponse doit avoir un statut HTTP 2xx. En cas d’échec, le visiteur voit un
-message d’erreur et peut transmettre la demande via WhatsApp ou e-mail. Le
-champ `type` reprend le libellé de la langue active (`Particulier` /
-`Professionnel / revendeur`, ou leur équivalent arabe).
+Pour une demande d’information, `kind` vaut `"info"` et `details` contient
+`audience` (`professional` ou `reseller`), `company` ou `name`, `email`,
+`phone`, `address` et `city`.
 
-### Sans backend
+En cas d’échec réseau ou de refus Supabase, le visiteur voit un message
+d’erreur dans une fenêtre de dialogue et peut réessayer sans quitter le
+formulaire ; aucun lien WhatsApp ou brouillon e-mail n’est proposé.
 
-Si `VITE_REQUEST_ENDPOINT` est vide, **aucune donnée n’est envoyée
-automatiquement**. La soumission ouvre une fenêtre de transmission avec :
+### Sans Supabase (mode démo local)
 
-1. un lien WhatsApp prérempli,
-2. un lien e-mail prérempli,
-3. un bouton « Copier le récapitulatif ».
+Si `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY` sont vides, **aucune donnée
+n’est envoyée sur le réseau**. La soumission enregistre la demande dans le
+`localStorage` du navigateur, génère une référence et ouvre la fenêtre de
+confirmation. La demande apparaît immédiatement dans `/dashboard` sur ce même
+navigateur, sans connexion.
 
-Une référence de demande est générée et incluse dans le message. L’interface
-indique clairement qu’aucune donnée n’a encore été transmise. Le brouillon
-WhatsApp / e-mail est rédigé dans la langue active (`fr-FR` ou `ar-MA`) et
-formate la date avec la locale correspondante ; les champs téléphone et e-mail
-restent en `dir="ltr"` pour préserver l’ordre des caractères.
+> **Limite importante :** ce mode local ne partage pas les demandes entre
+> appareils ni entre navigateurs. Il est destiné au développement et aux tests,
+> pas à la production.
 
 ## Formulaire d’information (professionnels / revendeurs)
 
@@ -166,20 +211,52 @@ désormais le formulaire de commande complet (`OrderForm`).
   contact (obligatoire), e-mail, téléphone, adresse, ville.
 
 Les deux variantes partagent la validation, le champ piège, le consentement et
-la transmission de `RequestPage` : POST JSON si `VITE_REQUEST_ENDPOINT` est
-défini, sinon fenêtre WhatsApp / e-mail / copie avec une référence dédiée. Le
-payload contient `reference`, `createdAt`, `audience` (`professional` ou
-`reseller`), puis `company` ou `name`, `email`, `phone`, `address` et `city`.
+la même transmission que `OrderForm` : insertion Supabase si la base est
+configurée, sinon enregistrement local avec une référence dédiée. En cas
+d’échec, une fenêtre d’erreur permet de réessayer sans quitter le formulaire. Le payload contient `reference`,
+`createdAt`, `audience` (`professional` ou `reseller`), puis `company` ou
+`name`, `email`, `phone`, `address` et `city`.
+
+## Tableau de bord équipe (`/dashboard`)
+
+`src/pages/DashboardPage.tsx` :
+
+- **Avec Supabase**, affiche un formulaire de connexion (e-mail + mot de passe
+  du compte créé dans Supabase). Une fois connecté, il charge les demandes
+  depuis la table partagée et enregistre chaque changement de statut ou note
+  directement dans Supabase. La session est rafraîchie automatiquement et
+  effacée à la déconnexion ou à l’expiration.
+- **Sans Supabase**, lit et modifie les demandes du `localStorage` de ce
+  navigateur (mode démo).
+
+Chaque demande est présentée sous forme de fiche : type de demande, référence,
+date, coordonnées du client, quantité pour les commandes, message éventuel. Le
+tableau de bord permet de :
+
+- appeler le client via un lien `tel:` ou copier son numéro ;
+- filtrer par statut (`À rappeler`, `Confirmée`, `Annulée`) et rechercher par
+  nom, téléphone, référence, société, ville ou e-mail ;
+- changer le statut d’une demande et enregistrer une note interne ;
+- se déconnecter de la session équipe.
+
+La route est masquée de la navigation publique, exclue du sitemap et générée en
+`noindex, follow`. L’accès aux données est protégé par la connexion Supabase et
+les politiques RLS : un visiteur non connecté ne peut ni lire ni modifier les
+demandes. Limitez la création de comptes dans Supabase (inscriptions publiques
+désactivées) et ne partagez le compte équipe qu’avec les personnes concernées.
 
 ## Coordonnées et informations légales
 
 `src/config/company.ts` centralise (et `src/config/business.ts` ré-exporte) :
 
 - le domaine (`https://www.sealsi.com` — **à confirmer**),
-- l’e-mail `contact@sealsi.com` et le téléphone/WhatsApp `+212 730 804 136`
+- l’e-mail `sealsy.contact@gmail.com` et le téléphone `+212 730 804 136`
   (**à confirmer**),
 - les champs légaux marqués `[À COMPLÉTER]` (raison sociale, siège, SIRET,
   TVA, responsable de publication, hébergeur, médiateur).
+
+La page publique `/contact` (et `/ar/contact`) reprend le téléphone, l’e-mail et
+un accès au formulaire de demande, sans aucun lien WhatsApp.
 
 Les pages légales affichent un encart rappelant que ces champs doivent être
 remplacés avant la mise en ligne. Aucune donnée d’entreprise n’est inventée.
@@ -226,15 +303,16 @@ l’image Open Graph sont déployées. Le logo du header et du footer utilise
   1050 px, 22 px sous 760 px). Toutes les sections, le header, le hero, les
   formulaires et le footer partagent ces deux tokens.
 - Le header centre réellement la navigation entre la marque et les utilitaires
-  à partir de 1180 px ; le raccourci WhatsApp du header s’efface avant que le
+  à partir de 1180 px ; le sélecteur de langue reste accessible avant que le
   logo ou les liens ne se compriment.
 - Hero : scène pleine largeur à partir de 950 px (plafonnée à 1920 px pour ne
   pas rogner la bouteille sur les écrans ultra-larges), empilée de 761 à 949 px,
   et composition mobile sous 760 px. La légende « Oceanic Scent » reçoit un
   fond translucide pour rester lisible sur l’écume.
 - Les routes secondaires (`/revendeurs`, `/professionnels`, formulaires
-  d’information, pages légales, 404) sont chargées en `React.lazy` ; l’accueil
-  et le parcours de commande restent dans le bundle initial.
+  d’information, contact, tableau de bord, pages légales, 404) sont chargées en
+  `React.lazy` ; l’accueil et le parcours de commande restent dans le bundle
+  initial.
 - Images : `width` / `height` sur le hero, le packshot, la signature et le
   logo ; `loading="lazy"` sous la ligne de flottaison ; préchargement du hero
   de la langue active dans `index.html`.
@@ -253,8 +331,11 @@ Le site est prêt à être indexé :
   `src/seo/meta.ts` (partagé entre le build et `App.tsx`), avec `inLanguage` et
   `url` qui suivent la langue
 - `public/robots.txt` : `Allow: /` et déclaration du sitemap
-- `public/sitemap.xml` : chaque page en version FR et `/ar`, avec les liens
-  `xhtml:link` réciproques
+- `public/sitemap.xml` : chaque page indexable en version FR et `/ar`, avec les
+  liens `xhtml:link` réciproques ; `/contact` y figure, `/dashboard` non
+- `/dashboard` et `/ar/dashboard` sont prérendus en `noindex, follow` et
+  masqués de la navigation publique ; `/selection` et la 404 restent également
+  en `noindex, follow`
 - le routeur met à jour le titre, la description, le canonical, `og:url`,
   `og:locale`, `hreflang` et `robots` à chaque navigation ; la page 404 reste
   en `noindex, follow` et le serveur renvoie un vrai statut 404
@@ -269,7 +350,7 @@ légales, puis vérifiez le sitemap dans la Search Console.
 - Focus visible, `aria-current`, `aria-expanded`, `aria-pressed` sur FR / AR
 - Labels explicites, `aria-invalid` et `aria-describedby` sur les erreurs
 - Erreurs annoncées avec `role="alert"`
-- `<dialog>` native pour la transmission de la demande
+- `<dialog>` native pour la confirmation ou l’erreur d’envoi d’une demande
 - Titres hiérarchisés (`h1` → `h2` → `h3`), y compris dans le pied de page
 - Prise en charge de `prefers-reduced-motion`
 - RTL complet : propriétés logiques (`inset-inline-*`, `padding-inline-*`,
@@ -300,8 +381,10 @@ location / {
 error_page 404 /404.html;
 ```
 
-N’oubliez pas de définir `VITE_REQUEST_ENDPOINT` dans l’environnement de build
-si vous activez l’envoi automatique.
+Définissez `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY` dans
+l’environnement de build de votre hébergeur (voir « Brancher Supabase »).
+Sans elles, le site déployé fonctionne mais le tableau de bord reste limité au
+navigateur de chaque appareil.
 
 ## Checklist avant mise en ligne
 
@@ -309,8 +392,13 @@ si vous activez l’envoi automatique.
       `robots.txt`, `sitemap.xml` et les URL `hreflang` si nécessaire
 - [ ] Remplacer tous les champs `[À COMPLÉTER]` dans `src/config/company.ts`,
       puis vérifier que `SEALSI_STRICT_LEGAL=1 npm run build` passe
-- [ ] Confirmer `contact@sealsi.com` et le numéro de téléphone/WhatsApp
-- [ ] Brancher `VITE_REQUEST_ENDPOINT` ou valider le parcours WhatsApp/e-mail
+- [ ] Confirmer `sealsy.contact@gmail.com` et le numéro `+212 730 804 136`
+- [ ] Créer le projet Supabase, exécuter `supabase/schema.sql`, créer le compte
+      équipe et désactiver les inscriptions publiques
+- [ ] Définir `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY` dans
+      l’environnement de build (jamais de clé `service_role` en `VITE_*`)
+- [ ] Tester une demande publique puis sa lecture et sa mise à jour depuis
+      `/dashboard` sur un autre appareil
 - [ ] Valider la quantité maximale, les zones de livraison et les délais
 - [ ] Vérifier les pages légales avec un conseil juridique
 - [ ] Relancer `npm run typecheck`, `npm test`, `npm run build` et

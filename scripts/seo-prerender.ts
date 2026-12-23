@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import { INDEXABLE_PAGES, LANGS, buildRouteMeta, renderHeadTags, routeOutputPath } from '../src/seo/meta.ts'
+import { INDEXABLE_PAGES, LANGS, PRERENDER_ONLY_PAGES, buildRouteMeta, renderHeadTags, routeOutputPath } from '../src/seo/meta.ts'
 import type { RouteMeta } from '../src/seo/meta.ts'
 import { LEGAL } from '../src/config/company.ts'
 
@@ -57,8 +57,9 @@ export function seoPrerender() {
       }
       const template = fs.readFileSync(templatePath, 'utf8')
 
+      const prerenderPages = [...INDEXABLE_PAGES, ...PRERENDER_ONLY_PAGES]
       for (const lang of LANGS) {
-        for (const page of INDEXABLE_PAGES) {
+        for (const page of prerenderPages) {
           const meta = buildRouteMeta(page, lang)
           write(routeOutputPath(page, lang), inject(template, meta))
         }
@@ -81,7 +82,7 @@ export function seoPrerender() {
       }
 
       console.log(
-        `\n  prerendered ${INDEXABLE_PAGES.length * LANGS.length} routes + 404.html in ${outDir}`,
+        `\n  prerendered ${(INDEXABLE_PAGES.length + PRERENDER_ONLY_PAGES.length) * LANGS.length} routes + 404.html in ${outDir}`,
       )
     },
   }

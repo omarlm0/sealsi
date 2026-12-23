@@ -62,6 +62,15 @@ const fr = {
       description:
         'Transmettez vos coordonnées de commerce : SEALSI vous contacte au sujet des tarifs, volumes et conditions de livraison.',
     },
+    contact: {
+      title: 'Contact — SEALSI',
+      description:
+        'Contactez SEALSI par téléphone ou par e-mail, ou préparez votre demande pour être rappelé au sujet d’Oceanic Scent 5 L.',
+    },
+    dashboard: {
+      title: 'Tableau de bord — SEALSI',
+      description: 'Suivi interne des demandes clients SEALSI.',
+    },
     'mentions-legales': {
       title: 'Mentions légales — SEALSI',
       description:
@@ -86,12 +95,12 @@ const fr = {
     { label: 'Accueil', page: 'accueil' as PageId },
     { label: 'Revendeurs', page: 'revendeurs' as PageId },
     { label: 'Demander un devis', page: 'professionnels' as PageId },
+    { label: 'Contact', page: 'contact' as PageId },
   ] as NavItem[],
   header: {
     homeAria: 'SEALSI — Accueil',
     mainNavAria: 'Navigation principale',
     languageAria: 'Langue du site',
-    whatsappAria: 'Contacter SEALSI sur WhatsApp',
     openMenu: 'Ouvrir le menu',
     closeMenu: 'Fermer le menu',
     mobileNavAria: 'Navigation mobile',
@@ -207,34 +216,22 @@ const fr = {
     submitting: 'Envoi en cours…',
     footnote:
       'Aucun paiement à cette étape. La commande devient définitive après votre accord sur le tarif et les modalités.',
-    directTitle: 'Vous préférez échanger directement ?',
+    directTitle: 'Vous préférez échanger de vive voix ?',
     directLead:
       'Notre équipe peut répondre à vos questions sur la quantité, la livraison ou les conditions professionnelles.',
+    directContact: 'Page contact',
     dialog: {
       sentEyebrow: 'DEMANDE ENREGISTRÉE',
-      sentTitle: 'Merci, votre demande est partie.',
+      sentTitle: 'Merci, nous vous rappelons.',
       reference: 'Référence :',
       sentNote:
-        'Nous revenons vers vous avec une proposition adaptée à votre quantité et à votre ville.',
+        'Notre équipe vous appelle pour confirmer votre quantité, le tarif et les modalités de livraison.',
       sentSmall:
         'Conservez cette référence pour faciliter nos échanges. Aucun paiement n’a été demandé.',
-      handoffEyebrow: 'DERNIÈRE ÉTAPE',
-      handoffTitle: 'Transmettez votre demande.',
-      handoffLead:
-        'Votre récapitulatif est prêt. Choisissez WhatsApp ou l’e-mail pour l’envoyer à SEALSI. Aucune donnée n’a encore été transmise.',
-      whatsapp: 'Envoyer sur WhatsApp',
-      email: 'Envoyer par e-mail',
-      copy: 'Copier le récapitulatif',
-      copied: 'Récapitulatif copié',
-      recapLabel: 'Récapitulatif à sélectionner et copier',
-      copyError:
-        'La copie automatique est indisponible. Sélectionnez le texte du message ou utilisez WhatsApp / e-mail.',
-      handoffSmall:
-        'Le message contient vos coordonnées et le détail de votre demande. Vérifiez-le avant l’envoi.',
       errorEyebrow: 'ENVOI INTERROMPU',
-      errorTitle: 'La transmission automatique a échoué.',
+      errorTitle: 'La transmission a échoué.',
       errorLead:
-        'Vos informations restent dans le formulaire. Réessayez, ou envoyez le récapitulatif ci-dessous via WhatsApp ou e-mail.',
+        'Vos informations restent dans le formulaire. Vérifiez vos coordonnées puis réessayez.',
       close: 'Fermer',
     },
     errors: {
@@ -245,33 +242,11 @@ const fr = {
       city: 'Indiquez votre ville.',
       email: 'Indiquez une adresse e-mail valide.',
       consent: 'Veuillez accepter l’utilisation de vos coordonnées pour cette demande.',
-      submit:
-        'L’envoi automatique n’a pas abouti. Réessayez ou transmettez votre demande via WhatsApp ou e-mail.',
+      submit: 'L’envoi a échoué. Vérifiez vos informations puis réessayez.',
     },
     typePro: 'Professionnel',
     typeReseller: 'Revendeur',
     typeIndividual: 'Particulier',
-    mailSubject: 'Demande d’information SEALSI',
-    directMessage:
-      'Bonjour SEALSI, je souhaite des informations sur la lessive Oceanic Scent 5 L.',
-    recap: {
-      heading: (reference: string) => `Demande SEALSI — ${reference}`,
-      product: 'Produit',
-      selection: (cartons: number, bottles: number, litres: number) =>
-        `Sélection : ${cartons} carton${cartons === 1 ? '' : 's'} = ${bottles} bouteille${bottles === 1 ? '' : 's'} = ${litres} L`,
-      type: 'Type de demande',
-      name: 'Nom',
-      company: 'Société',
-      phone: 'Téléphone',
-      address: 'Adresse',
-      city: 'Ville',
-      email: 'E-mail',
-      message: 'Message',
-      created: (date: string) => `Créée le ${date}.`,
-      cartons: (n: number) => `${n} carton${n === 1 ? '' : 's'}`,
-      subject: (reference: string, cartons: number) =>
-        `Demande SEALSI ${reference} — ${cartons} carton${cartons === 1 ? '' : 's'}`,
-    },
   },
   infoRequest: {
     eyebrow: 'DEMANDE D’INFORMATION',
@@ -295,28 +270,12 @@ const fr = {
     submit: 'Envoyer ma demande',
     footnote:
       'Ces informations servent uniquement à répondre à votre demande. Aucun paiement n’est demandé.',
-    sentNote: 'Nous revenons vers vous avec une proposition adaptée à votre établissement.',
-    mailSubject: 'Demande d’information SEALSI',
-    directMessage:
-      'Bonjour SEALSI, je souhaite être contacté au sujet de votre offre professionnelle.',
+    sentNote:
+      'Notre équipe vous appelle pour préciser votre besoin et vous proposer une offre adaptée à votre établissement.',
     errors: {
       name: 'Indiquez votre nom complet.',
       company: 'Indiquez le nom de votre société.',
       address: 'Indiquez votre adresse.',
-    },
-    recap: {
-      heading: (reference: string) => `Demande d’information SEALSI — ${reference}`,
-      type: 'Type de demande',
-      professional: 'Professionnel',
-      reseller: 'Revendeur',
-      company: 'Société',
-      name: 'Nom complet',
-      email: 'E-mail',
-      phone: 'Téléphone',
-      address: 'Adresse',
-      city: 'Ville',
-      created: (date: string) => `Créée le ${date}.`,
-      subject: (reference: string) => `Demande d’information SEALSI ${reference}`,
     },
   },
   resellers: {
@@ -326,7 +285,7 @@ const fr = {
     heroLead:
       'Épiceries, drogueries, supérettes et grossistes : proposez à vos clients une lessive liquide 5 L haut de gamme, conditionnée par cartons de 4 bouteilles. Les conditions commerciales sont confirmées selon vos volumes.',
     heroButton: 'Commander pour mon commerce',
-    whatsappButton: 'Tarifs revendeurs sur WhatsApp',
+    contactButton: 'Nous contacter',
     perCarton: 'par carton (4 × 5 L = 20 L)',
     servicesEyebrow: 'LES ATOUTS REVENDEURS',
     servicesTitle1: 'Un format lisible en rayon,',
@@ -378,7 +337,7 @@ const fr = {
       {
         question: 'Comment obtenir les tarifs revendeurs et les conditions de remise ?',
         answer:
-          'Transmettez votre demande via le formulaire ou contactez-nous directement sur WhatsApp en indiquant le nom de votre commerce et votre ville.',
+          'Remplissez le formulaire : notre équipe vous appelle pour confirmer les tarifs et les conditions selon le nom de votre commerce et votre ville.',
       },
       {
         question: 'Quels sont les délais et zones de livraison ?',
@@ -391,8 +350,6 @@ const fr = {
           'Oui, toute commande commerciale fait l’objet d’une facturation en bonne et due forme pour votre comptabilité.',
       },
     ],
-    directMessage:
-      'Bonjour SEALSI, je suis revendeur / commerçant et je souhaite obtenir les tarifs et conditions pour la lessive Oceanic Scent 5 L.',
   },
   pros: {
     heroEyebrow: 'SEALSI POUR LES HÔTELS & PROFESSIONNELS',
@@ -401,7 +358,7 @@ const fr = {
     heroLead:
       'Hôtels, riads, résidences, blanchisseries et collectivités : garantissez à vos résidents un linge d’une douceur irréprochable et un parfum marin signature, tout en maîtrisant votre coût par cycle de lavage.',
     heroButton: 'Demander un devis établissement',
-    whatsappButton: 'Devis sur WhatsApp',
+    contactButton: 'Nous contacter',
     perCarton: 'par carton (4 × 5 L = 400 lavages)',
     servicesEyebrow: 'SOLUTIONS ÉTABLISSEMENTS',
     servicesTitle1: 'Soin du linge, rentabilité,',
@@ -463,11 +420,9 @@ const fr = {
       {
         question: 'Comment obtenir un devis pro avec facturation TVA ?',
         answer:
-          'Contactez-nous via le formulaire ou directement par WhatsApp avec votre nom d’établissement et votre besoin mensuel estimé.',
+          'Remplissez le formulaire : notre équipe vous appelle pour établir votre devis selon le nom de votre établissement et votre besoin mensuel estimé.',
       },
     ],
-    directMessage:
-      'Bonjour SEALSI, je représente un établissement (hôtel / blanchisserie / société) et je souhaite un devis professionnel pour la lessive Oceanic 5 L.',
   },
   notFound: {
     eyebrow: 'ERREUR 404',
@@ -494,7 +449,7 @@ const fr = {
     reseller: 'Offre Revendeurs',
     pros: 'Hôtels & Professionnels',
     faq: 'Questions fréquentes',
-    write: 'Nous écrire',
+    write: 'Nous contacter',
     rights: '© 2026 SEALSI. Tous droits réservés.',
     mentions: 'Mentions légales',
     privacy: 'Confidentialité',
@@ -503,10 +458,105 @@ const fr = {
   contactRibbon: {
     title: 'Une question, un besoin en quantité ?',
     lead: 'Parlons de votre prochain approvisionnement.',
-    button: 'Contacter SEALSI',
-    mailSubject: 'Demande d’information SEALSI',
-    directMessage:
-      'Bonjour SEALSI, je souhaite des informations sur la lessive Oceanic Scent 5 L.',
+    button: 'Nous contacter',
+  },
+  contact: {
+    eyebrow: 'CONTACT',
+    breadcrumbCurrent: 'Contact',
+    title: 'Parlons de votre besoin.',
+    lead:
+      'Une question sur Oceanic Scent 5 L, une quantité précise ou un projet pour votre établissement ? Notre équipe vous répond et vous appelle pour confirmer les tarifs et la livraison.',
+    phoneTitle: 'Par téléphone',
+    phoneText: 'Appelez-nous directement pour échanger sur votre commande.',
+    emailTitle: 'Par e-mail',
+    emailText: 'Écrivez-nous : nous revenons vers vous rapidement.',
+    orderTitle: 'Préparer ma demande',
+    orderText:
+      'Indiquez votre quantité et vos coordonnées : notre équipe vous appelle pour confirmer la commande.',
+    orderButton: 'Préparer ma demande',
+    processTitle: 'Comment ça se passe ?',
+    processSteps: [
+      'Vous choisissez votre quantité et laissez vos coordonnées.',
+      'Notre équipe vous appelle pour confirmer les détails.',
+      'Vous validez le tarif et la livraison avant toute commande.',
+    ],
+    note:
+      'Aucun paiement n’est demandé en ligne. Les informations transmises servent uniquement à traiter votre demande.',
+  },
+  dashboard: {
+    eyebrow: 'ESPACE ÉQUIPE',
+    breadcrumbCurrent: 'Tableau de bord',
+    title: 'Demandes clients',
+    lead:
+      'Appelez chaque client, confirmez sa demande puis indiquez le résultat pour garder le suivi à jour.',
+    localNotice:
+      'Les demandes envoyées depuis ce navigateur sont enregistrées sur cet appareil. Un backend partagé est nécessaire pour les retrouver sur plusieurs appareils.',
+    remoteNotice:
+      'Les demandes sont synchronisées avec la base partagée. Les modifications sont enregistrées pour toute l’équipe.',
+    loading: 'Chargement des demandes…',
+    loadError:
+      'Impossible de charger les demandes. Vérifiez votre connexion puis réessayez.',
+    updateError: 'La mise à jour a échoué. Vérifiez votre connexion puis réessayez.',
+    retry: 'Réessayer',
+    loginTitle: 'Connexion à l’espace équipe',
+    loginLead:
+      'Connectez-vous pour consulter les demandes clients et mettre à jour leur suivi.',
+    loginEmail: 'E-mail',
+    loginPassword: 'Mot de passe',
+    loginSubmit: 'Se connecter',
+    loggingIn: 'Connexion…',
+    authInvalid: 'E-mail ou mot de passe incorrect.',
+    authError: 'Connexion impossible pour le moment. Réessayez.',
+    authExpired: 'Votre session a expiré. Reconnectez-vous.',
+    logout: 'Se déconnecter',
+    loggingOut: 'Déconnexion…',
+    loggedInAs: 'Connecté en tant que',
+    stats: {
+      total: 'Demandes reçues',
+      toCall: 'À rappeler',
+      confirmed: 'Confirmées',
+      cancelled: 'Annulées',
+    },
+    filtersAria: 'Filtrer les demandes par statut',
+    filterAll: 'Toutes',
+    searchLabel: 'Rechercher un client',
+    searchPlaceholder: 'Nom, téléphone, référence, ville…',
+    refresh: 'Actualiser',
+    emptyTitle: 'Aucune demande pour le moment.',
+    emptyLead: 'Les demandes envoyées depuis le formulaire apparaîtront ici.',
+    emptyCta: 'Ouvrir la page de commande',
+    noResultsTitle: 'Aucune demande ne correspond.',
+    noResultsLead: 'Modifiez la recherche ou choisissez un autre filtre.',
+    kindOrder: 'Commande',
+    kindInfo: 'Demande d’information',
+    reference: 'Référence',
+    received: 'Reçue le',
+    company: 'Société / commerce',
+    phone: 'Téléphone',
+    email: 'E-mail',
+    address: 'Adresse',
+    city: 'Ville',
+    message: 'Message',
+    quantity: 'Quantité',
+    cartons: (n: number) => `${n} carton${n > 1 ? 's' : ''}`,
+    volume: (bottles: number, litres: number) => `${bottles} bouteilles · ${litres} L`,
+    note: 'Note interne',
+    notePlaceholder: 'Ex. : rappelé, attend une confirmation…',
+    call: 'Appeler',
+    copyPhone: 'Copier le numéro',
+    copied: 'Numéro copié',
+    confirm: 'Marquer confirmée',
+    cancel: 'Annuler',
+    reopen: 'Remettre à rappeler',
+    statuses: {
+      new: 'À rappeler',
+      confirmed: 'Confirmée',
+      cancelled: 'Annulée',
+    },
+    typeLabels: {
+      professional: 'Professionnel',
+      reseller: 'Revendeur',
+    },
   },
   summary: {
     title: 'Votre récapitulatif',
@@ -791,6 +841,15 @@ const ar: Copy = {
       description:
         'أرسل بيانات متجرك ليتواصل معك فريق SEALSI بخصوص الأسعار والكميات وشروط التوصيل.',
     },
+    contact: {
+      title: 'اتصل بنا — SEALSI',
+      description:
+        'تواصل مع SEALSI هاتفيًا أو عبر البريد الإلكتروني، أو حضّر طلبك ليتم الاتصال بك بخصوص Oceanic Scent 5 لتر.',
+    },
+    dashboard: {
+      title: 'لوحة المتابعة — SEALSI',
+      description: 'متابعة داخلية لطلبات العملاء لدى SEALSI.',
+    },
     'mentions-legales': {
       title: 'المعلومات القانونية — SEALSI',
       description: 'الناشر والاستضافة والملكية الفكرية والمعلومات القانونية لموقع SEALSI.',
@@ -813,12 +872,12 @@ const ar: Copy = {
     { label: 'الرئيسية', page: 'accueil' as PageId },
     { label: 'الموزعون', page: 'revendeurs' as PageId },
     { label: 'اطلب عرض سعر', page: 'professionnels' as PageId },
+    { label: 'اتصل بنا', page: 'contact' as PageId },
   ] as NavItem[],
   header: {
     homeAria: 'SEALSI — الرئيسية',
     mainNavAria: 'التنقل الرئيسي',
     languageAria: 'لغة الموقع',
-    whatsappAria: 'تواصل مع SEALSI عبر WhatsApp',
     openMenu: 'فتح القائمة',
     closeMenu: 'إغلاق القائمة',
     mobileNavAria: 'قائمة التنقل للجوال',
@@ -931,31 +990,21 @@ const ar: Copy = {
     submitting: 'جارٍ الإرسال…',
     footnote:
       'لا يوجد دفع في هذه المرحلة. يصبح الطلب نهائيًا بعد موافقتك على السعر والشروط.',
-    directTitle: 'تفضّل التواصل مباشرة؟',
+    directTitle: 'تفضّل التحدث معنا هاتفيًا؟',
     directLead:
       'يمكن لفريقنا الإجابة عن أسئلتك حول الكمية أو التوصيل أو الشروط المهنية.',
+    directContact: 'صفحة الاتصال',
     dialog: {
       sentEyebrow: 'تم تسجيل الطلب',
-      sentTitle: 'شكرًا، تم إرسال طلبك.',
+      sentTitle: 'شكرًا، سنتصل بك.',
       reference: 'المرجع:',
-      sentNote: 'سنعود إليك بعرض يناسب الكمية والمدينة.',
+      sentNote:
+        'سيتصل بك فريقنا لتأكيد الكمية والسعر وشروط التوصيل.',
       sentSmall: 'احتفظ بهذا المرجع لتسهيل تواصلنا. لم يُطلب أي دفع.',
-      handoffEyebrow: 'الخطوة الأخيرة',
-      handoffTitle: 'أرسل طلبك.',
-      handoffLead:
-        'ملخصك جاهز. اختر واتساب أو البريد الإلكتروني لإرساله إلى SEALSI. لم تُرسَل أي بيانات بعد.',
-      whatsapp: 'أرسل عبر واتساب',
-      email: 'أرسل بالبريد الإلكتروني',
-      copy: 'انسخ الملخص',
-      copied: 'تم نسخ الملخص',
-      recapLabel: 'الملخص لتحديده ونسخه',
-      copyError:
-        'النسخ التلقائي غير متاح. حدّد نص الرسالة أو استخدم واتساب / البريد الإلكتروني.',
-      handoffSmall: 'تحتوي الرسالة على بياناتك وتفاصيل طلبك. راجعها قبل الإرسال.',
       errorEyebrow: 'توقف الإرسال',
-      errorTitle: 'فشل الإرسال التلقائي.',
+      errorTitle: 'فشل إرسال الطلب.',
       errorLead:
-        'تبقى معلوماتك في النموذج. أعد المحاولة، أو أرسل الملخص أدناه عبر واتساب أو البريد الإلكتروني.',
+        'تبقى معلوماتك في النموذج. تحقق من بياناتك ثم أعد المحاولة.',
       close: 'إغلاق',
     },
     errors: {
@@ -966,32 +1015,11 @@ const ar: Copy = {
       city: 'أدخل مدينتك.',
       email: 'أدخل بريدًا إلكترونيًا صالحًا.',
       consent: 'يرجى الموافقة على استخدام بياناتك لهذا الطلب.',
-      submit:
-        'لم يتم الإرسال التلقائي. أعد المحاولة أو أرسل طلبك عبر واتساب أو البريد الإلكتروني.',
+      submit: 'فشل الإرسال. تحقق من معلوماتك ثم أعد المحاولة.',
     },
     typePro: 'محترف',
     typeReseller: 'موزّع',
     typeIndividual: 'فرد',
-    mailSubject: 'طلب معلومات SEALSI',
-    directMessage: 'مرحبًا SEALSI، أريد معلومات عن سائل الغسيل Oceanic Scent 5 لتر.',
-    recap: {
-      heading: (reference: string) => `طلب SEALSI — ${reference}`,
-      product: 'المنتج',
-      selection: (cartons: number, bottles: number, litres: number) =>
-        `الاختيار: ${cartons} كرتونة = ${bottles} زجاجة = ${litres} لتر`,
-      type: 'نوع الطلب',
-      name: 'الاسم',
-      company: 'الشركة',
-      phone: 'الهاتف',
-      address: 'العنوان',
-      city: 'المدينة',
-      email: 'البريد الإلكتروني',
-      message: 'الرسالة',
-      created: (date: string) => `أُنشئ في ${date}.`,
-      cartons: (n: number) => `${n} كرتونة`,
-      subject: (reference: string, cartons: number) =>
-        `طلب SEALSI ${reference} — ${cartons} كرتونة`,
-    },
   },
   infoRequest: {
     eyebrow: 'طلب معلومات',
@@ -1013,27 +1041,12 @@ const ar: Copy = {
     cityPlaceholder: 'مدينتك',
     submit: 'أرسل طلبي',
     footnote: 'تُستخدم هذه المعلومات للرد على طلبك فقط. لا يُطلب أي دفع.',
-    sentNote: 'سنعود إليك بعرض يناسب مؤسستك.',
-    mailSubject: 'طلب معلومات SEALSI',
-    directMessage: 'مرحبًا SEALSI، أريد أن يتم التواصل معي بخصوص عرضكم المهني.',
+    sentNote:
+      'سيتصل بك فريقنا لمعرفة احتياجاتك وتقديم عرض مناسب لمؤسستك.',
     errors: {
       name: 'أدخل اسمك الكامل.',
       company: 'أدخل اسم الشركة.',
       address: 'أدخل عنوانك.',
-    },
-    recap: {
-      heading: (reference: string) => `طلب معلومات SEALSI — ${reference}`,
-      type: 'نوع الطلب',
-      professional: 'محترف',
-      reseller: 'موزّع',
-      company: 'الشركة',
-      name: 'الاسم الكامل',
-      email: 'البريد الإلكتروني',
-      phone: 'الهاتف',
-      address: 'العنوان',
-      city: 'المدينة',
-      created: (date: string) => `أُنشئ في ${date}.`,
-      subject: (reference: string) => `طلب معلومات SEALSI ${reference}`,
     },
   },
   resellers: {
@@ -1043,7 +1056,7 @@ const ar: Copy = {
     heroLead:
       'محلات البقالة، مستودعات المنظفات، الأسواق الممتازة والموزعون: وفروا لزبائنكم غسولاً سائلاً ممتازاً سعة 5 لتر، معبأ في كراتين من 4 زجاجات. وتُؤكَّد الشروط التجارية حسب كمياتكم.',
     heroButton: 'طلب كراتين لمحلي التجاري',
-    whatsappButton: 'أسعار الموزعين عبر واتساب',
+    contactButton: 'تواصل معنا',
     perCarton: 'لكل كرتونة (4 × 5 لتر = 20 لتر)',
     servicesEyebrow: 'مزايا الموزعين',
     servicesTitle1: 'صيغة واضحة في الرف،',
@@ -1092,7 +1105,8 @@ const ar: Copy = {
       },
       {
         question: 'كيف أحصل على لائحة أسعار الموزعين وشروط التخفيض؟',
-        answer: 'أرسل طلبك عبر النموذج أو تواصل معنا مباشرة عبر واتساب مع ذكر اسم محلك ومدينتك.',
+        answer:
+          'املأ النموذج: سيتصل بك فريقنا لتأكيد الأسعار والشروط حسب اسم محلك ومدينتك.',
       },
       {
         question: 'ما هي مواعيد ومناطق التوصيل؟',
@@ -1103,8 +1117,6 @@ const ar: Copy = {
         answer: 'نعم، نوفر فواتير رسمية مطابقة لكافة المعاملات التجارية لمحاسبتكم.',
       },
     ],
-    directMessage:
-      'مرحباً SEALSI، أنا تاجر / موزع وأرغب في الحصول على أسعار وشروط غسول أوشيانيك 5 لتر.',
   },
   pros: {
     heroEyebrow: 'SEALSI للفنادق والمحترفين',
@@ -1113,7 +1125,7 @@ const ar: Copy = {
     heroLead:
       'فنادق، رياضات، دور ضيافة، مصبغات ومؤسسات: اضمنوا لزبائنكم غسيلاً فائق النعومة بعطر بحري مميز، مع التحكم الكامل في تكلفة كل دورة غسيل.',
     heroButton: 'طلب عرض أسعار للمؤسسات',
-    whatsappButton: 'عرض أسعار عبر واتساب',
+    contactButton: 'تواصل معنا',
     perCarton: 'لكل كرتونة (4 × 5 لتر = 400 غسلة)',
     servicesEyebrow: 'حلول المؤسسات',
     servicesTitle1: 'العناية بالأقمشة، المردودية،',
@@ -1170,11 +1182,10 @@ const ar: Copy = {
       },
       {
         question: 'كيف أحصل على عرض أسعار مهني مع فاتورة ضريبية؟',
-        answer: 'تواصلوا معنا عبر النموذج أو مباشرة عبر واتساب مع ذكر اسم المؤسسة وحجم الاستهلاك التقديري.',
+        answer:
+          'املأ النموذج: سيتصل بك فريقنا لإعداد عرضك حسب اسم المؤسسة وحجم الاستهلاك التقديري.',
       },
     ],
-    directMessage:
-      'مرحباً SEALSI، أمثل مؤسسة (فندق / دار ضيافة / مصبغة) وأرغب في الحصول على عرض أسعار احترافي لغسول أوشيانيك 5 لتر.',
   },
   notFound: {
     eyebrow: 'خطأ 404',
@@ -1201,7 +1212,7 @@ const ar: Copy = {
     reseller: 'عرض الموزعين',
     pros: 'الفنادق والمحترفين',
     faq: 'الأسئلة الشائعة',
-    write: 'راسلنا',
+    write: 'تواصل معنا',
     rights: '© 2026 SEALSI. جميع الحقوق محفوظة.',
     mentions: 'المعلومات القانونية',
     privacy: 'الخصوصية',
@@ -1210,9 +1221,100 @@ const ar: Copy = {
   contactRibbon: {
     title: 'لديك سؤال أو حاجة بكميات كبيرة؟',
     lead: 'لنتحدث عن تموينك القادم.',
-    button: 'تواصل مع SEALSI',
-    mailSubject: 'طلب معلومات SEALSI',
-    directMessage: 'مرحبًا SEALSI، أريد معلومات عن سائل الغسيل Oceanic Scent 5 لتر.',
+    button: 'تواصل معنا',
+  },
+  contact: {
+    eyebrow: 'اتصل بنا',
+    breadcrumbCurrent: 'اتصال',
+    title: 'لنتحدث عن احتياجك.',
+    lead:
+      'هل لديك سؤال حول Oceanic Scent 5 لتر أو كمية محددة أو مشروع لمؤسستك؟ يجيبك فريقنا ويتصل بك لتأكيد الأسعار والتوصيل.',
+    phoneTitle: 'عبر الهاتف',
+    phoneText: 'اتصل بنا مباشرة للحديث عن طلبك.',
+    emailTitle: 'عبر البريد الإلكتروني',
+    emailText: 'اكتب إلينا وسنعود إليك في أقرب وقت.',
+    orderTitle: 'تحضير طلبي',
+    orderText: 'اختر الكمية واترك بياناتك: سيتصل بك فريقنا لتأكيد الطلب.',
+    orderButton: 'حضّر طلبي',
+    processTitle: 'كيف تسير العملية؟',
+    processSteps: [
+      'تختار الكمية وتترك بيانات التواصل.',
+      'يتصل بك فريقنا لتأكيد التفاصيل.',
+      'توافق على السعر والتوصيل قبل أي طلب.',
+    ],
+    note: 'لا يُطلب أي دفع إلكتروني. تُستخدم المعلومات المرسلة لمعالجة طلبك فقط.',
+  },
+  dashboard: {
+    eyebrow: 'فضاء الفريق',
+    breadcrumbCurrent: 'لوحة المتابعة',
+    title: 'طلبات العملاء',
+    lead: 'اتصل بكل عميل، أكّد طلبه ثم سجّل النتيجة لتبقى المتابعة محدّثة.',
+    localNotice:
+      'تُحفظ الطلبات المرسلة من هذا المتصفح على هذا الجهاز. يلزم ربط خادم مشترك لرؤيتها على عدة أجهزة.',
+    remoteNotice:
+      'تتم مزامنة الطلبات مع قاعدة البيانات المشتركة. تُحفظ التعديلات لفريق العمل بالكامل.',
+    loading: 'جارٍ تحميل الطلبات…',
+    loadError: 'تعذّر تحميل الطلبات. تحقق من اتصالك ثم أعد المحاولة.',
+    updateError: 'فشل التحديث. تحقق من اتصالك ثم أعد المحاولة.',
+    retry: 'إعادة المحاولة',
+    loginTitle: 'تسجيل الدخول إلى فضاء الفريق',
+    loginLead: 'سجّل الدخول لعرض طلبات العملاء وتحديث متابعتها.',
+    loginEmail: 'البريد الإلكتروني',
+    loginPassword: 'كلمة المرور',
+    loginSubmit: 'تسجيل الدخول',
+    loggingIn: 'جارٍ تسجيل الدخول…',
+    authInvalid: 'البريد الإلكتروني أو كلمة المرور غير صحيحة.',
+    authError: 'تعذّر تسجيل الدخول حاليًا. أعد المحاولة.',
+    authExpired: 'انتهت صلاحية الجلسة. سجّل الدخول من جديد.',
+    logout: 'تسجيل الخروج',
+    loggingOut: 'جارٍ تسجيل الخروج…',
+    loggedInAs: 'متصل باسم',
+    stats: {
+      total: 'الطلبات الواردة',
+      toCall: 'للاتصال',
+      confirmed: 'مؤكدة',
+      cancelled: 'ملغاة',
+    },
+    filtersAria: 'تصفية الطلبات حسب الحالة',
+    filterAll: 'الكل',
+    searchLabel: 'البحث عن عميل',
+    searchPlaceholder: 'الاسم، الهاتف، المرجع، المدينة…',
+    refresh: 'تحديث',
+    emptyTitle: 'لا توجد طلبات حاليًا.',
+    emptyLead: 'ستظهر هنا الطلبات المرسلة عبر النماذج.',
+    emptyCta: 'فتح صفحة الطلب',
+    noResultsTitle: 'لا يوجد طلب مطابق.',
+    noResultsLead: 'عدّل البحث أو اختر تصفية أخرى.',
+    kindOrder: 'طلب شراء',
+    kindInfo: 'طلب معلومات',
+    reference: 'المرجع',
+    received: 'تاريخ الاستلام',
+    company: 'الشركة / المتجر',
+    phone: 'الهاتف',
+    email: 'البريد الإلكتروني',
+    address: 'العنوان',
+    city: 'المدينة',
+    message: 'الرسالة',
+    quantity: 'الكمية',
+    cartons: (n: number) => `${n} كرتونة`,
+    volume: (bottles: number, litres: number) => `${bottles} زجاجة · ${litres} لترًا`,
+    note: 'ملاحظة داخلية',
+    notePlaceholder: 'مثال: تم الاتصال، بانتظار التأكيد…',
+    call: 'اتصل',
+    copyPhone: 'نسخ الرقم',
+    copied: 'تم نسخ الرقم',
+    confirm: 'تحديد كمؤكد',
+    cancel: 'إلغاء',
+    reopen: 'إعادة إلى قائمة الاتصال',
+    statuses: {
+      new: 'للاتصال',
+      confirmed: 'مؤكدة',
+      cancelled: 'ملغاة',
+    },
+    typeLabels: {
+      professional: 'محترف',
+      reseller: 'موزّع',
+    },
   },
   summary: {
     title: 'ملخصك',
