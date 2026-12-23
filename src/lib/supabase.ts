@@ -198,6 +198,7 @@ export function createSupabaseClient(options: SupabaseClientOptions) {
     try {
       response = await doFetch(`${baseUrl}/auth/v1/${path}`, {
         method: 'POST',
+        cache: 'no-store',
         headers: {
           apikey: anonKey,
           'Content-Type': 'application/json',
@@ -259,6 +260,7 @@ export function createSupabaseClient(options: SupabaseClientOptions) {
     try {
       await doFetch(`${baseUrl}/auth/v1/logout`, {
         method: 'POST',
+        cache: 'no-store',
         headers: {
           apikey: anonKey,
           Authorization: `Bearer ${current.accessToken}`,
@@ -283,6 +285,7 @@ export function createSupabaseClient(options: SupabaseClientOptions) {
       try {
         return await doFetch(`${baseUrl}/rest/v1/${path}`, {
           method,
+          cache: 'no-store',
           headers,
           body: init.body !== undefined ? JSON.stringify(init.body) : undefined,
         })

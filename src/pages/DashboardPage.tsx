@@ -256,6 +256,7 @@ function RequestCard({
         <textarea
           id={`note-${request.reference}`}
           rows={2}
+          maxLength={2000}
           placeholder={d.notePlaceholder}
           value={note}
           aria-busy={savingNote}

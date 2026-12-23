@@ -3440,3 +3440,16 @@ p {
     flex: 1;
   }
 }
+
+/* No-JavaScript fallback (kept out of inline styles so the CSP can forbid them). */
+.noscript-message {
+  max-width: 720px;
+  margin: 4rem auto;
+  padding: 1.5rem;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: var(--navy, #04152f);
+}
+
+.noscript-message .noscript-ar {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+}

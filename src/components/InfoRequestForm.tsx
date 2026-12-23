@@ -209,6 +209,7 @@ export function InfoRequestForm({ audience, labelledBy, onNavigate }: InfoReques
                   id="info-company"
                   name="company"
                   autoComplete="organization"
+                  maxLength={200}
                   required
                   placeholder={c.infoRequest.companyPlaceholder}
                   value={values.company}
@@ -234,6 +235,7 @@ export function InfoRequestForm({ audience, labelledBy, onNavigate }: InfoReques
                   id="info-name"
                   name="name"
                   autoComplete="name"
+                  maxLength={200}
                   required={audience === 'reseller'}
                   placeholder={c.infoRequest.namePlaceholder}
                   value={values.name}
@@ -256,6 +258,7 @@ export function InfoRequestForm({ audience, labelledBy, onNavigate }: InfoReques
                   type="email"
                   dir="ltr"
                   autoComplete="email"
+                  maxLength={254}
                   required
                   placeholder={c.infoRequest.emailPlaceholder}
                   value={values.email}
@@ -280,6 +283,7 @@ export function InfoRequestForm({ audience, labelledBy, onNavigate }: InfoReques
                   autoComplete="tel"
                   required
                   pattern="[+0-9 ()-]{8,20}"
+                  maxLength={20}
                   placeholder={c.infoRequest.phonePlaceholder}
                   value={values.phone}
                   onChange={(event) => update('phone', event.target.value)}
@@ -299,6 +303,7 @@ export function InfoRequestForm({ audience, labelledBy, onNavigate }: InfoReques
                   id="info-city"
                   name="city"
                   autoComplete="address-level2"
+                  maxLength={200}
                   required
                   placeholder={c.infoRequest.cityPlaceholder}
                   value={values.city}
@@ -319,6 +324,7 @@ export function InfoRequestForm({ audience, labelledBy, onNavigate }: InfoReques
                   id="info-address"
                   name="address"
                   autoComplete="street-address"
+                  maxLength={300}
                   required
                   placeholder={c.infoRequest.addressPlaceholder}
                   value={values.address}

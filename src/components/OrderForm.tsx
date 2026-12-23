@@ -352,6 +352,7 @@ export function OrderForm({
                   id="name"
                   name="name"
                   autoComplete="name"
+                  maxLength={200}
                   required
                   placeholder={c.request.fields.namePlaceholder}
                   value={values.name}
@@ -376,6 +377,7 @@ export function OrderForm({
                     id="company"
                     name="company"
                     autoComplete="organization"
+                    maxLength={200}
                     required={audience === 'professional'}
                     placeholder={c.request.fields.companyPlaceholder}
                     value={values.company}
@@ -401,6 +403,7 @@ export function OrderForm({
                   autoComplete="tel"
                   required
                   pattern="[+0-9 ()-]{8,20}"
+                  maxLength={20}
                   placeholder={c.request.fields.phonePlaceholder}
                   value={values.phone}
                   onChange={(event) => update('phone', event.target.value)}
@@ -425,6 +428,7 @@ export function OrderForm({
                   type="email"
                   dir="ltr"
                   autoComplete="email"
+                  maxLength={254}
                   required={requireAll}
                   placeholder={c.request.fields.emailPlaceholder}
                   value={values.email}
@@ -445,6 +449,7 @@ export function OrderForm({
                   id="address"
                   name="address"
                   autoComplete="street-address"
+                  maxLength={300}
                   required
                   placeholder={c.request.fields.addressPlaceholder}
                   value={values.address}
@@ -465,6 +470,7 @@ export function OrderForm({
                   id="city"
                   name="city"
                   autoComplete="address-level2"
+                  maxLength={200}
                   required
                   placeholder={c.request.fields.cityPlaceholder}
                   value={values.city}

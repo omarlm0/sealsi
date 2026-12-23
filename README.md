@@ -250,6 +250,28 @@ les politiques RLS : un visiteur non connecté ne peut ni lire ni modifier les
 demandes. Limitez la création de comptes dans Supabase (inscriptions publiques
 désactivées) et ne partagez le compte équipe qu’avec les personnes concernées.
 
+## Sécurité
+
+Les mesures en place et la liste de contrôle sont détaillées dans
+[SECURITY.md](SECURITY.md). En résumé :
+
+- `supabase/schema.sql` (ré-exécutable dans le SQL Editor sur un projet
+  existant) ajoute la validation serveur des demandes, des contraintes de
+  taille, des triggers anti-falsification, la journalisation des modifications
+  (`public.request_events`) et limite les mises à jour authentifiées aux seules
+  colonnes `status` et `note`.
+- Les en-têtes de sécurité sont fournis pour Vercel (`vercel.json`) et
+  Netlify/Cloudflare Pages (`public/_headers`) : CSP stricte sans script inline
+  (le bootstrap de langue vit dans `public/lang-boot.js`), HSTS, `nosniff`,
+  `frame-ancestors 'none'`, politiques de permissions et COOP/CORP.
+- Côté Supabase : inscriptions publiques désactivées (déjà le cas), un compte
+  par membre de l’équipe, protection contre les mots de passe compromis,
+  URL de redirection limitées au domaine de production, SMTP + SPF/DKIM/DMARC.
+- Limite connue : n’importe qui peut encore envoyer des demandes via l’API
+  publique (validation et quotas de taille côté base, mais pas de CAPTCHA ni de
+  limitation de débit). Pour la production, placer les envois derrière une Edge
+  Function/Worker avec Turnstile et supprimer l’INSERT public direct.
+
 ## Coordonnées et informations légales
 
 `src/config/company.ts` centralise (et `src/config/business.ts` ré-exporte) :

@@ -52,41 +52,10 @@
 
     <!--
       Set the language and direction before the first paint, and preload the
-      hero only on the home routes, so Arabic visitors never see a flash of the
-      French layout and other pages do not download an unused hero image.
+      hero only on the home routes. External file so a strict CSP can forbid
+      all inline scripts.
     -->
-    <script>
-      (function () {
-        var pathname = location.pathname.replace(/\/+$/, '') || '/'
-        var isArabic = pathname === '/ar' || pathname.indexOf('/ar/') === 0
-        var root = document.documentElement
-        root.lang = isArabic ? 'ar' : 'fr'
-        root.dir = isArabic ? 'rtl' : 'ltr'
-
-        var homePaths = ['/', '/ar', '/lessive/oceanic-5l', '/ar/lessive/oceanic-5l']
-        if (homePaths.indexOf(pathname) === -1) return
-
-        var hero = isArabic ? 'oceanic-hero-ar' : 'oceanic-hero'
-        var preload = document.createElement('link')
-        preload.rel = 'preload'
-        preload.as = 'image'
-        preload.setAttribute(
-          'imagesrcset',
-          '/assets/' +
-            hero +
-            '-640.webp 640w, /assets/' +
-            hero +
-            '-960.webp 960w, /assets/' +
-            hero +
-            '-1280.webp 1280w, /assets/' +
-            hero +
-            '.webp 1672w',
-        )
-        preload.setAttribute('imagesizes', '100vw')
-        preload.setAttribute('fetchpriority', 'high')
-        document.head.appendChild(preload)
-      })()
-    </script>
+    <script src="/lang-boot.js"></script>
 
     <link rel="icon" type="image/svg+xml" href="/assets/sealsi-star.svg" />
     <link rel="manifest" href="/manifest.webmanifest" />
@@ -94,13 +63,13 @@
   <body>
     <div id="root"></div>
     <noscript>
-      <div style="max-width: 720px; margin: 4rem auto; padding: 1.5rem; font-family: 'Segoe UI', Arial, sans-serif; color: #04152f;">
+      <div class="noscript-message">
         <h1>SEALSI — Oceanic Scent</h1>
         <p>
           Ce site nécessite JavaScript pour afficher le produit et préparer votre commande.
           Activez JavaScript pour poursuivre la visite.
         </p>
-        <p lang="ar" dir="rtl" style="font-family: 'Segoe UI', Tahoma, sans-serif;">
+        <p lang="ar" dir="rtl" class="noscript-ar">
           يحتاج هذا الموقع إلى JavaScript لعرض المنتج وإعداد طلبك. يُرجى تفعيل
           JavaScript لمتابعة الزيارة.
         </p>
