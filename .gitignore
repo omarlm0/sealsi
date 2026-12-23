@@ -12,8 +12,9 @@ dist
 dist-ssr
 *.local
 
-# Environment files (keep the example)
-.env
+# Environment files.
+# `.env` holds the public browser config (Supabase URL + publishable key).
+# Local or secret overrides stay in `.env.local` and are never committed.
 .env.*
 !.env.example
 

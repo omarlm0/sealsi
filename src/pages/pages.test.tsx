@@ -59,11 +59,11 @@ describe('bilingual server render', () => {
     }
   })
 
-  it('renders the empty dashboard state without requests', () => {
+  it('shows the login gate when Supabase is configured and no browser session exists', () => {
     const html = render('fr', <DashboardPage onNavigate={() => {}} />)
-    expect(html).toContain(COPY.fr.dashboard.title)
-    expect(html).toContain(COPY.fr.dashboard.emptyTitle)
-    expect(html).toContain(COPY.fr.dashboard.localNotice)
+    expect(html).toContain(COPY.fr.dashboard.loginTitle)
+    expect(html).toContain(COPY.fr.dashboard.loginLead)
+    expect(html).not.toContain(COPY.fr.dashboard.emptyTitle)
   })
 
   it('renders the professional info form page in Arabic', () => {

@@ -136,8 +136,11 @@ les opérations métier dans **`src/lib/requestsApi.ts`** et le schéma SQL dans
    (e-mail + mot de passe, avec **Auto Confirm User** coché), puis désactivez
    les inscriptions publiques (**Sign In / Providers** selon la version du
    tableau de bord).
-4. Copiez **Project URL** et la clé **anon / publishable** dans `.env.local` en
-   local, puis dans les variables d’environnement de votre hébergeur :
+4. La config publique du projet (URL + clé **publishable**) est déjà versionnée
+   dans **`.env`** : tout hébergeur qui construit depuis GitHub la récupère
+   automatiquement. Pour surcharger en local, créez `.env.local` ; pour un autre
+   projet, définissez `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY` dans
+   l’environnement de l’hébergeur :
 
    ```env
    VITE_SUPABASE_URL=https://xxxxxxxx.supabase.co
@@ -145,7 +148,9 @@ les opérations métier dans **`src/lib/requestsApi.ts`** et le schéma SQL dans
    ```
 
    N’utilisez jamais une clé `service_role` dans une variable `VITE_*` : toute
-   valeur `VITE_*` est envoyée au navigateur.
+   valeur `VITE_*` est envoyée au navigateur. La clé publishable/anon est
+   publique par conception ; ce sont les politiques RLS qui protègent les
+   données.
 
 5. Relancez le serveur de développement (ou le build). Les formulaires envoient
    désormais les demandes dans `public.requests`, et `/dashboard` demande la
@@ -381,10 +386,11 @@ location / {
 error_page 404 /404.html;
 ```
 
-Définissez `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY` dans
-l’environnement de build de votre hébergeur (voir « Brancher Supabase »).
-Sans elles, le site déployé fonctionne mais le tableau de bord reste limité au
-navigateur de chaque appareil.
+La configuration publique Supabase est versionnée dans `.env` (clé
+publishable uniquement). Pour utiliser un autre projet, surchargez
+`VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY` dans l’environnement de build
+de votre hébergeur. Sans configuration, le site fonctionne mais le tableau de
+bord reste limité au navigateur de chaque appareil.
 
 ## Checklist avant mise en ligne
 
@@ -395,8 +401,8 @@ navigateur de chaque appareil.
 - [ ] Confirmer `sealsy.contact@gmail.com` et le numéro `+212 730 804 136`
 - [ ] Créer le projet Supabase, exécuter `supabase/schema.sql`, créer le compte
       équipe et désactiver les inscriptions publiques
-- [ ] Définir `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY` dans
-      l’environnement de build (jamais de clé `service_role` en `VITE_*`)
+- [ ] Vérifier que `.env` (ou l’environnement de l’hébergeur) pointe vers le
+      bon projet Supabase (jamais de clé `service_role` en `VITE_*`)
 - [ ] Tester une demande publique puis sa lecture et sa mise à jour depuis
       `/dashboard` sur un autre appareil
 - [ ] Valider la quantité maximale, les zones de livraison et les délais
