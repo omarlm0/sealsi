@@ -22,6 +22,25 @@ export function HomePage({ onNavigate }: HomePageProps) {
   return (
     <main id="main-content" tabIndex={-1}>
       <section className="hero">
+        <picture className="hero-backdrop" aria-hidden="true">
+          <source
+            media="(max-width: 760px)"
+            srcSet="/assets/oceanic-hero-mobile-480.webp 480w, /assets/oceanic-hero-mobile-720.webp 720w, /assets/oceanic-hero-mobile.webp 931w"
+            sizes="100vw"
+            width={931}
+            height={836}
+          />
+          <img
+            src="/assets/oceanic-hero-1280.webp"
+            srcSet="/assets/oceanic-hero-640.webp 640w, /assets/oceanic-hero-960.webp 960w, /assets/oceanic-hero-1280.webp 1280w, /assets/oceanic-hero-1600.webp 1600w, /assets/oceanic-hero.webp 1881w"
+            sizes="100vw"
+            alt=""
+            width={1881}
+            height={836}
+            fetchPriority="high"
+            decoding="async"
+          />
+        </picture>
         <div className="wrap">
           <div className="hero-copy">
             <span className="eyebrow">{c.hero.eyebrow}</span>
@@ -53,33 +72,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
               ))}
             </div>
             <p className="hero-footnote">{c.hero.footnote}</p>
-          </div>
-
-          <div className="hero-visual" aria-hidden="true">
-            <span className="hero-halo" />
-            <img
-              className="hero-signature"
-              src="/assets/sealsi-oceanic-signature-700.webp"
-              srcSet="/assets/sealsi-oceanic-signature-700.webp 700w, /assets/sealsi-oceanic-signature-1000.webp 1000w, /assets/sealsi-oceanic-signature.webp 1400w"
-              sizes="(max-width: 949px) 100vw, 48vw"
-              alt=""
-              width={1400}
-              height={1078}
-              loading="eager"
-              decoding="async"
-            />
-            <span className="hero-ring" />
-            <span className="hero-sparkle hero-sparkle-a" />
-            <span className="hero-sparkle hero-sparkle-b" />
-            <div className="hero-bottle-stage">
-              <Packshot
-                className="hero-bottle"
-                priority
-                alt=""
-                sizes="(max-width: 949px) 70vw, 34vw"
-              />
-              <span className="hero-bottle-shadow" />
-            </div>
           </div>
         </div>
         <span className="hero-caption" aria-hidden="true">

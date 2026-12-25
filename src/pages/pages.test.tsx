@@ -23,6 +23,8 @@ describe('bilingual server render', () => {
     expect(html).toContain(COPY.fr.hero.line1)
     expect(html).toContain(COPY.fr.hero.footnote)
     expect(html).toContain('class="hero-footnote"')
+    expect(html).toContain('class="hero-backdrop"')
+    expect(html).toContain('/assets/oceanic-hero-mobile-480.webp')
   })
 
   it('renders the Arabic home with RTL copy and no French leaks', () => {

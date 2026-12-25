@@ -14,8 +14,8 @@ import fs from 'node:fs'
 
 const outputs = []
 
-async function convert(src, out, width) {
-  await sharp(src).resize({ width }).webp({ quality: 84, effort: 5 }).toFile(out)
+async function convert(src, out, width, quality = 84) {
+  await sharp(src).resize({ width }).webp({ quality, effort: 5 }).toFile(out)
   outputs.push([out, fs.statSync(out).size])
 }
 
@@ -49,20 +49,31 @@ for (const width of [700, 1000]) {
 }
 
 /**
- * Responsive hero variants for both languages. The full-size 1672 px WebP
- * stays the `1672w` candidate; the inline head script in index.html preloads
- * the variant that matches the URL.
+ * Responsive hero variants. The 1881 px master is the `1881w` candidate;
+ * lang-boot.js preloads the matching variant on the home routes.
+ *
+ * Phones get an art-directed 4:3-ish crop around the bottle and arches so the
+ * scene stays legible on a narrow screen instead of showing an empty wall.
  */
-const heroAr = 'assets-src/products/oceanic-hero-ar.png'
+const HERO_WIDTH = 1881
+const MOBILE_CROP = { left: 950, top: 0, width: 931, height: 836 }
 
-if (!fs.existsSync(heroAr)) {
-  throw new Error(`Arabic master hero missing: ${heroAr}`)
+for (const width of [640, 960, 1280, 1600]) {
+  await convert(hero, `public/assets/oceanic-hero-${width}.webp`, width, 80)
 }
+await convert(hero, 'public/assets/oceanic-hero.webp', HERO_WIDTH, 80)
 
-for (const width of [640, 960, 1280]) {
-  await convert(hero, `public/assets/oceanic-hero-${width}.webp`, width)
-  await convert(heroAr, `public/assets/oceanic-hero-ar-${width}.webp`, width)
+const heroMobile = await sharp(hero).extract(MOBILE_CROP).png().toBuffer()
+
+for (const width of [480, 720]) {
+  await convert(
+    heroMobile,
+    `public/assets/oceanic-hero-mobile-${width}.webp`,
+    width,
+    78,
+  )
 }
+await convert(heroMobile, 'public/assets/oceanic-hero-mobile.webp', MOBILE_CROP.width, 78)
 
 /**
  * 192 × 192 and 512 × 512 PNG app icons, generated from the brand star.

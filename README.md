@@ -299,15 +299,17 @@ build.
 
 Les visuels sont dans `public/assets`, avec des variantes WebP responsives :
 
-- hero FR : `oceanic-hero.webp` (1672 × 941) et `-640` / `-960` / `-1280`
-- hero AR : `oceanic-hero-ar.webp` (bouteille à gauche) et `-640` / `-960` / `-1280`
+- hero : `oceanic-hero.webp` (1881 × 836) et `-640` / `-960` / `-1280` / `-1600`
+- hero mobile : recadrage dédié bouteille + arches `oceanic-hero-mobile.webp`
+  (931 × 836) et `-480` / `-720`
 - packshot : 320 / 480 / 640 px (`sealsi-oceanic-packshot-*.webp`)
 - signature : 700 / 1000 / 1400 px (`sealsi-oceanic-signature*.webp`)
 - Open Graph : `sealsi-og.jpg` (1200 × 630, généré depuis le master)
 
-Le script inline de `index.html` applique `lang` / `dir` avant le premier
-rendu, puis précharge le hero de la langue demandée (`imagesrcset`). La page
-d’accueil pointe le reste du temps vers le bon `srcset`.
+Le script externe `public/lang-boot.js` applique `lang` / `dir` avant le
+premier rendu, puis précharge la variante mobile ou desktop du hero selon la
+largeur de l’écran (`imagesrcset`). La page d’accueil utilise un `<picture>`
+qui sert le recadrage mobile sous 760 px et les variantes larges au-dessus.
 
 > La scène hero est une direction visuelle générée. Avant production,
 > remplacez-la par un rendu 3D ou une retouche avec l’étiquette source exacte
@@ -315,10 +317,10 @@ d’accueil pointe le reste du temps vers le bon `srcset`.
 
 `npm run optimize:images` régénère ces fichiers depuis
 `assets-src/products/sealsi-oceanic-packshot.png`,
-`assets-src/products/oceanic-hero.png`,
-`assets-src/products/oceanic-hero-ar.png` et
-`public/assets/sealsi-oceanic-signature.webp`. Le dossier `assets-src/` n’est
-**pas versionné** : conservez-le localement pour pouvoir relancer le script.
+`assets-src/products/oceanic-hero.png` (scène 1881 × 836, recadrée pour le
+mobile par le script) et `public/assets/sealsi-oceanic-signature.webp`. Le
+dossier `assets-src/` n’est **pas versionné** : conservez-le localement pour
+pouvoir relancer le script.
 
 Le master PNG n’est plus dupliqué dans `public/` : seules les variantes WebP et
 l’image Open Graph sont déployées. Le logo du header et du footer utilise
@@ -332,17 +334,19 @@ l’image Open Graph sont déployées. Le logo du header et du footer utilise
 - Le header centre réellement la navigation entre la marque et les utilitaires
   à partir de 1180 px ; le sélecteur de langue reste accessible avant que le
   logo ou les liens ne se compriment.
-- Hero : scène pleine largeur à partir de 950 px (plafonnée à 1920 px pour ne
-  pas rogner la bouteille sur les écrans ultra-larges), empilée de 761 à 949 px,
-  et composition mobile sous 760 px. La légende « Oceanic Scent » reçoit un
-  fond translucide pour rester lisible sur l’écume.
+- Hero : scène en image de fond pleine largeur à partir de 761 px, avec la
+  bouteille à droite et un voile dégradé à gauche pour garder le texte lisible ;
+  sous 760 px, le texte reste sur le fond marine puis le recadrage mobile
+  bouteille + arches s’affiche en bas avec un fondu (aucune image lourde ni
+  grand packshot à charger sur téléphone). La légende « Oceanic Scent » garde
+  son fond translucide sur desktop et est masquée sur mobile.
 - Les routes secondaires (`/revendeurs`, `/professionnels`, formulaires
   d’information, contact, tableau de bord, pages légales, 404) sont chargées en
   `React.lazy` ; l’accueil et le parcours de commande restent dans le bundle
   initial.
 - Images : `width` / `height` sur le hero, le packshot, la signature et le
-  logo ; `loading="lazy"` sous la ligne de flottaison ; préchargement du hero
-  de la langue active dans `index.html`.
+  logo ; `loading="lazy"` sous la ligne de flottaison ; préchargement de la
+  variante mobile ou desktop du hero via `public/lang-boot.js`.
 
 ## Indexation et SEO
 

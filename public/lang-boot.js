@@ -13,23 +13,22 @@
   var homePaths = ['/', '/ar', '/lessive/oceanic-5l', '/ar/lessive/oceanic-5l']
   if (homePaths.indexOf(pathname) === -1) return
 
-  var hero = isArabic ? 'oceanic-hero-ar' : 'oceanic-hero'
   var preload = document.createElement('link')
   preload.rel = 'preload'
   preload.as = 'image'
-  preload.setAttribute(
-    'imagesrcset',
-    '/assets/' +
-      hero +
-      '-640.webp 640w, /assets/' +
-      hero +
-      '-960.webp 960w, /assets/' +
-      hero +
-      '-1280.webp 1280w, /assets/' +
-      hero +
-      '.webp 1672w',
-  )
-  preload.setAttribute('imagesizes', '100vw')
   preload.setAttribute('fetchpriority', 'high')
+  preload.setAttribute('imagesizes', '100vw')
+
+  if (window.matchMedia('(max-width: 760px)').matches) {
+    preload.setAttribute(
+      'imagesrcset',
+      '/assets/oceanic-hero-mobile-480.webp 480w, /assets/oceanic-hero-mobile-720.webp 720w, /assets/oceanic-hero-mobile.webp 931w',
+    )
+  } else {
+    preload.setAttribute(
+      'imagesrcset',
+      '/assets/oceanic-hero-640.webp 640w, /assets/oceanic-hero-960.webp 960w, /assets/oceanic-hero-1280.webp 1280w, /assets/oceanic-hero-1600.webp 1600w, /assets/oceanic-hero.webp 1881w',
+    )
+  }
   document.head.appendChild(preload)
 })()
