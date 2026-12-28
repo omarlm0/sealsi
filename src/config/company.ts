@@ -22,7 +22,7 @@ export const SITE = {
 } as const
 
 export const CONTACT = {
-  email: 'sealsy.contact@gmail.com',
+  email: 'sealsi.contact@gmail.com',
   phoneDisplay: '+212 730 804 136',
   phoneHref: 'tel:+212730804136',
 } as const

@@ -277,7 +277,7 @@ Les mesures en place et la liste de contrôle sont détaillées dans
 `src/config/company.ts` centralise (et `src/config/business.ts` ré-exporte) :
 
 - le domaine (`https://www.sealsi.com` — **à confirmer**),
-- l’e-mail `sealsy.contact@gmail.com` et le téléphone `+212 730 804 136`
+- l’e-mail `sealsi.contact@gmail.com` et le téléphone `+212 730 804 136`
   (**à confirmer**),
 - les champs légaux marqués `[À COMPLÉTER]` (raison sociale, siège, SIRET,
   TVA, responsable de publication, hébergeur, médiateur).
@@ -424,7 +424,7 @@ bord reste limité au navigateur de chaque appareil.
       `robots.txt`, `sitemap.xml` et les URL `hreflang` si nécessaire
 - [ ] Remplacer tous les champs `[À COMPLÉTER]` dans `src/config/company.ts`,
       puis vérifier que `SEALSI_STRICT_LEGAL=1 npm run build` passe
-- [ ] Confirmer `sealsy.contact@gmail.com` et le numéro `+212 730 804 136`
+- [ ] Confirmer `sealsi.contact@gmail.com` et le numéro `+212 730 804 136`
 - [ ] Créer le projet Supabase, exécuter `supabase/schema.sql`, créer le compte
       équipe et désactiver les inscriptions publiques
 - [ ] Vérifier que `.env` (ou l’environnement de l’hébergeur) pointe vers le

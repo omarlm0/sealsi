@@ -42,7 +42,7 @@ const SHARED_VALUES = new Set([
   'AR',
   '[À COMPLÉTER]',
   '06 XX XX XX XX',
-  'sealsy.contact@gmail.com',
+  'sealsi.contact@gmail.com',
   '+212 730 804 136',
 ])
 

@@ -56,7 +56,7 @@ describe('bilingual server render', () => {
       const html = render(lang, <ContactPage onNavigate={() => {}} />)
       expect(html).toContain(COPY[lang].contact.title)
       expect(html).toContain('tel:+212730804136')
-      expect(html).toContain('mailto:sealsy.contact@gmail.com')
+      expect(html).toContain('mailto:sealsi.contact@gmail.com')
       expect(html).not.toMatch(/whatsapp/i)
     }
   })
