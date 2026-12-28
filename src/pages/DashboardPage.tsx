@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import type { PageId } from '../data/site'
 import { useLanguage } from '../i18n/LanguageContext'
@@ -14,6 +14,12 @@ import {
   useRequests,
 } from '../lib/requestStore'
 import type { RequestStatus, StoredRequest } from '../lib/requestStore'
+import {
+  describeRequest,
+  findNewRequests,
+  playAlertTone,
+  requestClientName,
+} from '../lib/dashboardAlerts'
 import {
   AuthError,
   SupabaseError,
@@ -290,6 +296,15 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
 
   const [filter, setFilter] = useState<StatusFilter>('all')
   const [query, setQuery] = useState('')
+  const [newAlerts, setNewAlerts] = useState<StoredRequest[]>([])
+  const [notifyPermission, setNotifyPermission] = useState<
+    NotificationPermission | 'unsupported'
+  >(() =>
+    typeof window !== 'undefined' && 'Notification' in window
+      ? Notification.permission
+      : 'unsupported',
+  )
+  const knownRefs = useRef<Set<string> | null>(null)
 
   const handleAuthFailure = useCallback(() => {
     supabase.clearSession()
@@ -298,26 +313,73 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
     setLoadError('')
     setActionError('')
     setAuthNotice(d.authExpired)
+    knownRefs.current = null
+    setNewAlerts([])
   }, [d.authExpired])
 
-  const loadRemote = useCallback(async () => {
-    if (!remote) return
-    setLoading(true)
-    setLoadError('')
-    setActionError('')
-    try {
-      const next = await fetchRemoteRequests()
-      setRemoteRequests(next)
-    } catch (error) {
-      if (error instanceof AuthError) {
-        handleAuthFailure()
-      } else {
-        setLoadError(d.loadError)
+  const announceNewRequests = useCallback(
+    (incoming: StoredRequest[]) => {
+      if (incoming.length === 0) return
+      setNewAlerts((current) => [...incoming, ...current].slice(0, 5))
+      playAlertTone()
+      if (
+        typeof window !== 'undefined' &&
+        'Notification' in window &&
+        Notification.permission === 'granted'
+      ) {
+        for (const request of incoming.slice(0, 3)) {
+          const detail = describeRequest(request, c)
+          const body = d.newRequestAlertBody(
+            `${detail} · ${requestClientName(request)}`,
+            request.details.city,
+          )
+          try {
+            new Notification(d.newRequestAlert, {
+              body,
+              icon: '/assets/icon-192.png',
+              tag: request.reference,
+            })
+          } catch {
+            // Some browsers (notably mobile) require a service worker.
+          }
+        }
       }
-    } finally {
-      setLoading(false)
-    }
-  }, [remote, d.loadError, handleAuthFailure])
+    },
+    [c, d],
+  )
+
+  const loadRemote = useCallback(
+    async (options?: { silent?: boolean }) => {
+      if (!remote) return
+      const silent = options?.silent ?? false
+      if (!silent) {
+        setLoading(true)
+        setLoadError('')
+        setActionError('')
+      }
+      try {
+        const next = await fetchRemoteRequests()
+        const known = knownRefs.current
+        if (known === null) {
+          knownRefs.current = new Set(next.map((item) => item.reference))
+        } else {
+          const fresh = findNewRequests(known, next)
+          for (const item of next) known.add(item.reference)
+          if (fresh.length > 0) announceNewRequests(fresh)
+        }
+        setRemoteRequests(next)
+      } catch (error) {
+        if (error instanceof AuthError) {
+          handleAuthFailure()
+        } else if (!silent) {
+          setLoadError(d.loadError)
+        }
+      } finally {
+        if (!silent) setLoading(false)
+      }
+    },
+    [remote, d.loadError, handleAuthFailure, announceNewRequests],
+  )
 
   useEffect(() => {
     if (!remote || !session) {
@@ -326,6 +388,32 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
     }
     void loadRemote()
   }, [remote, session, loadRemote])
+
+  useEffect(() => {
+    if (!remote || !session) return
+    const refreshSilently = () => {
+      void loadRemote({ silent: true })
+    }
+    const interval = window.setInterval(refreshSilently, 15000)
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'visible') refreshSilently()
+    }
+    document.addEventListener('visibilitychange', onVisibilityChange)
+    return () => {
+      window.clearInterval(interval)
+      document.removeEventListener('visibilitychange', onVisibilityChange)
+    }
+  }, [remote, session, loadRemote])
+
+  const enableNotifications = async () => {
+    if (typeof window === 'undefined' || !('Notification' in window)) return
+    try {
+      const result = await Notification.requestPermission()
+      setNotifyPermission(result)
+    } catch {
+      setNotifyPermission(Notification.permission)
+    }
+  }
 
   const doLogin = async () => {
     setAuthError('')
@@ -369,6 +457,8 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
       setAuthNotice('')
       setFilter('all')
       setQuery('')
+      knownRefs.current = null
+      setNewAlerts([])
       setLoggingOut(false)
     }
   }
@@ -516,6 +606,19 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
               <span>
                 {d.loggedInAs} <strong dir="ltr">{session.user.email}</strong>
               </span>
+              {notifyPermission === 'default' ? (
+                <button
+                  type="button"
+                  className="btn btn-outline btn-sm"
+                  onClick={() => void enableNotifications()}
+                >
+                  {d.notificationsEnable}
+                </button>
+              ) : notifyPermission === 'granted' ? (
+                <span className="dashboard-alert-status">{d.notificationsOn}</span>
+              ) : notifyPermission === 'denied' ? (
+                <span className="dashboard-alert-status">{d.notificationsBlocked}</span>
+              ) : null}
               <button
                 type="button"
                 className="btn btn-outline btn-sm"
@@ -529,6 +632,31 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
         </div>
 
         <p className="dashboard-notice">{remote ? d.remoteNotice : d.localNotice}</p>
+
+        {newAlerts.length > 0 ? (
+          <div className="dashboard-alert" role="alert">
+            <div>
+              <strong>{d.newRequestAlert}</strong>
+              <ul>
+                {newAlerts.map((request) => (
+                  <li key={request.reference}>
+                    {d.newRequestAlertBody(
+                      `${describeRequest(request, c)} · ${requestClientName(request)}`,
+                      request.details.city,
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <button
+              type="button"
+              className="btn btn-outline btn-sm"
+              onClick={() => setNewAlerts([])}
+            >
+              {d.dismissAlert}
+            </button>
+          </div>
+        ) : null}
 
         {actionError ? (
           <p className="form-alert" role="alert">

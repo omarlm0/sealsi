@@ -548,6 +548,13 @@ const fr = {
     confirm: 'Marquer confirmée',
     cancel: 'Annuler',
     reopen: 'Remettre à rappeler',
+    notificationsEnable: 'Activer les alertes navigateur',
+    notificationsOn: 'Alertes navigateur activées',
+    notificationsBlocked: 'Notifications bloquées par le navigateur',
+    newRequestAlert: 'Nouvelle demande client',
+    newRequestAlertBody: (detail: string, city: string) =>
+      `${detail}${city ? ` · ${city}` : ''}`,
+    dismissAlert: 'Masquer l’alerte',
     statuses: {
       new: 'À rappeler',
       confirmed: 'Confirmée',
@@ -1306,6 +1313,13 @@ const ar: Copy = {
     confirm: 'تحديد كمؤكد',
     cancel: 'إلغاء',
     reopen: 'إعادة إلى قائمة الاتصال',
+    notificationsEnable: 'تفعيل تنبيهات المتصفح',
+    notificationsOn: 'تنبيهات المتصفح مفعّلة',
+    notificationsBlocked: 'التنبيهات محظورة من المتصفح',
+    newRequestAlert: 'طلب عميل جديد',
+    newRequestAlertBody: (detail: string, city: string) =>
+      `${detail}${city ? `، ${city}` : ''}`,
+    dismissAlert: 'إخفاء التنبيه',
     statuses: {
       new: 'للاتصال',
       confirmed: 'مؤكدة',

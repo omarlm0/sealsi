@@ -2952,6 +2952,40 @@ p {
   line-height: 1.6;
 }
 
+.dashboard-alert {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: #fdf8ec;
+  border: 1px solid #e5d5ad;
+  border-inline-start: 4px solid var(--gold);
+  border-radius: 9px;
+  padding: 14px 16px;
+  margin: 0 0 20px;
+  color: var(--navy);
+  font-size: 12px;
+}
+
+.dashboard-alert strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.dashboard-alert ul {
+  margin: 0;
+  padding-inline-start: 18px;
+  display: grid;
+  gap: 4px;
+  line-height: 1.5;
+}
+
+.dashboard-alert-status {
+  font-size: 11px;
+  color: var(--muted);
+}
+
 .btn-sm {
   min-height: 38px;
   padding: 8px 13px;

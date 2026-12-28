@@ -295,6 +295,42 @@ de production tant qu’ils restent des marqueurs, lancez-le avec
 `SEALSI_STRICT_LEGAL=1` : le premier `[À COMPLÉTER]` fait alors échouer le
 build.
 
+## Notifications des nouvelles demandes
+
+Deux canaux préviennent l’équipe lorsqu’un client envoie une commande ou une
+demande d’information :
+
+- **Tableau de bord** (`/dashboard`) : tant que la page est ouverte, elle
+  vérifie les nouvelles demandes toutes les 15 secondes (et au retour sur
+  l’onglet). Une bannière, un son et — après un clic sur « Activer les alertes
+  navigateur » — une notification du navigateur signalent chaque nouvelle
+  demande. Aucune configuration Supabase n’est requise.
+- **E-mail** : la fonction Edge `supabase/functions/notify-request` envoie un
+  e-mail à `sealsi.contact@gmail.com` via [Resend](https://resend.com) à
+  chaque insertion dans `public.requests`.
+
+Mise en place de l’e-mail (une seule fois) :
+
+1. Créer un compte Resend (avec `sealsi.contact@gmail.com`) et une clé API.
+   Sans domaine vérifié, l’expéditeur par défaut `SEALSI <onboarding@resend.dev>`
+   fonctionne pour l’adresse du compte Resend. Pour envoyer depuis
+   `contact@sealsi.com`, vérifier le domaine puis définir `NOTIFY_FROM`.
+2. Déployer la fonction et enregistrer les secrets (CLI Supabase) :
+   ```bash
+   supabase functions deploy notify-request
+   supabase secrets set RESEND_API_KEY=re_xxx
+   # optionnel : NOTIFY_FROM="SEALSI <contact@sealsi.com>" NOTIFY_EMAIL=autre@exemple.com
+   ```
+3. Dans le tableau de bord Supabase : **Database → Webhooks → Create a new
+   webhook** : table `requests`, événement `Insert`, type **Supabase Edge
+   Function**, fonction `notify-request`. Laisser Supabase ajouter l’en-tête
+   d’autorisation (la fonction conserve la vérification JWT par défaut).
+4. Tester en envoyant une demande depuis le site : l’e-mail doit arriver sur
+   `sealsi.contact@gmail.com`.
+
+Ne jamais mettre la clé Resend dans une variable `VITE_*` ni dans le dépôt :
+elle reste un secret de la fonction Edge.
+
 ## Images
 
 Les visuels sont dans `public/assets`, avec des variantes WebP responsives :
