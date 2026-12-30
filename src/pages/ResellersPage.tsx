@@ -3,6 +3,7 @@ import { PRODUCT } from '../data/site'
 import type { PageId } from '../data/site'
 import { useLanguage } from '../i18n/LanguageContext'
 import { ContactRibbon } from '../components/ContactRibbon'
+import { FaqSection } from '../components/FaqSection'
 import { Icon } from '../components/Icon'
 import { OrderForm } from '../components/OrderForm'
 import { Packshot } from '../components/Packshot'
@@ -53,7 +54,7 @@ export function ResellersPage({ cartons, onCartonsChange, onNavigate }: Reseller
 
           <div className="service-visual" aria-hidden="true">
             {Array.from({ length: PRODUCT.bottlesPerCarton }, (_, index) => (
-              <Packshot key={index} sizes="(max-width: 760px) 40vw, 20vw" />
+              <Packshot key={index} sizes="(max-width: 760px) 40vw, 20vw" alt="" />
             ))}
             <div className="carton-label">
               <Icon name="box" />
@@ -86,6 +87,15 @@ export function ResellersPage({ cartons, onCartonsChange, onNavigate }: Reseller
           />
         </div>
       </section>
+
+      <FaqSection
+        id="faq"
+        eyebrow={c.resellers.faqEyebrow}
+        title1={c.resellers.faqTitle1}
+        title2={c.resellers.faqTitle2}
+        items={c.resellers.faq}
+        tone="ivory"
+      />
 
       <ContactRibbon onNavigate={onNavigate} />
     </main>

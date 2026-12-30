@@ -4,7 +4,11 @@ import { PATHS, href, isLegalPage, parseLocation, withLang } from './site'
 describe('site routing', () => {
   it('maps readable paths to pages', () => {
     expect(parseLocation({ pathname: '/', hash: '' }).page).toBe('accueil')
-    expect(parseLocation({ pathname: '/lessive/oceanic-5l', hash: '' }).page).toBe('accueil')
+    expect(parseLocation({ pathname: '/produits/oceanic-scent-5l', hash: '' }).page).toBe(
+      'produit',
+    )
+    expect(parseLocation({ pathname: '/faq', hash: '' }).page).toBe('faq')
+    expect(parseLocation({ pathname: '/lessive/oceanic-5l', hash: '' }).page).toBe('produit')
     expect(parseLocation({ pathname: '/selection', hash: '' }).page).toBe('selection')
     expect(parseLocation({ pathname: '/demande', hash: '' }).page).toBe('demande')
     expect(parseLocation({ pathname: '/revendeurs', hash: '' }).page).toBe('revendeurs')
@@ -48,6 +52,8 @@ describe('site routing', () => {
   it('builds canonical hrefs', () => {
     expect(href('accueil')).toBe(PATHS.accueil)
     expect(href('accueil', 'univers')).toBe('/#univers')
+    expect(href('produit')).toBe('/produits/oceanic-scent-5l')
+    expect(href('faq')).toBe('/faq')
     expect(href('confidentialite')).toBe('/confidentialite')
   })
 
@@ -75,10 +81,16 @@ describe('site routing', () => {
     expect(parseLocation({ pathname: '/ar/revendeurs', hash: '' }).lang).toBe('ar')
     expect(parseLocation({ pathname: '/demande', hash: '' }).lang).toBe('fr')
     expect(parseLocation({ pathname: '/ar/lessive/oceanic-5l', hash: '' })).toEqual({
-      page: 'accueil',
+      page: 'produit',
       section: null,
       lang: 'ar',
     })
+    expect(parseLocation({ pathname: '/ar/produits/oceanic-scent-5l', hash: '' })).toEqual({
+      page: 'produit',
+      section: null,
+      lang: 'ar',
+    })
+    expect(parseLocation({ pathname: '/ar/faq', hash: '' }).page).toBe('faq')
     expect(parseLocation({ pathname: '/ar/inconnu', hash: '' }).page).toBe('introuvable')
     expect(parseLocation({ pathname: '/arabe', hash: '' }).page).toBe('introuvable')
   })

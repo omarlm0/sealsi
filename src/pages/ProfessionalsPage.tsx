@@ -3,6 +3,7 @@ import { PRODUCT } from '../data/site'
 import type { PageId } from '../data/site'
 import { useLanguage } from '../i18n/LanguageContext'
 import { ContactRibbon } from '../components/ContactRibbon'
+import { FaqSection } from '../components/FaqSection'
 import { Icon } from '../components/Icon'
 import { OrderForm } from '../components/OrderForm'
 import { Packshot } from '../components/Packshot'
@@ -57,7 +58,7 @@ export function ProfessionalsPage({
 
           <div className="service-visual" aria-hidden="true">
             {Array.from({ length: PRODUCT.bottlesPerCarton }, (_, index) => (
-              <Packshot key={index} sizes="(max-width: 760px) 40vw, 20vw" />
+              <Packshot key={index} sizes="(max-width: 760px) 40vw, 20vw" alt="" />
             ))}
             <div className="carton-label">
               <Icon name="box" />
@@ -90,6 +91,14 @@ export function ProfessionalsPage({
           />
         </div>
       </section>
+
+      <FaqSection
+        id="faq"
+        eyebrow={c.pros.faqEyebrow}
+        title1={c.pros.faqTitle1}
+        title2={c.pros.faqTitle2}
+        items={c.pros.faq}
+      />
 
       <ContactRibbon onNavigate={onNavigate} />
     </main>

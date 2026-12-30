@@ -45,8 +45,9 @@ export function Footer({ onNavigate }: FooterProps) {
           <nav aria-label={c.footer.discover}>
             <h2>{c.footer.discover}</h2>
             <ul>
-              <li>{link('accueil', undefined, c.footer.oceanic)}</li>
+              <li>{link('produit', undefined, c.footer.oceanic)}</li>
               <li>{link('accueil', 'univers', c.footer.universe)}</li>
+              <li>{link('faq', undefined, c.footer.faq)}</li>
             </ul>
           </nav>
 
@@ -73,6 +74,16 @@ export function Footer({ onNavigate }: FooterProps) {
                 <a href={CONTACT.phoneHref} dir="ltr">
                   <Icon name="phone" />
                   {CONTACT.phoneDisplay}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={CONTACT.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Icon name="whatsapp" />
+                  {c.footer.whatsapp}
                 </a>
               </li>
             </ul>

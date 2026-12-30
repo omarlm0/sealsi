@@ -15,5 +15,6 @@ describe('business helpers', () => {
     expect(CONTACT.email).toBe('sealsi.contact@gmail.com')
     expect(CONTACT.phoneDisplay).toBe('+212 730 804 136')
     expect(CONTACT.phoneHref).toBe('tel:+212730804136')
+    expect(CONTACT.whatsappUrl).toBe('https://wa.me/212730804136')
   })
 })

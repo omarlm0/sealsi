@@ -1,11 +1,15 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import type { ReactNode } from 'react'
 import { describe, expect, it } from 'vitest'
+import { FaqSection } from '../components/FaqSection'
+import { Footer } from '../components/Footer'
 import { Header } from '../components/Header'
 import { ContactPage } from './ContactPage'
 import { DashboardPage } from './DashboardPage'
+import { FaqPage } from './FaqPage'
 import { HomePage } from './HomePage'
 import { InfoRequestPage } from './InfoRequestPage'
+import { ProductPage } from './ProductPage'
 import { ProfessionalsPage } from './ProfessionalsPage'
 import { ResellersPage } from './ResellersPage'
 import { LanguageProvider } from '../i18n/LanguageContext'
@@ -32,6 +36,90 @@ describe('bilingual server render', () => {
     expect(html).toContain(COPY.ar.hero.line1)
     expect(html).toContain(COPY.ar.hero.footnote)
     expect(html).not.toContain(COPY.fr.hero.footnote)
+  })
+
+  it('renders the product page with specs, dosage and localized alt text', () => {
+    for (const lang of ['fr', 'ar'] as const) {
+      const html = render(lang, <ProductPage onNavigate={() => {}} />)
+      expect(html).toContain(COPY[lang].product.title)
+      expect(html).toContain(COPY[lang].product.specsTitle)
+      expect(html).toContain(COPY[lang].product.dosageTitle)
+      expect(html).toContain(COPY[lang].product.packagingTitle)
+      expect(html).toContain(COPY[lang].common.packshotAlt)
+      expect(html).toContain(COPY[lang].product.dosageAlt)
+      expect(html).toContain('400')
+      expect(html).not.toContain('€')
+    }
+  })
+
+  it('renders the FAQ page with both audience sections and matching copy', () => {
+    for (const lang of ['fr', 'ar'] as const) {
+      const html = render(lang, <FaqPage onNavigate={() => {}} />)
+      expect(html).toContain(COPY[lang].faq.title)
+      expect(html).toContain(COPY[lang].resellers.faq[0].question)
+      expect(html).toContain(COPY[lang].pros.faq[0].question)
+      expect(html).toContain(COPY[lang].faq.productLink)
+    }
+  })
+
+  it('renders FAQ sections on the reseller and professional pages', () => {
+    const resellerHtml = render(
+      'fr',
+      <ResellersPage cartons={2} onCartonsChange={() => {}} onNavigate={() => {}} />,
+    )
+    expect(resellerHtml).toContain(COPY.fr.resellers.faqEyebrow)
+    expect(resellerHtml).toContain(COPY.fr.resellers.faq[0].question)
+
+    const proHtml = render(
+      'ar',
+      <ProfessionalsPage cartons={2} onCartonsChange={() => {}} onNavigate={() => {}} />,
+    )
+    expect(proHtml).toContain(COPY.ar.pros.faqEyebrow)
+    expect(proHtml).toContain(COPY.ar.pros.faq[0].question)
+  })
+
+  it('renders the homepage Why SEALSI section with links to product and FAQ', () => {
+    const html = render('fr', <HomePage onNavigate={() => {}} />)
+    expect(html).toContain(COPY.fr.home.whyEyebrow)
+    expect(html).toContain(COPY.fr.home.whyPillars[0].title)
+    expect(html).toContain('href="/produits/oceanic-scent-5l"')
+    expect(html).toContain('href="/faq"')
+  })
+
+  it('renders the language switcher as crawlable links', () => {
+    const html = render('fr', <Header page="produit" onNavigate={() => {}} />)
+    expect(html).toContain('href="/produits/oceanic-scent-5l"')
+    expect(html).toContain('href="/ar/produits/oceanic-scent-5l"')
+    expect(html).toMatch(/hreflang="ar"/i)
+    expect(html).toContain('aria-current="true"')
+  })
+
+  it('renders the four-column footer with product and FAQ links', () => {
+    for (const lang of ['fr', 'ar'] as const) {
+      const html = render(lang, <Footer onNavigate={() => {}} />)
+      expect(html).toContain(`href="${lang === 'ar' ? '/ar' : ''}/produits/oceanic-scent-5l"`)
+      expect(html).toContain(`href="${lang === 'ar' ? '/ar' : ''}/faq"`)
+      expect(html).toContain(COPY[lang].footer.discover)
+      expect(html).toContain(COPY[lang].footer.order)
+      expect(html).toContain(COPY[lang].footer.contact)
+      expect(html).toContain('https://wa.me/212730804136')
+      expect(html).toContain(COPY[lang].footer.whatsapp)
+      expect(html).toContain('icon-whatsapp')
+    }
+  })
+
+  it('exposes a reusable FAQ accordion section', () => {
+    const html = render(
+      'fr',
+      <FaqSection
+        id="faq-test"
+        eyebrow="FAQ"
+        title1="Questions"
+        items={COPY.fr.resellers.faq.slice(0, 1)}
+      />,
+    )
+    expect(html).toContain('<details')
+    expect(html).toContain(COPY.fr.resellers.faq[0].answer)
   })
 
   it('shows the contact page in the nav and no longer renders WhatsApp links', () => {

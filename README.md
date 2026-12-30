@@ -297,39 +297,12 @@ build.
 
 ## Notifications des nouvelles demandes
 
-Deux canaux préviennent l’équipe lorsqu’un client envoie une commande ou une
-demande d’information :
-
-- **Tableau de bord** (`/dashboard`) : tant que la page est ouverte, elle
-  vérifie les nouvelles demandes toutes les 15 secondes (et au retour sur
-  l’onglet). Une bannière, un son et — après un clic sur « Activer les alertes
-  navigateur » — une notification du navigateur signalent chaque nouvelle
-  demande. Aucune configuration Supabase n’est requise.
-- **E-mail** : la fonction Edge `supabase/functions/notify-request` envoie un
-  e-mail à `sealsi.contact@gmail.com` via [Resend](https://resend.com) à
-  chaque insertion dans `public.requests`.
-
-Mise en place de l’e-mail (une seule fois) :
-
-1. Créer un compte Resend (avec `sealsi.contact@gmail.com`) et une clé API.
-   Sans domaine vérifié, l’expéditeur par défaut `SEALSI <onboarding@resend.dev>`
-   fonctionne pour l’adresse du compte Resend. Pour envoyer depuis
-   `contact@sealsi.com`, vérifier le domaine puis définir `NOTIFY_FROM`.
-2. Déployer la fonction et enregistrer les secrets (CLI Supabase) :
-   ```bash
-   supabase functions deploy notify-request
-   supabase secrets set RESEND_API_KEY=re_xxx
-   # optionnel : NOTIFY_FROM="SEALSI <contact@sealsi.com>" NOTIFY_EMAIL=autre@exemple.com
-   ```
-3. Dans le tableau de bord Supabase : **Database → Webhooks → Create a new
-   webhook** : table `requests`, événement `Insert`, type **Supabase Edge
-   Function**, fonction `notify-request`. Laisser Supabase ajouter l’en-tête
-   d’autorisation (la fonction conserve la vérification JWT par défaut).
-4. Tester en envoyant une demande depuis le site : l’e-mail doit arriver sur
-   `sealsi.contact@gmail.com`.
-
-Ne jamais mettre la clé Resend dans une variable `VITE_*` ni dans le dépôt :
-elle reste un secret de la fonction Edge.
+Le **tableau de bord** (`/dashboard`) prévient l’équipe lorsqu’un client envoie
+une commande ou une demande d’information : tant que la page est ouverte, elle
+vérifie les nouvelles demandes toutes les 15 secondes (et au retour sur
+l’onglet). Une bannière, un son et — après un clic sur « Activer les alertes
+navigateur » — une notification du navigateur signalent chaque nouvelle
+demande. Aucune configuration supplémentaire n’est requise.
 
 ## Images
 
@@ -393,13 +366,15 @@ Le site est prêt à être indexé :
   absolue `1200 × 630` et un texte alternatif localisé
 - `scripts/seo-prerender.ts` génère, à la fin du build, un fichier HTML statique
   par route (`dist/**/index.html`) et `dist/404.html`, avec le bon `lang` /
-  `dir`, le titre, la description, le canonical, les `hreflang` et le JSON-LD
-- le JSON-LD `Organization` / `WebSite` / `Product` vient de
-  `src/seo/meta.ts` (partagé entre le build et `App.tsx`), avec `inLanguage` et
-  `url` qui suivent la langue
+  `dir`, le titre, la description, le canonical, les `hreflang`, le JSON-LD et
+  le corps complet de la page rendu dans `#root` (`src/prerender.tsx`)
+- le JSON-LD `Organization` / `WebSite` / `Product` / `FAQPage` /
+  `BreadcrumbList` vient de `src/seo/meta.ts` (partagé entre le build et
+  `App.tsx`), avec `inLanguage` et `url` qui suivent la langue
 - `public/robots.txt` : `Allow: /` et déclaration du sitemap
-- `public/sitemap.xml` : chaque page indexable en version FR et `/ar`, avec les
-  liens `xhtml:link` réciproques ; `/contact` y figure, `/dashboard` non
+- `public/sitemap.xml` (et `dist/sitemap.xml`) est généré automatiquement depuis
+  `INDEXABLE_PAGES` : chaque page indexable en version FR et `/ar`, avec les
+  liens `xhtml:link` réciproques et sans `lastmod` manuel ; `/dashboard` non
 - `/dashboard` et `/ar/dashboard` sont prérendus en `noindex, follow` et
   masqués de la navigation publique ; `/selection` et la 404 restent également
   en `noindex, follow`
@@ -414,7 +389,8 @@ légales, puis vérifiez le sitemap dans la Search Console.
 
 - Lien d’évitement vers le contenu principal
 - Vrais liens et boutons, navigation clavier complète
-- Focus visible, `aria-current`, `aria-expanded`, `aria-pressed` sur FR / AR
+- Focus visible, `aria-current`, `aria-expanded` et sélecteur de langue en vrais
+  liens `hreflang` sur FR / AR
 - Labels explicites, `aria-invalid` et `aria-describedby` sur les erreurs
 - Erreurs annoncées avec `role="alert"`
 - `<dialog>` native pour la confirmation ou l’erreur d’envoi d’une demande
@@ -437,7 +413,8 @@ Des fichiers prêts à l’emploi sont fournis :
 - `vercel.json` pour Vercel
 
 Ils ne contiennent que les redirections permanentes des anciennes URL
-(`/selection`, `/lessive/oceanic-5l` et leurs équivalents `/ar`).
+(`/selection` → `/demande` et `/lessive/oceanic-5l` →
+`/produits/oceanic-scent-5l`, avec leurs équivalents `/ar`).
 
 Exemple Nginx :
 

@@ -1,17 +1,15 @@
 type PackshotProps = {
   className?: string
   priority?: boolean
-  alt?: string
+  /** Localized alternative text; pass an empty string when decorative. */
+  alt: string
   sizes?: string
 }
-
-const PACKSHOT_ALT =
-  'Bouteille SEALSI Oceanic Scent 5 litres, bleue avec bouchon doré et étiquette étoile'
 
 export function Packshot({
   className,
   priority = false,
-  alt = PACKSHOT_ALT,
+  alt,
   sizes,
 }: PackshotProps) {
   return (

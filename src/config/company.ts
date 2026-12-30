@@ -25,6 +25,7 @@ export const CONTACT = {
   email: 'sealsi.contact@gmail.com',
   phoneDisplay: '+212 730 804 136',
   phoneHref: 'tel:+212730804136',
+  whatsappUrl: 'https://wa.me/212730804136',
 } as const
 
 export const LEGAL = {
@@ -40,6 +41,27 @@ export const LEGAL = {
   hostPhone: '[À COMPLÉTER — téléphone de l’hébergeur]',
   mediator: '[À COMPLÉTER — médiateur de la consommation]',
 } as const
+
+/**
+ * Optional organization facts for the Organization JSON-LD node.
+ * Fill only with confirmed information before launch; empty values are omitted
+ * from the generated schema instead of being invented.
+ */
+export const ORGANIZATION: {
+  /** Full postal address, or a schema.org PostalAddress object. */
+  address: string
+  /** Countries, regions or cities served, e.g. ["Maroc"]. */
+  areaServed: string[]
+  /** Short factual description of the company. */
+  description: string
+  /** Official social/profile URLs. */
+  sameAs: string[]
+} = {
+  address: '',
+  areaServed: [],
+  description: '',
+  sameAs: [],
+}
 
 export const COMMERCE = {
   /** No price, payment or stock promise is displayed publicly. */

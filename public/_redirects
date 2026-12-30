@@ -4,5 +4,5 @@
 
 /selection            /demande            301
 /ar/selection         /ar/demande         301
-/lessive/oceanic-5l   /                   301
-/ar/lessive/oceanic-5l /ar                301
+/lessive/oceanic-5l   /produits/oceanic-scent-5l    301
+/ar/lessive/oceanic-5l /ar/produits/oceanic-scent-5l 301

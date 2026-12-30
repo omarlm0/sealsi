@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import type { PageId } from '../data/site'
+import { href } from '../data/site'
+import type { Lang, PageId } from '../data/site'
 import { useLanguage } from '../i18n/LanguageContext'
 import { Icon } from './Icon'
 import { Logo } from './Logo'
@@ -8,6 +9,43 @@ type HeaderProps = {
   page: PageId
   dark?: boolean
   onNavigate: (page: PageId, section?: string) => void
+}
+
+function LangLink({
+  target,
+  active,
+  first,
+  page,
+  onSwitch,
+}: {
+  target: Lang
+  active: boolean
+  first: boolean
+  page: PageId
+  onSwitch: (lang: Lang) => void
+}) {
+  return (
+    <>
+      {first ? null : (
+        <span className="lang-separator" aria-hidden="true">
+          /
+        </span>
+      )}
+      <a
+        href={href(page, undefined, target)}
+        hrefLang={target}
+        lang={target}
+        aria-current={active ? 'true' : undefined}
+        onClick={(event) => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+          event.preventDefault()
+          onSwitch(target)
+        }}
+      >
+        {target.toUpperCase()}
+      </a>
+    </>
+  )
 }
 
 export function Header({ page, dark = false, onNavigate }: HeaderProps) {
@@ -38,31 +76,19 @@ export function Header({ page, dark = false, onNavigate }: HeaderProps) {
 
   const languageSwitch = (
     <div className="header-language" role="group" aria-label={c.header.languageAria}>
-      <button
-        type="button"
-        lang="fr"
-        aria-pressed={lang === 'fr'}
-        onClick={() => {
-          setMenuOpen(false)
-          setLang('fr')
-        }}
-      >
-        FR
-      </button>
-      <span className="lang-separator" aria-hidden="true">
-        /
-      </span>
-      <button
-        type="button"
-        lang="ar"
-        aria-pressed={lang === 'ar'}
-        onClick={() => {
-          setMenuOpen(false)
-          setLang('ar')
-        }}
-      >
-        AR
-      </button>
+      {(['fr', 'ar'] as const satisfies readonly Lang[]).map((target, index) => (
+        <LangLink
+          key={target}
+          target={target}
+          active={lang === target}
+          first={index === 0}
+          page={page}
+          onSwitch={(next) => {
+            setMenuOpen(false)
+            setLang(next)
+          }}
+        />
+      ))}
     </div>
   )
 

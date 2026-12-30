@@ -339,7 +339,10 @@ export function createSupabaseClient(options: SupabaseClientOptions) {
   }
 }
 
-const env = import.meta.env
+// `import.meta.env` exists in the Vite client bundle and tests, but not when
+// the module is evaluated by the Node-based build-time prerenderer.
+const env =
+  (import.meta as ImportMeta & { env?: Record<string, string | undefined> }).env ?? {}
 
 export const SUPABASE_URL = (env.VITE_SUPABASE_URL ?? '').trim().replace(/\/+$/, '')
 export const SUPABASE_ANON_KEY = (env.VITE_SUPABASE_ANON_KEY ?? '').trim()

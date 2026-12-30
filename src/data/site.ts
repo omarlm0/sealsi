@@ -25,6 +25,8 @@ export type Lang = 'fr' | 'ar'
 
 export type PageId =
   | 'accueil'
+  | 'produit'
+  | 'faq'
   | 'selection'
   | 'demande'
   | 'revendeurs'
@@ -55,6 +57,8 @@ export function isLegalPage(page: PageId): page is LegalPageId {
 
 export const PATHS: Record<PageId, string> = {
   accueil: '/',
+  produit: '/produits/oceanic-scent-5l',
+  faq: '/faq',
   selection: '/selection',
   demande: '/demande',
   revendeurs: '/revendeurs',
@@ -118,9 +122,9 @@ export function parseLocation(location: { pathname: string; hash: string }): Rou
   const { lang, path } = stripLangPrefix(rawPath)
   const section = decode(location.hash.replace(/^#/, '')) || null
 
-  // Legacy route: /lessive/oceanic-5l redirects to home
+  // Legacy route: /lessive/oceanic-5l redirects to the product details page
   if (path === '/lessive/oceanic-5l') {
-    return { page: 'accueil', section, lang }
+    return { page: 'produit', section, lang }
   }
 
   return {

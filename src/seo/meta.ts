@@ -1,4 +1,4 @@
-import { CONTACT, SITE, absoluteUrl } from '../config/company.ts'
+import { CONTACT, ORGANIZATION, SITE, absoluteUrl } from '../config/company.ts'
 import { COPY } from '../i18n/copy.ts'
 import { PRODUCT, href, withLang } from '../data/site.ts'
 import type { Lang, PageId } from '../data/site.ts'
@@ -11,6 +11,8 @@ import type { Lang, PageId } from '../data/site.ts'
 
 export const INDEXABLE_PAGES: readonly PageId[] = [
   'accueil',
+  'produit',
+  'faq',
   'demande',
   'revendeurs',
   'professionnels',
@@ -44,6 +46,7 @@ export type RouteMeta = {
 function isCommercialPage(page: PageId): boolean {
   return (
     page === 'accueil' ||
+    page === 'produit' ||
     page === 'demande' ||
     page === 'selection' ||
     page === 'revendeurs' ||
@@ -53,6 +56,78 @@ function isCommercialPage(page: PageId): boolean {
   )
 }
 
+const PLACEHOLDER_MARKER = 'À COMPLÉTER'
+
+function confirmedText(value: string): string | null {
+  const trimmed = value.trim()
+  return trimmed && !trimmed.includes(PLACEHOLDER_MARKER) ? trimmed : null
+}
+
+/** Builds the FAQPage node from the visible FAQ copy of a route. */
+function faqItemsFor(page: PageId, lang: Lang) {
+  const copy = COPY[lang]
+  if (page === 'faq') return [...copy.resellers.faq, ...copy.pros.faq]
+  if (page === 'revendeurs') return copy.resellers.faq
+  if (page === 'professionnels') return copy.pros.faq
+  return []
+}
+
+function breadcrumbNode(page: PageId, lang: Lang, canonical: string): Record<string, unknown> | null {
+  if (page === 'accueil' || page === 'selection' || page === 'introuvable') return null
+  const copy = COPY[lang]
+  const homeItem = absoluteUrl(href('accueil', undefined, lang))
+  const items: Array<{ name: string; item: string }> = [
+    { name: copy.common.home, item: homeItem },
+  ]
+
+  const parentPage: PageId | null =
+    page === 'professionnels-infos'
+      ? 'professionnels'
+      : page === 'revendeurs-infos'
+        ? 'revendeurs'
+        : null
+
+  if (parentPage) {
+    const parentLabel =
+      copy.nav.find((item) => item.page === parentPage)?.label ??
+      copy.infoRequest.breadcrumbCurrent
+    items.push({
+      name: parentLabel,
+      item: absoluteUrl(href(parentPage, undefined, lang)),
+    })
+  }
+
+  const currentLabel =
+    page === 'produit'
+      ? copy.product.breadcrumbCurrent
+      : page === 'faq'
+        ? copy.faq.breadcrumbCurrent
+        : page === 'demande'
+          ? copy.request.breadcrumbCurrent
+          : page === 'revendeurs' || page === 'professionnels'
+            ? (copy.nav.find((item) => item.page === page)?.label ?? copy.common.home)
+            : page === 'professionnels-infos' || page === 'revendeurs-infos'
+              ? copy.infoRequest.breadcrumbCurrent
+              : page === 'contact'
+                ? copy.contact.breadcrumbCurrent
+                : page === 'dashboard'
+                  ? copy.dashboard.breadcrumbCurrent
+                  : copy.legal.docs[page].title
+
+  items.push({ name: currentLabel, item: canonical })
+
+  return {
+    '@type': 'BreadcrumbList',
+    '@id': `${canonical}#breadcrumb`,
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: item.item,
+    })),
+  }
+}
+
 export function buildSchema(
   page: PageId,
   lang: Lang,
@@ -60,24 +135,40 @@ export function buildSchema(
   canonical: string,
 ): Record<string, unknown> {
   const inLanguage = lang === 'ar' ? 'ar' : 'fr'
+  const organization: Record<string, unknown> = {
+    '@type': 'Organization',
+    '@id': `${SITE.url}/#organization`,
+    name: SITE.name,
+    url: `${SITE.url}/`,
+    logo: absoluteUrl('/assets/sealsi-logo-navy.png'),
+    email: CONTACT.email,
+    telephone: CONTACT.phoneDisplay,
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        telephone: CONTACT.phoneDisplay,
+        contactType: 'sales',
+        availableLanguage: ['fr', 'ar'],
+      },
+    ],
+  }
+
+  const orgDescription = confirmedText(ORGANIZATION.description)
+  if (orgDescription) organization.description = orgDescription
+  const orgAddress = confirmedText(ORGANIZATION.address)
+  if (orgAddress) organization.address = orgAddress
+  const areaServed = ORGANIZATION.areaServed
+    .map((value) => confirmedText(value))
+    .filter((value): value is string => Boolean(value))
+  if (areaServed.length === 1) organization.areaServed = areaServed[0]
+  else if (areaServed.length > 1) organization.areaServed = areaServed
+  const sameAs = ORGANIZATION.sameAs
+    .map((value) => value.trim())
+    .filter((value) => /^https?:\/\//i.test(value))
+  if (sameAs.length > 0) organization.sameAs = sameAs
+
   const graph: Array<Record<string, unknown>> = [
-    {
-      '@type': 'Organization',
-      '@id': `${SITE.url}/#organization`,
-      name: SITE.name,
-      url: `${SITE.url}/`,
-      logo: absoluteUrl('/assets/sealsi-logo-navy.png'),
-      email: CONTACT.email,
-      telephone: CONTACT.phoneDisplay,
-      contactPoint: [
-        {
-          '@type': 'ContactPoint',
-          telephone: CONTACT.phoneDisplay,
-          contactType: 'sales',
-          availableLanguage: ['fr', 'ar'],
-        },
-      ],
-    },
+    organization,
     {
       '@type': 'WebSite',
       '@id': `${SITE.url}/#website`,
@@ -89,18 +180,23 @@ export function buildSchema(
   ]
 
   if (isCommercialPage(page)) {
+    const productUrl = absoluteUrl(href('produit', undefined, lang))
     graph.push({
       '@type': 'Product',
-      '@id': `${SITE.url}/#product`,
+      '@id': `${productUrl}#product`,
       name: `${SITE.name} ${PRODUCT.name} ${PRODUCT.volumeL} L`,
       brand: { '@type': 'Brand', name: SITE.name },
       sku: PRODUCT.sku,
       description,
       image: absoluteUrl('/assets/sealsi-oceanic-packshot.webp'),
-      url: canonical,
+      url: productUrl,
       category: lang === 'ar' ? 'سائل غسيل' : 'Lessive liquide',
       additionalProperty: [
-        { '@type': 'PropertyValue', name: 'Volume', value: `${PRODUCT.volumeL} L` },
+        {
+          '@type': 'PropertyValue',
+          name: lang === 'ar' ? 'الحجم' : 'Volume',
+          value: `${PRODUCT.volumeL} L`,
+        },
         {
           '@type': 'PropertyValue',
           name: lang === 'ar' ? 'زجاجات لكل كرتونة' : 'Bouteilles par carton',
@@ -111,9 +207,52 @@ export function buildSchema(
           name: lang === 'ar' ? 'لترات لكل كرتونة' : 'Litres par carton',
           value: `${PRODUCT.litresPerCarton} L`,
         },
+        {
+          '@type': 'PropertyValue',
+          name: lang === 'ar' ? 'غسلات لكل زجاجة' : 'Lavages par bouteille',
+          value: String(PRODUCT.washes),
+        },
+        {
+          '@type': 'PropertyValue',
+          name: lang === 'ar' ? 'غسلات لكل كرتونة' : 'Lavages par carton',
+          value: String(PRODUCT.washes * PRODUCT.bottlesPerCarton),
+        },
+        {
+          '@type': 'PropertyValue',
+          name: lang === 'ar' ? 'الجرعة الإرشادية' : 'Dosage indicatif',
+          value: `${PRODUCT.doseMl} ml`,
+        },
+        {
+          '@type': 'PropertyValue',
+          name: lang === 'ar' ? 'الوظائف' : 'Fonctions',
+          value:
+            lang === 'ar'
+              ? '4 في 1: عطر، منظّف، منعّم، ضد البقع'
+              : '4-en-1 : parfum, nettoyant, adoucissant, anti-taches',
+        },
       ],
     })
   }
+
+  const faqItems = faqItemsFor(page, lang)
+  if (faqItems.length > 0) {
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${canonical}#faq`,
+      url: canonical,
+      mainEntity: faqItems.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
+        },
+      })),
+    })
+  }
+
+  const breadcrumbs = breadcrumbNode(page, lang, canonical)
+  if (breadcrumbs) graph.push(breadcrumbs)
 
   return { '@context': 'https://schema.org', '@graph': graph }
 }

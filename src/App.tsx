@@ -1,44 +1,26 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Header } from './components/Header'
 import { Footer } from './components/Footer'
 import { HomePage } from './pages/HomePage'
+import { ProductPage } from './pages/ProductPage'
+import { FaqPage } from './pages/FaqPage'
 import { RequestPage } from './pages/RequestPage'
+import { ResellersPage } from './pages/ResellersPage'
+import { ProfessionalsPage } from './pages/ProfessionalsPage'
+import { InfoRequestPage } from './pages/InfoRequestPage'
+import { LegalPage } from './pages/LegalPage'
+import { ContactPage } from './pages/ContactPage'
+import { DashboardPage } from './pages/DashboardPage'
+import { NotFoundPage } from './pages/NotFoundPage'
 import {
   href,
   isLegalPage,
   parseLocation,
 } from './data/site'
-import type { Lang, PageId } from './data/site'
+import type { Lang, PageId, Route } from './data/site'
 import { buildRouteMeta } from './seo/meta'
 import { readCartons, writeCartons } from './lib/cart'
 import { useLanguage } from './i18n/LanguageContext'
-
-/**
- * Secondary routes are split out of the initial bundle. The homepage and the
- * order flow stay eager so the first paint and the primary conversion path do
- * not wait on a second chunk.
- */
-const ResellersPage = lazy(() =>
-  import('./pages/ResellersPage').then((module) => ({ default: module.ResellersPage })),
-)
-const ProfessionalsPage = lazy(() =>
-  import('./pages/ProfessionalsPage').then((module) => ({ default: module.ProfessionalsPage })),
-)
-const InfoRequestPage = lazy(() =>
-  import('./pages/InfoRequestPage').then((module) => ({ default: module.InfoRequestPage })),
-)
-const LegalPage = lazy(() =>
-  import('./pages/LegalPage').then((module) => ({ default: module.LegalPage })),
-)
-const ContactPage = lazy(() =>
-  import('./pages/ContactPage').then((module) => ({ default: module.ContactPage })),
-)
-const DashboardPage = lazy(() =>
-  import('./pages/DashboardPage').then((module) => ({ default: module.DashboardPage })),
-)
-const NotFoundPage = lazy(() =>
-  import('./pages/NotFoundPage').then((module) => ({ default: module.NotFoundPage })),
-)
 
 function setMeta(selector: string, content: string) {
   const element = document.querySelector<HTMLMetaElement>(selector)
@@ -58,9 +40,8 @@ function setLocalizedLink(selector: string, lang: Lang | 'x-default', value: str
 }
 
 /**
- * Runs after the active page has committed. Keeping it inside the Suspense
- * boundary means a lazy route scrolls to its anchor once it is actually in the
- * DOM, instead of racing the chunk download on `/revendeurs#commande`.
+ * Runs after the active page has committed, scrolling to the requested anchor
+ * or back to the top on route changes.
  */
 function RouteScroll({ page, section }: { page: PageId; section?: string }) {
   useEffect(() => {
@@ -77,10 +58,17 @@ function RouteScroll({ page, section }: { page: PageId; section?: string }) {
   return null
 }
 
-export function App() {
+type AppProps = {
+  /** Fixed route used by the build-time prerenderer; the browser reads the URL. */
+  initialRoute?: Route
+}
+
+export function App({ initialRoute }: AppProps = {}) {
   const { c, lang, setLang, hrefFor } = useLanguage()
-  const [route, setRoute] = useState(() =>
-    parseLocation(typeof window === 'undefined' ? { pathname: '/', hash: '' } : window.location),
+  const [route, setRoute] = useState<Route>(
+    () =>
+      initialRoute ??
+      parseLocation(typeof window === 'undefined' ? { pathname: '/', hash: '' } : window.location),
   )
   const [cartons, setCartons] = useState(() => readCartons())
 
@@ -170,6 +158,10 @@ export function App() {
     }
 
     switch (route.page) {
+      case 'produit':
+        return <ProductPage onNavigate={navigate} />
+      case 'faq':
+        return <FaqPage onNavigate={navigate} />
       case 'selection':
       case 'demande':
         return (
@@ -230,10 +222,8 @@ export function App() {
         onNavigate={navigate}
       />
 
-      <Suspense fallback={<main id="main-content" tabIndex={-1} className="route-loading" aria-busy="true" />}>
-        <RouteScroll page={route.page} section={route.section ?? undefined} />
-        {renderPage()}
-      </Suspense>
+      <RouteScroll page={route.page} section={route.section ?? undefined} />
+      {renderPage()}
 
       <Footer onNavigate={navigate} />
     </div>

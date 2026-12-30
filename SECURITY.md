@@ -38,11 +38,8 @@ URL.
   `VITE_SUPABASE_URL`, update `connect-src` in both files. Verified in
   headless Edge against all FR/AR routes (no CSP or console errors).
 - **Notifications.** The dashboard only reads requests through the
-  authenticated REST API (RLS applies) and polls for new rows while open. The
-  `notify-request` Edge Function is protected by Supabase's default JWT
-  verification; the Resend API key stays in Supabase function secrets, never in
-  `VITE_*` variables or the repo. E-mail notifications contain client personal
-  data and are sent only to the configured team address.
+  authenticated REST API (RLS applies) and polls for new rows while open.
+  Alerts stay in the browser; no client data is sent to a third party.
 - **Supply chain** kept small (no UI/analytics SDKs, self-hosted fonts) plus
   Dependabot for npm and GitHub Actions.
 
@@ -66,9 +63,6 @@ Run these once in the Supabase dashboard (and repeat after any project move):
   `VITE_*` variables, the repo, or chat.
 - Check database backups/PITR and the data region; sign the Supabase DPA if
   required.
-- For e-mail notifications: keep `RESEND_API_KEY` only in Supabase function
-  secrets, verify the sending domain in Resend (SPF/DKIM) before production, and
-  restrict `NOTIFY_EMAIL` to the team inbox.
 
 ## Apply the hardened schema
 

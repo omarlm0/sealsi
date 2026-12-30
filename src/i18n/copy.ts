@@ -28,9 +28,19 @@ export type LegalDocumentCopy = {
 const fr = {
   meta: {
     accueil: {
-      title: 'SEALSI — Le propre. Une vague de fraîcheur.',
+      title: 'SEALSI — Lessive liquide 5 L Oceanic Scent | Grossistes & Hôtels',
       description:
-        'Découvrez SEALSI Oceanic Scent, la lessive liquide 5 L inspirée de l’océan. Format 5 litres, 4 bouteilles par carton, tarif sur confirmation.',
+        'SEALSI Oceanic Scent, lessive liquide 5 L 4-en-1 : 100 lavages par bouteille, 4 bouteilles par carton (20 L). Commandes en volume pour revendeurs, grossistes, hôtels et professionnels. Tarif sur devis.',
+    },
+    produit: {
+      title: 'Oceanic Scent 5 L — Lessive liquide 4-en-1 | SEALSI',
+      description:
+        'Découvrez SEALSI Oceanic Scent 5 L : lessive liquide 4-en-1 (parfum, nettoyant, adoucissant, anti-taches), 100 lavages par bouteille à 50 ml, carton de 4 bouteilles = 20 L. Fiche produit et demande de devis.',
+    },
+    faq: {
+      title: 'Questions fréquentes — SEALSI Oceanic Scent 5 L',
+      description:
+        'Réponses aux questions des revendeurs, grossistes, hôtels et professionnels sur SEALSI Oceanic Scent 5 L : commande minimum, tarifs, livraison, essais et facturation.',
     },
     selection: {
       title: 'Votre commande — SEALSI',
@@ -93,8 +103,10 @@ const fr = {
   },
   nav: [
     { label: 'Accueil', page: 'accueil' as PageId },
+    { label: 'Produit', page: 'produit' as PageId },
     { label: 'Revendeurs', page: 'revendeurs' as PageId },
     { label: 'Demander un devis', page: 'professionnels' as PageId },
+    { label: 'FAQ', page: 'faq' as PageId },
     { label: 'Contact', page: 'contact' as PageId },
   ] as NavItem[],
   header: {
@@ -107,11 +119,13 @@ const fr = {
   },
   skipLink: 'Aller au contenu principal',
   hero: {
-    eyebrow: 'SEALSI / OCEANIC SCENT',
+    eyebrow: 'SEALSI / OCEANIC SCENT 5 L',
+    context: 'SEALSI Oceanic Scent 5 L — lessive liquide 4-en-1.',
     line1: 'Le propre.',
     line2: 'Une vague',
     line3: 'de fraîcheur.',
-    lead: 'La force de l’eau, la douceur du linge. Découvrez l’univers Oceanic de SEALSI.',
+    lead:
+      'SEALSI Oceanic Scent, la lessive liquide 5 L 4-en-1 : 100 lavages par bouteille et 4 bouteilles par carton (20 L). Pour le linge du quotidien comme pour les commandes en volume des commerces et des hôtels.',
     primary: 'Préparer ma commande',
     secondary: 'Découvrir Oceanic',
     resellers: 'Offre Revendeurs',
@@ -167,6 +181,111 @@ const fr = {
         text: 'Tarif et modalités confirmés avec SEALSI.',
       },
     ],
+    whyEyebrow: 'POURQUOI CHOISIR SEALSI',
+    whyTitle1: 'Une lessive pensée',
+    whyTitle2: 'pour le quotidien et les volumes.',
+    whyLead:
+      'De la formule 4-en-1 au carton de 4 bouteilles de 5 L, chaque détail simplifie le lavage, le stockage et l’approvisionnement.',
+    whyPillars: [
+      {
+        title: '4 fonctions en 1',
+        text: 'Parfum, nettoyant, adoucissant et anti-taches dans une seule lessive liquide.',
+      },
+      {
+        title: '100 lavages par bouteille',
+        text: 'Un format 5 L concentré, avec un dosage indicatif de 50 ml par lavage.',
+      },
+      {
+        title: 'Un carton lisible : 4 × 5 L',
+        text: '20 litres par carton, faciles à stocker et à répartir en rayon ou en réserve.',
+      },
+      {
+        title: 'Un interlocuteur direct',
+        text: 'Tarif, disponibilité et livraison confirmés avec SEALSI avant toute commande.',
+      },
+    ],
+    whyProduct: 'Voir la fiche produit',
+    whyFaq: 'Consulter les questions fréquentes',
+  },
+  product: {
+    breadcrumbCurrent: 'Oceanic Scent 5 L',
+    eyebrow: 'FICHE PRODUIT / OCEANIC SCENT 5 L',
+    title: 'Oceanic Scent 5 L',
+    titleLine2: 'La lessive liquide 4-en-1.',
+    lead:
+      'Un parfum marin, une propreté profonde et une touche de douceur dans un seul format 5 L. Pensée pour le linge du quotidien comme pour les commandes en volume, SEALSI Oceanic Scent réunit quatre fonctions essentielles dans chaque lavage.',
+    meta: ['5 L par bouteille', '100 lavages par bouteille*', 'Formule 4 en 1'],
+    footnote: `Dosage indicatif : ${PRODUCT.doseMl} ml par lavage, selon la charge du linge et la dureté de l’eau.`,
+    primaryCta: 'Préparer ma demande',
+    secondaryCta: 'Offre Revendeurs',
+    prosCta: 'Devis hôtels & professionnels',
+    specsEyebrow: 'CARACTÉRISTIQUES',
+    specsTitle: 'Le format 5 L en un coup d’œil.',
+    specsLead:
+      'Des informations simples et vérifiables pour préparer votre commande ou votre réassort.',
+    specs: [
+      { label: 'Format bouteille', value: '5 L' },
+      { label: 'Conditionnement', value: 'Carton de 4 bouteilles' },
+      { label: 'Volume par carton', value: '20 L' },
+      { label: 'Rendement', value: '100 lavages par bouteille' },
+      { label: 'Rendement par carton', value: '400 lavages par carton' },
+      { label: 'Dosage indicatif', value: '50 ml par lavage' },
+    ],
+    dosageEyebrow: 'DOSAGE & UTILISATION',
+    dosageTitle: 'Un dosage simple, un linge soigné.',
+    dosageLead:
+      'Le dosage indicatif est de 50 ml par lavage. Une bouteille de 5 L permet ainsi jusqu’à 100 lavages, et un carton de 4 bouteilles jusqu’à 400 lavages. Ajustez la dose à la charge de linge et à la dureté de l’eau, en suivant les indications de l’emballage.',
+    dosageSteps: [
+      {
+        title: 'Dose indicative',
+        text: '50 ml par lavage pour un rendement pouvant atteindre 100 lavages par bouteille.',
+      },
+      {
+        title: 'Selon votre linge',
+        text: 'Adaptez la quantité à la charge, au degré de salissure et à la dureté de l’eau.',
+      },
+      {
+        title: 'Machines & lavage',
+        text: 'Formule liquide soluble, adaptée aux lave-linges ménagers et professionnels.',
+      },
+    ],
+    dosageAlt:
+      'Bouteille SEALSI Oceanic Scent 5 L présentée sur un halo océanique',
+    packagingEyebrow: 'CONDITIONNEMENT',
+    packagingTitle: 'Le carton de 4 × 5 L, pensé pour le stockage.',
+    packagingLead:
+      'Chaque carton réunit 4 bouteilles de 5 L, soit 20 litres et jusqu’à 400 lavages. Un format clair à ranger en réserve, à présenter en rayon ou à prévoir pour un établissement.',
+    packagingPoints: [
+      '1 carton = 4 bouteilles de 5 L = 20 L',
+      'Jusqu’à 400 lavages par carton (base 50 ml par lavage)',
+      'Des bouteilles de 5 L faciles à repérer et à stocker',
+      'Tarif et modalités de livraison confirmés avec SEALSI',
+    ],
+    whyEyebrow: 'POURQUOI CHOISIR SEALSI',
+    whyTitle: 'La qualité du détail, sans complication.',
+    whyLead:
+      'SEALSI Oceanic Scent associe une formule 4-en-1 à un format généreux et à un approvisionnement sur devis, pour les particuliers comme pour les professionnels.',
+    whyItems: [
+      {
+        title: 'Formule 4-en-1',
+        text: 'Parfum, nettoyant, adoucissant et anti-taches réunis dans chaque lavage.',
+      },
+      {
+        title: 'Rendement généreux',
+        text: '100 lavages par bouteille avec un dosage indicatif de 50 ml.',
+      },
+      {
+        title: 'Signature marine',
+        text: 'Un parfum inspiré de l’océan qui accompagne le linge au quotidien.',
+      },
+      {
+        title: 'Approvisionnement flexible',
+        text: 'De 1 carton pour découvrir aux volumes adaptés aux commerces et établissements.',
+      },
+    ],
+    usageNote:
+      'Respectez l’étiquette du produit et les instructions de votre appareil. Les informations détaillées sur la composition et les précautions figurent sur l’emballage.',
+    faqLink: 'Voir les questions fréquentes',
   },
   request: {
     breadcrumbAria: 'Fil d’Ariane',
@@ -424,6 +543,25 @@ const fr = {
       },
     ],
   },
+  faq: {
+    breadcrumbCurrent: 'Questions fréquentes',
+    eyebrow: 'FAQ / SEALSI OCEANIC SCENT 5 L',
+    title: 'Vos questions, nos réponses.',
+    lead:
+      'Commande minimum, tarifs, livraison, essais ou facturation : retrouvez les réponses aux questions les plus fréquentes des revendeurs, des hôtels et des professionnels.',
+    resellersEyebrow: 'REVENDEURS & GROSSISTES',
+    resellersTitle: 'Avant votre première commande.',
+    professionalsEyebrow: 'HÔTELS & PROFESSIONNELS',
+    professionalsTitle: 'Pour vos exigences d’exploitation.',
+    productTitle: 'Envie d’en savoir plus sur le produit ?',
+    productText:
+      'Format 5 L, formule 4-en-1, dosage indicatif et conditionnement par carton de 4 bouteilles : la fiche produit réunit l’essentiel.',
+    productLink: 'Voir la fiche Oceanic Scent 5 L',
+    quoteTitle: 'Un besoin précis en volume ?',
+    quoteText:
+      'Préparez votre demande de devis : nous confirmons avec vous le tarif, la disponibilité et la livraison.',
+    quoteLink: 'Préparer ma demande',
+  },
   notFound: {
     eyebrow: 'ERREUR 404',
     title: 'Cette page a pris le large.',
@@ -443,12 +581,13 @@ const fr = {
     order: 'Commander',
     contact: 'Restons en contact',
     contactIntro: 'Votre projet commence par une conversation.',
-    oceanic: 'Oceanic Scent',
+    oceanic: 'Oceanic Scent 5 L',
     universe: 'Notre univers',
-    orderLink: 'Préparer ma commande',
+    orderLink: 'Préparer ma demande',
     reseller: 'Offre Revendeurs',
     pros: 'Hôtels & Professionnels',
     faq: 'Questions fréquentes',
+    whatsapp: 'Écrire sur WhatsApp',
     write: 'Nous contacter',
     rights: '© 2026 SEALSI. Tous droits réservés.',
     mentions: 'Mentions légales',
@@ -814,9 +953,19 @@ export type Copy = typeof fr
 const ar: Copy = {
   meta: {
     accueil: {
-      title: 'SEALSI — النقاء. موجة من الانتعاش.',
+      title: 'SEALSI — سائل غسيل 5 لتر Oceanic Scent | للموزعين والفنادق',
       description:
-        'اكتشف SEALSI Oceanic Scent، سائل الغسيل 5 لترات المستوحى من المحيط. حجم 5 لترات، 4 زجاجات لكل كرتونة، والسعر عند التأكيد.',
+        'اكتشف SEALSI Oceanic Scent، سائل غسيل 5 لتر بتقنية 4 في 1: 100 غسلة لكل زجاجة، 4 زجاجات في الكرتونة (20 لترًا). طلبات بالجملة للموزعين والفنادق والمحترفين. السعر حسب العرض.',
+    },
+    produit: {
+      title: 'Oceanic Scent 5 لتر — سائل غسيل 4 في 1 | SEALSI',
+      description:
+        'تعرّف على SEALSI Oceanic Scent 5 لتر: سائل غسيل 4 في 1 (عطر، منظّف، منعّم، ضد البقع)، 100 غسلة للزجاجة بجرعة 50 مل، كرتونة من 4 زجاجات = 20 لترًا. المواصفات وطلب العرض.',
+    },
+    faq: {
+      title: 'الأسئلة الشائعة — SEALSI Oceanic Scent 5 لتر',
+      description:
+        'إجابات لأسئلة الموزعين والفنادق والمحترفين حول SEALSI Oceanic Scent 5 لتر: الحد الأدنى للطلب، الأسعار، التوصيل، التجربة والفوترة.',
     },
     selection: {
       title: 'طلبك — SEALSI',
@@ -877,8 +1026,10 @@ const ar: Copy = {
   },
   nav: [
     { label: 'الرئيسية', page: 'accueil' as PageId },
+    { label: 'المنتج', page: 'produit' as PageId },
     { label: 'الموزعون', page: 'revendeurs' as PageId },
     { label: 'اطلب عرض سعر', page: 'professionnels' as PageId },
+    { label: 'الأسئلة الشائعة', page: 'faq' as PageId },
     { label: 'اتصل بنا', page: 'contact' as PageId },
   ] as NavItem[],
   header: {
@@ -891,11 +1042,13 @@ const ar: Copy = {
   },
   skipLink: 'انتقل إلى المحتوى الرئيسي',
   hero: {
-    eyebrow: 'SEALSI / OCEANIC SCENT',
+    eyebrow: 'SEALSI / OCEANIC SCENT 5 لترات',
+    context: 'SEALSI Oceanic Scent 5 لترات — سائل غسيل 4 في 1.',
     line1: 'النقاء.',
     line2: 'موجة من',
     line3: 'الانتعاش.',
-    lead: 'قوة الماء، ونعومة الغسيل. اكتشف عالم Oceanic من SEALSI.',
+    lead:
+      'SEALSI Oceanic Scent، سائل الغسيل 5 لترات 4 في 1: 100 غسلة لكل زجاجة و4 زجاجات في الكرتونة (20 لترًا). للغسيل اليومي وللطلبات بالكميات الكبيرة للمحلات والفنادق.',
     primary: 'حضّر طلبي',
     secondary: 'اكتشف Oceanic',
     resellers: 'عرض الموزعين',
@@ -949,6 +1102,110 @@ const ar: Copy = {
         text: 'يُؤكَّد السعر والشروط مع SEALSI.',
       },
     ],
+    whyEyebrow: 'لماذا تختار SEALSI',
+    whyTitle1: 'سائل غسيل مصمم',
+    whyTitle2: 'لليومي والكميات الكبيرة.',
+    whyLead:
+      'من تركيبة 4 في 1 إلى كرتونة 4 زجاجات سعة 5 لترات، كل تفصيل يسهّل الغسل والتخزين والتموين.',
+    whyPillars: [
+      {
+        title: '4 وظائف في 1',
+        text: 'عطر ومنظّف ومنعّم وضد البقع في سائل غسيل واحد.',
+      },
+      {
+        title: '100 غسلة لكل زجاجة',
+        text: 'عبوة 5 لترات بتركيز مناسب وجرعة إرشادية 50 مل لكل غسلة.',
+      },
+      {
+        title: 'كرتونة واضحة: 4 × 5 لترات',
+        text: '20 لترًا في كل كرتونة يسهل تخزينها وتوزيعها في الرف أو المستودع.',
+      },
+      {
+        title: 'تواصل مباشر',
+        text: 'السعر والتوفر والتوصيل تُؤكَّد مع SEALSI قبل أي طلب.',
+      },
+    ],
+    whyProduct: 'اطّلع على بطاقة المنتج',
+    whyFaq: 'تصفّح الأسئلة الشائعة',
+  },
+  product: {
+    breadcrumbCurrent: 'Oceanic Scent 5 لتر',
+    eyebrow: 'بطاقة المنتج / OCEANIC SCENT 5 لتر',
+    title: 'Oceanic Scent 5 لتر',
+    titleLine2: 'سائل الغسيل 4 في 1.',
+    lead:
+      'عطر بحري ونظافة عميقة ولمسة نعومة في عبوة واحدة سعة 5 لترات. صُمم SEALSI Oceanic Scent للغسيل اليومي وللطلبات بالكميات الكبيرة، ويجمع أربع وظائف أساسية في كل غسلة.',
+    meta: ['5 لترات للزجاجة', '100 غسلة للزجاجة*', 'تركيبة 4 في 1'],
+    footnote: `جرعة إرشادية: ${PRODUCT.doseMl} مل لكل غسلة، حسب كمية الغسيل وعُسر الماء.`,
+    primaryCta: 'حضّر طلبي',
+    secondaryCta: 'عرض الموزعين',
+    prosCta: 'عرض أسعار الفنادق والمحترفين',
+    specsEyebrow: 'المواصفات',
+    specsTitle: 'عبوة 5 لترات في لمحة.',
+    specsLead: 'معلومات واضحة لتحضير طلبك أو إعادة التموين.',
+    specs: [
+      { label: 'حجم الزجاجة', value: '5 لترات' },
+      { label: 'التعبئة', value: 'كرتونة من 4 زجاجات' },
+      { label: 'الحجم لكل كرتونة', value: '20 لترًا' },
+      { label: 'المردود', value: '100 غسلة لكل زجاجة' },
+      { label: 'المردود لكل كرتونة', value: '400 غسلة لكل كرتونة' },
+      { label: 'الجرعة الإرشادية', value: '50 مل لكل غسلة' },
+    ],
+    dosageEyebrow: 'الجرعة والاستعمال',
+    dosageTitle: 'جرعة بسيطة وعناية بالغسيل.',
+    dosageLead:
+      'الجرعة الإرشادية هي 50 مل لكل غسلة. تتيح زجاجة 5 لترات حتى 100 غسلة، وتتيح كرتونة 4 زجاجات حتى 400 غسلة. عدّل الجرعة حسب كمية الغسيل وعُسر الماء، مع اتباع إرشادات العبوة.',
+    dosageSteps: [
+      {
+        title: 'جرعة إرشادية',
+        text: '50 مل لكل غسلة لمردود يصل إلى 100 غسلة للزجاجة.',
+      },
+      {
+        title: 'حسب غسيلك',
+        text: 'عدّل الكمية حسب الحمل ودرجة الاتساخ وعُسر الماء.',
+      },
+      {
+        title: 'الغسالات والغسل',
+        text: 'تركيبة سائلة قابلة للذوبان تناسب الغسالات المنزلية والمهنية.',
+      },
+    ],
+    dosageAlt:
+      'زجاجة SEALSI Oceanic Scent 5 لترات معروضة على هالة بحرية',
+    packagingEyebrow: 'التعبئة',
+    packagingTitle: 'كرتونة 4 × 5 لترات، مهيأة للتخزين.',
+    packagingLead:
+      'تضم كل كرتونة 4 زجاجات سعة 5 لترات، أي 20 لترًا وحتى 400 غسلة. تغليف واضح للتخزين في المستودع أو العرض في الرف أو التموين للمؤسسات.',
+    packagingPoints: [
+      'كرتونة واحدة = 4 زجاجات سعة 5 لترات = 20 لترًا',
+      'حتى 400 غسلة لكل كرتونة (على أساس 50 مل لكل غسلة)',
+      'زجاجات سعة 5 لترات يسهل تمييزها وتخزينها',
+      'السعر وشروط التوصيل تُؤكَّد مع SEALSI',
+    ],
+    whyEyebrow: 'لماذا تختار SEALSI',
+    whyTitle: 'جودة في التفاصيل، بلا تعقيد.',
+    whyLead:
+      'يجمع SEALSI Oceanic Scent بين تركيبة 4 في 1 وحجم كبير وتزويد حسب العرض، للأفراد والمحترفين على حد سواء.',
+    whyItems: [
+      {
+        title: 'تركيبة 4 في 1',
+        text: 'عطر ومنظّف ومنعّم وضد البقع في كل غسلة.',
+      },
+      {
+        title: 'مردود كبير',
+        text: '100 غسلة لكل زجاجة بجرعة إرشادية قدرها 50 مل.',
+      },
+      {
+        title: 'توقيع بحري',
+        text: 'عطر مستوحى من المحيط يرافق الغسيل اليومي.',
+      },
+      {
+        title: 'تزويد مرن',
+        text: 'من كرتونة واحدة للتجربة إلى كميات تناسب المحلات والمؤسسات.',
+      },
+    ],
+    usageNote:
+      'اتبع ملصق المنتج وتعليمات الجهاز. ترد المعلومات التفصيلية حول المكوّنات والاحتياطات على العبوة.',
+    faqLink: 'اطّلع على الأسئلة الشائعة',
   },
   request: {
     breadcrumbAria: 'مسار التنقل',
@@ -1194,6 +1451,25 @@ const ar: Copy = {
       },
     ],
   },
+  faq: {
+    breadcrumbCurrent: 'الأسئلة الشائعة',
+    eyebrow: 'الأسئلة الشائعة / SEALSI OCEANIC SCENT 5 لتر',
+    title: 'أسئلتكم، وأجوبتنا.',
+    lead:
+      'الحد الأدنى للطلب، الأسعار، التوصيل، التجربة أو الفوترة: تجدون هنا أجوبة عن أكثر الأسئلة شيوعًا لدى الموزعين والفنادق والمحترفين.',
+    resellersEyebrow: 'الموزعون والجملة',
+    resellersTitle: 'قبل طلبيتكم الأولى.',
+    professionalsEyebrow: 'الفنادق والمحترفون',
+    professionalsTitle: 'لمتطلبات نشاطكم.',
+    productTitle: 'تريدون معرفة المزيد عن المنتج؟',
+    productText:
+      'عبوة 5 لترات، تركيبة 4 في 1، جرعة إرشادية وتعبئة في كراتين من 4 زجاجات: بطاقة المنتج تجمع الأساسيات.',
+    productLink: 'اطّلع على بطاقة Oceanic Scent 5 لتر',
+    quoteTitle: 'هل لديكم حاجة محددة بكميات كبيرة؟',
+    quoteText:
+      'حضّروا طلب عرض السعر: نؤكد معكم السعر والتوفر والتوصيل.',
+    quoteLink: 'حضّر طلبي',
+  },
   notFound: {
     eyebrow: 'خطأ 404',
     title: 'هذه الصفحة أبحرت بعيدًا.',
@@ -1213,12 +1489,13 @@ const ar: Copy = {
     order: 'اطلب',
     contact: 'لنبقَ على تواصل',
     contactIntro: 'مشروعك يبدأ بمحادثة.',
-    oceanic: 'Oceanic Scent',
+    oceanic: 'Oceanic Scent 5 لتر',
     universe: 'عالمنا',
-    orderLink: 'حضّر طلبي',
+    orderLink: 'حضّر طلب العرض',
     reseller: 'عرض الموزعين',
     pros: 'الفنادق والمحترفين',
     faq: 'الأسئلة الشائعة',
+    whatsapp: 'راسلنا على واتساب',
     write: 'تواصل معنا',
     rights: '© 2026 SEALSI. جميع الحقوق محفوظة.',
     mentions: 'المعلومات القانونية',

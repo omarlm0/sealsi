@@ -21,6 +21,7 @@ dist-ssr
 # Local working folders (source images, not deployed)
 assets-src
 extracted_assets
+supabase/.temp
 
 # Editor directories and files
 .vscode/*

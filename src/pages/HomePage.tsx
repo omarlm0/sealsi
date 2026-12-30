@@ -45,6 +45,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           <div className="hero-copy">
             <span className="eyebrow">{c.hero.eyebrow}</span>
             <h1>
+              <span className="visually-hidden">{c.hero.context} </span>
               {c.hero.line1}
               <br />
               <em>
@@ -87,7 +88,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <img
               src="/assets/sealsi-oceanic-signature.webp"
               srcSet="/assets/sealsi-oceanic-signature-700.webp 700w, /assets/sealsi-oceanic-signature-1000.webp 1000w, /assets/sealsi-oceanic-signature.webp 1400w"
-              sizes="(max-width: 760px) 90vw, 45vw"
+              sizes="(max-width: 760px) 100vw, (max-width: 1050px) 55vw, 50vw"
               alt={c.home.signatureAlt}
               width={1400}
               height={1078}
@@ -104,7 +105,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               {c.home.signatureTitle2}
             </h2>
             <p>{c.home.signatureLead}</p>
-            <a className="text-link" href={hrefFor('demande')} onClick={go('demande')}>
+            <a className="text-link" href={hrefFor('produit')} onClick={go('produit')}>
               {c.home.signatureLink} <Icon name="arrow" />
             </a>
           </div>
@@ -121,6 +122,43 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </div>
           <div className="product-stage">
             <Packshot alt={c.home.productAlt} sizes="(max-width: 760px) 220px, 270px" />
+          </div>
+        </div>
+      </section>
+
+      <section className="section why-section" aria-labelledby="home-why-title">
+        <div className="wrap">
+          <div className="section-head">
+            <div>
+              <span className="eyebrow">{c.home.whyEyebrow}</span>
+              <h2 id="home-why-title">
+                {c.home.whyTitle1}
+                <br />
+                {c.home.whyTitle2}
+              </h2>
+            </div>
+            <p>{c.home.whyLead}</p>
+          </div>
+
+          <div className="why-grid">
+            {c.home.whyPillars.map((item, index) => (
+              <article className="why-card" key={item.title}>
+                <span className="why-index" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </article>
+            ))}
+          </div>
+
+          <div className="why-actions">
+            <a className="btn btn-primary" href={hrefFor('produit')} onClick={go('produit')}>
+              {c.home.whyProduct} <Icon name="arrow" />
+            </a>
+            <a className="btn btn-outline" href={hrefFor('faq')} onClick={go('faq')}>
+              {c.home.whyFaq}
+            </a>
           </div>
         </div>
       </section>
