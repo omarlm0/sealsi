@@ -16,10 +16,13 @@ import {
 import type { RequestStatus, StoredRequest } from '../lib/requestStore'
 import {
   describeRequest,
+  describeRequestKind,
   findNewRequests,
   playAlertTone,
   requestClientName,
 } from '../lib/dashboardAlerts'
+import { requestAudience } from '../lib/requestAudience'
+import type { RequestAudience } from '../lib/requestAudience'
 import {
   AuthError,
   SupabaseError,
@@ -33,8 +36,10 @@ type DashboardPageProps = {
 }
 
 type StatusFilter = 'all' | RequestStatus
+type CategoryFilter = 'all' | RequestAudience
 
 const STATUSES: RequestStatus[] = ['new', 'confirmed', 'cancelled']
+const CATEGORIES: RequestAudience[] = ['reseller', 'professional', 'individual']
 
 function normalize(value: string): string {
   return value
@@ -104,12 +109,8 @@ function RequestCard({
   }, [copied])
 
   const title = details.name.trim() || details.company.trim() || request.reference
-  const kindLabel =
-    request.kind === 'order'
-      ? d.kindOrder
-      : request.details.audience === 'professional'
-        ? `${d.kindInfo} · ${d.typeLabels.professional}`
-        : `${d.kindInfo} · ${d.typeLabels.reseller}`
+  const audience = requestAudience(request)
+  const kindLabel = describeRequestKind(request, copy)
 
   const copyPhone = async () => {
     try {
@@ -139,7 +140,11 @@ function RequestCard({
     <article className={`request-card status-${request.status}`}>
       <header className="request-card-head">
         <div>
-          <span className="request-kind">{kindLabel}</span>
+          <span
+            className={`request-kind${audience ? ` request-kind-${audience}` : ''}`}
+          >
+            {kindLabel}
+          </span>
           <h2>{title}</h2>
           <p className="request-meta">
             {d.reference} <strong>{request.reference}</strong> · {d.received}{' '}
@@ -295,6 +300,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
   const [loginPassword, setLoginPassword] = useState('')
 
   const [filter, setFilter] = useState<StatusFilter>('all')
+  const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('all')
   const [query, setQuery] = useState('')
   const [newAlerts, setNewAlerts] = useState<StoredRequest[]>([])
   const [notifyPermission, setNotifyPermission] = useState<
@@ -456,6 +462,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
       setAuthError('')
       setAuthNotice('')
       setFilter('all')
+      setCategoryFilter('all')
       setQuery('')
       knownRefs.current = null
       setNewAlerts([])
@@ -510,17 +517,35 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
     [sorted],
   )
 
+  const categoryCounts = useMemo(() => {
+    const counts: Record<RequestAudience, number> = {
+      reseller: 0,
+      professional: 0,
+      individual: 0,
+    }
+    for (const item of sorted) {
+      const audience = requestAudience(item)
+      if (audience) counts[audience] += 1
+    }
+    return counts
+  }, [sorted])
+
   const visible = useMemo(
     () =>
       sorted.filter(
         (item) =>
-          (filter === 'all' || item.status === filter) && matchesQuery(item, query),
+          (filter === 'all' || item.status === filter) &&
+          (categoryFilter === 'all' || requestAudience(item) === categoryFilter) &&
+          matchesQuery(item, query),
       ),
-    [sorted, filter, query],
+    [sorted, filter, categoryFilter, query],
   )
 
   const filterLabel = (value: StatusFilter) =>
     value === 'all' ? d.filterAll : d.statuses[value]
+
+  const categoryLabel = (value: CategoryFilter) =>
+    value === 'all' ? d.categoryAll : d.typeLabels[value]
 
   const handleRefresh = () => {
     if (remote) {
@@ -707,20 +732,42 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
             </div>
 
             <div className="dashboard-toolbar">
-              <div className="dashboard-filters" role="group" aria-label={d.filtersAria}>
-                {(['all', ...STATUSES] as StatusFilter[]).map((value) => {
-                  const count = value === 'all' ? stats.total : stats[value]
-                  return (
-                    <button
-                      key={value}
-                      type="button"
-                      aria-pressed={filter === value}
-                      onClick={() => setFilter(value)}
-                    >
-                      {filterLabel(value)} <span>{count}</span>
-                    </button>
-                  )
-                })}
+              <div className="dashboard-filters-stack">
+                <div className="dashboard-filters" role="group" aria-label={d.filtersAria}>
+                  {(['all', ...STATUSES] as StatusFilter[]).map((value) => {
+                    const count = value === 'all' ? stats.total : stats[value]
+                    return (
+                      <button
+                        key={value}
+                        type="button"
+                        aria-pressed={filter === value}
+                        onClick={() => setFilter(value)}
+                      >
+                        {filterLabel(value)} <span>{count}</span>
+                      </button>
+                    )
+                  })}
+                </div>
+
+                <div
+                  className="dashboard-filters dashboard-filters-category"
+                  role="group"
+                  aria-label={d.categoryFiltersAria}
+                >
+                  {(['all', ...CATEGORIES] as CategoryFilter[]).map((value) => {
+                    const count = value === 'all' ? sorted.length : categoryCounts[value]
+                    return (
+                      <button
+                        key={value}
+                        type="button"
+                        aria-pressed={categoryFilter === value}
+                        onClick={() => setCategoryFilter(value)}
+                      >
+                        {categoryLabel(value)} <span>{count}</span>
+                      </button>
+                    )
+                  })}
+                </div>
               </div>
 
               <div className="dashboard-tools">

@@ -1,4 +1,5 @@
 import type { Copy } from '../i18n/copy'
+import { requestAudience } from './requestAudience'
 import type { StoredRequest } from './requestStore'
 
 /** Returns requests whose reference was not present in the previous snapshot. */
@@ -9,17 +10,21 @@ export function findNewRequests(
   return incoming.filter((request) => !known.has(request.reference))
 }
 
+/** Kind + client profile label shown on dashboard cards and alerts. */
+export function describeRequestKind(request: StoredRequest, copy: Copy): string {
+  const d = copy.dashboard
+  const kind = request.kind === 'order' ? d.kindOrder : d.kindInfo
+  const audience = requestAudience(request)
+  return audience ? `${kind} · ${d.typeLabels[audience]}` : kind
+}
+
 /** Short description used in the in-dashboard banner and browser notification. */
 export function describeRequest(request: StoredRequest, copy: Copy): string {
-  const d = copy.dashboard
+  const kind = describeRequestKind(request, copy)
   if (request.kind === 'order') {
-    return `${d.kindOrder} · ${d.cartons(request.details.cartons)}`
+    return `${kind} · ${copy.dashboard.cartons(request.details.cartons)}`
   }
-  const audience =
-    request.details.audience === 'professional'
-      ? d.typeLabels.professional
-      : d.typeLabels.reseller
-  return `${d.kindInfo} · ${audience}`
+  return kind
 }
 
 export function requestClientName(request: StoredRequest): string {

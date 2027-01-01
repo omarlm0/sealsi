@@ -21,7 +21,7 @@ function order(overrides: Partial<StoredRequest> = {}): StoredRequest {
       cartons: 3,
       bottles: 12,
       litres: 60,
-      type: 'order',
+      type: 'Revendeur',
       name: 'Hôtel Atlas',
       company: '',
       phone: '+212600000000',
@@ -64,11 +64,27 @@ describe('dashboard alerts', () => {
   })
 
   it('builds a readable summary and client name', () => {
-    expect(describeRequest(order(), COPY.fr)).toBe('Commande · 3 cartons')
+    expect(describeRequest(order(), COPY.fr)).toBe(
+      'Commande · Revendeur · 3 cartons',
+    )
     expect(describeRequest(info(), COPY.fr)).toBe('Demande d’information · Revendeur')
     expect(describeRequest(info(), COPY.ar)).not.toBe(describeRequest(info(), COPY.fr))
     expect(requestClientName(order())).toBe('Hôtel Atlas')
     expect(requestClientName(info())).toBe('Épicerie Océan')
+  })
+
+  it('labels quote requests separately from resellers', () => {
+    const quote = order({
+      details: { ...order().details, type: 'Professionnel' },
+    } as Partial<StoredRequest>)
+    expect(describeRequest(quote, COPY.fr)).toBe('Commande · Devis · 3 cartons')
+
+    const proInfo = info({
+      details: { ...info().details, audience: 'professional' },
+    } as Partial<StoredRequest>)
+    expect(describeRequest(proInfo, COPY.fr)).toBe(
+      'Demande d’information · Devis',
+    )
   })
 
   it('falls back to the reference when no name is available', () => {

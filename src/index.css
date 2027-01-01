@@ -2882,10 +2882,19 @@ p {
   margin-bottom: 14px;
 }
 
+.dashboard-filters-stack {
+  display: grid;
+  gap: 8px;
+}
+
 .dashboard-filters {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+.dashboard-filters-category button {
+  background: #f7fafb;
 }
 
 .dashboard-filters button {
@@ -3047,6 +3056,14 @@ p {
   font-weight: 750;
   color: #0d7388;
   margin-bottom: 5px;
+}
+
+.request-kind-professional {
+  color: #8a6a1f;
+}
+
+.request-kind-individual {
+  color: #536878;
 }
 
 .request-card-head h2 {

@@ -657,6 +657,8 @@ const fr = {
       cancelled: 'Annulées',
     },
     filtersAria: 'Filtrer les demandes par statut',
+    categoryFiltersAria: 'Filtrer les demandes par type de client',
+    categoryAll: 'Tous les profils',
     filterAll: 'Toutes',
     searchLabel: 'Rechercher un client',
     searchPlaceholder: 'Nom, téléphone, référence, ville…',
@@ -700,8 +702,9 @@ const fr = {
       cancelled: 'Annulée',
     },
     typeLabels: {
-      professional: 'Professionnel',
+      professional: 'Devis',
       reseller: 'Revendeur',
+      individual: 'Particulier',
     },
   },
   summary: {
@@ -1560,6 +1563,8 @@ const ar: Copy = {
       cancelled: 'ملغاة',
     },
     filtersAria: 'تصفية الطلبات حسب الحالة',
+    categoryFiltersAria: 'تصفية الطلبات حسب نوع العميل',
+    categoryAll: 'جميع الفئات',
     filterAll: 'الكل',
     searchLabel: 'البحث عن عميل',
     searchPlaceholder: 'الاسم، الهاتف، المرجع، المدينة…',
@@ -1603,8 +1608,9 @@ const ar: Copy = {
       cancelled: 'ملغاة',
     },
     typeLabels: {
-      professional: 'محترف',
+      professional: 'عرض سعر',
       reseller: 'موزّع',
+      individual: 'فرد',
     },
   },
   summary: {
